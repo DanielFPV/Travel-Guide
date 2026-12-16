@@ -39,16 +39,14 @@ body.in-manual .back{display:inline-flex}body.in-manual .brand{display:none}
 .hero{position:relative;color:#fff;isolation:isolate}
 .hero-media{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#2a241c}
 .hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
-.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,8,.32),rgba(12,10,8,.06) 40%,rgba(12,10,8,.74))}
-.hero-in{padding:64px 0 30px}.hero .kicker{color:#f0c9a8}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,10,8,.66),rgba(12,10,8,.22) 62%,rgba(12,10,8,.10)),linear-gradient(180deg,rgba(12,10,8,.30),rgba(12,10,8,.08) 42%,rgba(12,10,8,.80))}
+.hero-in{padding:72px 0 36px}.hero .kicker{color:#f0c9a8}
 .hero h1{font-family:var(--serif);font-size:clamp(38px,7vw,72px);line-height:1.1;margin:16px 0 12px}
-.hero p{color:rgba(255,255,255,.9);max-width:560px;margin:0}
-.searchbox{margin-top:26px;background:var(--surface);border-radius:14px;padding:8px;box-shadow:0 24px 64px rgba(10,8,6,.35)}
-.searchbox input{width:100%;min-height:52px;border:0;background:transparent;font-size:16px;padding:0 14px}
-.searchbox input:focus{outline:none}.searchbox:focus-within{box-shadow:0 0 0 2px var(--accent)}
+.hero p{color:#fff;max-width:560px;margin:0;font-size:17px;text-shadow:0 1px 12px rgba(0,0,0,.55)}.hero h1{text-shadow:0 2px 18px rgba(0,0,0,.45)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.45);color:#fff;font-weight:600;background:rgba(20,16,12,.28);backdrop-filter:blur(6px)}
 .chip[aria-pressed="true"]{background:#fff;color:#161513;border-color:#fff}
+.audio-strip{display:flex;align-items:center;gap:22px;flex-wrap:wrap;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:20px 24px}.audio-strip h3{font-family:var(--serif);font-size:22px;margin:4px 0}.audio-strip p{color:var(--ink2);font-size:14px;margin:0}.audio-strip .grow{flex:1;min-width:220px}.audio-strip output{font-family:var(--serif);font-size:28px;font-weight:700}
 section{padding:56px 0}
 .sec-head{margin-bottom:26px}.sec-head h2{font-family:var(--serif);font-size:clamp(28px,4vw,40px);margin:10px 0 6px;line-height:1.2}
 .sec-head p{color:var(--muted);margin:0;max-width:560px}
@@ -213,13 +211,13 @@ dialog::backdrop{background:rgba(14,12,10,.52)}
 <div class="wrap hero-in"><div class="kicker">Curated Travel Manuals</div>
 <h1>把一趟旅行，<br>提前走一遍。</h1>
 <p>逐日行程、交通、住宿与预算，一本手册走完一趟旅行。先选目的地，再慢慢读。</p>
-<div class="searchbox"><input id="q" type="search" placeholder="搜国家、城市或主题" autocomplete="off" aria-label="搜索手册"></div>
 <div class="chips" role="group" aria-label="按区域筛选">
 <button class="chip" data-r="all" aria-pressed="true">全部</button><button class="chip" data-r="asia" aria-pressed="false">亚洲</button>
 <button class="chip" data-r="europe" aria-pressed="false">欧洲</button><button class="chip" data-r="africa" aria-pressed="false">非洲</button>
 </div></div></div>
 
 <main>
+<section style="padding:28px 0 0"><div class="wrap"><div class="audio-strip"><div class="grow"><div class="kicker">Audio Guide</div><h3>大埃及博物馆中文语音讲解</h3><p>精华 15 站 · 一小时 22 站 · 两小时 32 站，缓存后馆内离线播放。</p></div><output class="num">69 站</output><a class="btn btn-dark" href="gem-audio.html">打开讲解</a></div></div></section>
 <section><div class="wrap"><div class="feature">
 <figure class="feature-media"><img alt="伊斯坦布尔圣索菲亚大教堂" loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Hagia_Sophia_%2848985978757%29.jpg/1280px-Hagia_Sophia_%2848985978757%29.jpg">
 <figcaption>伊斯坦布尔 · 圣索菲亚大教堂 — 主线第一站</figcaption></figure>
@@ -235,7 +233,7 @@ dialog::backdrop{background:rgba(14,12,10,.52)}
 <section style="padding-top:8px"><div class="wrap">
 <div class="sec-head"><div class="kicker">Destinations</div><h2>目的地手册</h2>
 <p>从海峡到草原，九条线都值得慢慢走。选一本，跟着逐日动线出发。</p></div>
-<div class="grid" id="grid"></div><p class="empty" id="empty">没有符合条件的手册，换个关键词试试。</p>
+<div class="grid" id="grid"></div><p class="empty" id="empty">这个区域暂时没有手册。</p>
 </div></section>
 
 <section class="standard"><div class="wrap">
@@ -247,14 +245,6 @@ dialog::backdrop{background:rgba(14,12,10,.52)}
 <div class="col"><div class="no">03</div><h3>花费看得清</h3><p>两档预算逐行列明，改人数、改档位立刻重算；住宿给到具体酒店与订房入口。</p></div>
 </div></div></section>
 
-<section><div class="wrap">
-<div class="sec-head"><div class="kicker">Tools</div><h2>随行工具</h2><p>博物馆讲解在这里，打开就能听。</p></div>
-<div class="tools">
-<div class="tool"><div class="kicker">Guides</div><h3>九本手册</h3><p>每本含逐日行程、住宿两档、预算表与预订清单，改设置即时重算。</p><output class="num">99 天</output><span class="unit">9 本手册 · 3 大洲</span><div style="margin-top:16px"><a class="btn btn-line" href="turkey-egypt.html">从精选主线开始</a></div></div>
-<div class="tool"><div class="kicker">Audio Guide</div><h3>博物馆语音讲解</h3><p>大埃及博物馆三版路线，缓存后馆内离线播放。</p>
-<output class="num">69 站</output><span class="unit">精华 15 · 一小时 22 · 两小时 32</span>
-<div style="margin-top:16px"><a class="btn btn-line" href="gem-audio.html">打开讲解</a></div></div>
-</div></div></section>
 </main>
 <footer><div class="wrap">旅行计划库 · Travel Guide<br>
 摄影：Wikimedia Commons（CC 授权）· 价格为参考区间，以官方渠道为准 · 本站记录访客 IP / 城市 / 页面，保留 90 天 · 紧急情况先拨当地急救电话并联系中国领保 12308</div></footer>
@@ -277,8 +267,7 @@ const GUIDES=[
 {t:"德国",href:"germany.html",local:"Deutschland",days:12,region:"europe",season:"5月—6月 / 9月",pace:"中等",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Brandenburg_Gate_-_Brandenburger_Tor_-_Berlin_-_Germany_-_02.jpg/1280px-Brandenburg_Gate_-_Brandenburger_Tor_-_Berlin_-_Germany_-_02.jpg",d:"柏林、科隆、斯图加特与慕尼黑，汽车博物馆与老城街区。"}];
 let region='all';
 function renderGuides(){
- const q=$('q').value.trim().toLowerCase();
- const list=GUIDES.filter(g=>(region==='all'||g.region.includes(region))&&(!q||(g.t+g.local+g.d).toLowerCase().includes(q)));
+ const list=GUIDES.filter(g=>region==='all'||g.region.includes(region));
  $('grid').innerHTML=list.map(g=>`<a class="card" href="${g.href}" aria-label="打开${g.t}手册">
  <span class="card-media"><img loading="lazy" alt="${g.t}" src="${g.img}"></span>
  <span class="card-body"><span class="card-top"><h3>${g.t}</h3><span class="days num">${g.days} 天</span></span>
@@ -286,7 +275,6 @@ function renderGuides(){
  <span class="card-meta"><div>最佳季节<b>${g.season}</b></div><div>强度<b>${g.pace}</b></div></span></span></a>`).join('');
  $('empty').style.display=list.length?'none':'block';
 }
-$('q').addEventListener('input',renderGuides);
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
  document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));
  c.setAttribute('aria-pressed','true');region=c.dataset.r;renderGuides();});
