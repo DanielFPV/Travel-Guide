@@ -549,6 +549,18 @@ h1,h2,h3,p,.set-summary,.panel,.card,.day,.note{overflow-wrap:break-word}
 .lib-menu-btn span{background:#f2efe8!important}
 .tg-topbar{background:#141311!important;color:#f2efe8!important;border-bottom-color:#35312a!important}
 }
+</style><style>/* 手册页左右分块：左设置 右工具/讲解，手机单列 */
+.panel{display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(270px,.82fr);gap:30px;align-items:stretch}
+.tg-left{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.tg-right{display:flex;flex-direction:column;justify-content:center;gap:14px;border-left:1px solid var(--line);padding-left:30px;min-width:0}
+.tg-k{font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--gold);margin-bottom:16px}
+.panel .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px 22px}
+.panel .tools{margin:0!important;padding:0!important;border:0!important;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.panel .tools button{width:100%;min-height:48px;margin:0}
+.panel .tools button.primary{grid-column:1/-1}
+.tg-right .tg-ai{order:-1}
+@media(max-width:860px){.panel{grid-template-columns:1fr!important;gap:20px}.tg-right{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}}
+@media(max-width:640px){.panel .controls{gap:14px}.panel .tools button{min-height:46px}}
 </style></head>
 <body><script>try{document.body.classList.toggle("light",matchMedia("(prefers-color-scheme: dark)").matches)}catch(e){}</script><div class="tg-topbar"><a class="tg-back" href="index.html">← 旅行计划库</a><span class="tg-brand">Travel Guide</span></div>
 <a href="#main" class="skip-link">跳转到正文</a>
@@ -571,24 +583,21 @@ h1,h2,h3,p,.set-summary,.panel,.card,.day,.note{overflow-wrap:break-word}
   <div class="wrap">
     <h1>伊斯坦布尔 <span>×</span> 埃及 13 天</h1>
 
-    <div class="panel">
-      <div class="controls">
+    <div class="panel tg-split"><div class="tg-left"><div class="tg-k">行程设置</div><div class="controls">
         <div class="fld"><label for="start">出发日期（D1）</label><div class="datewrap"><input type="date" id="start" value=""><span class="dateph" id="dateph">选择出发日期</span></div></div>
         <div class="fld"><label for="from">出发城市（当前所在地）</label><select id="from"></select></div>
         <div class="fld" id="customFld" style="display:none"><label for="fromCustom">自定义机场 · IATA 三字码</label><input type="text" id="fromCustom" maxlength="3" placeholder="输入三字码，如 ABC" autocomplete="off"></div>
         <div class="fld"><label for="pax">同行人数</label><input type="number" id="pax" min="1" max="12" value="2"></div>
         
         <div class="fld"><label for="tier">预算档位</label><select id="tier"><option value="1">经济档</option><option value="2" selected>舒适档</option></select></div>
-      </div>
-      <div class="tools">
+      </div></div><div class="tg-right"><div class="tg-k">工具</div><div class="tools">
         <button class="primary" onclick="location.href='gem-audio.html#offline'">下载讲解</button>
         <button onclick="location.href='photo-spots.html'">拍照机位</button>
         <button onclick="location.href='anti-scam.html'">防坑技巧</button>
         <button onclick="copyAll()">复制全文行程</button>
         <button onclick="window.print()">打印 / 存 PDF</button>
         <button onclick="clearLocal()">清除本地设置</button>
-      </div>
-    </div>
+      </div></div></div>
   </div>
 </div>
 
@@ -2430,7 +2439,7 @@ loop();
  panel.classList.add('tg-split');
  var ai=document.createElement('aside'); ai.className='tg-ai';
  ai.innerHTML='<div class="k">AI AUDIO GUIDE</div><h3>大埃及博物馆中文语音讲解</h3><p>共 69 站，缓存后馆内离线播放。</p><div class="vers"><span>精华 15 站</span><span>一小时 22 站</span><span>两小时 32 站</span></div><a href="gem-audio.html">打开讲解</a>';
- panel.appendChild(ai);
+ (panel.querySelector('.tg-right')||panel).appendChild(ai);
 })();
 </script>
 <script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver'in window))return;var els=document.querySelectorAll('.day,.note,.hrow');if(!els.length)return;els.forEach(function(e){e.classList.add('rv')});var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.05});els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},2500)})();</script>
