@@ -528,7 +528,7 @@ h1,h2,h3,p,.set-summary,.panel,.card,.day,.note{overflow-wrap:break-word}
         <div class="fld"><label for="from">出发城市（当前所在地）</label><select id="from"></select></div>
         <div class="fld" id="customFld" style="display:none"><label for="fromCustom">自定义机场 · IATA 三字码</label><input type="text" id="fromCustom" maxlength="3" placeholder="输入三字码，如 ABC" autocomplete="off"></div>
         <div class="fld"><label for="pax">同行人数</label><input type="number" id="pax" min="1" max="12" value="2"></div>
-        <div class="fld"><label for="rooms">房间数</label><input type="number" id="rooms" min="1" max="12" value="1"></div><div class="fld"><label for="tier">预算档位</label><select id="tier"><option value="1" selected>经济档</option><option value="2">舒适档</option></select></div>
+        <div class="fld"><label for="tier">预算档位</label><select id="tier"><option value="1" selected>经济档</option><option value="2">舒适档</option></select></div>
       </div>
       <div class="tools">
         <button class="primary" onclick="copyAll()">复制全文行程</button>
@@ -667,7 +667,7 @@ const klook=s=>"https://www.klook.com/zh-CN/search/result/?query="+q(s);
 
 /* ===== 订房渠道链接（2026-12-13 核验） ===== */
 const OTA_CITY={bkk:[0,"bangkok","曼谷"],cnx:[0,"chiangmai","清迈"],kbv:[0,"krabi","甲米"]};
-const roomsOf=p=>Math.max(1,parseInt((typeof C!=="undefined"&&C.rooms),10)||Math.ceil((p||2)/2));
+const roomsOf=p=>Math.max(1,Math.ceil((p||2)/2));
 const ctripCity=(key,ci,co,pax)=>{const v=OTA_CITY[key]||OTA_CITY.bkk;return "https://hotels.ctrip.com/hotels/list?flexType=1&fixedDate=0&cityName="+q(v[2])+"&destName="+q(v[2])+"&checkin="+ci+"&checkout="+co+"&crn="+roomsOf(pax)+"&curr=CNY&locale=zh-CN";};
 const ctripDetail=(id,ci,co,pax)=>"https://hotels.ctrip.com/hotels/detail/?hotelId="+id+"&checkIn="+ci+"&checkOut="+co+"&adult="+pax+"&crn="+roomsOf(pax);
 const ctripByName=(key,name,ci,co,pax)=>{const v=OTA_CITY[key]||OTA_CITY.bkk;return "https://hotels.ctrip.com/hotels/list?flexType=1&fixedDate=0&cityName="+q(v[2])+"&destName="+q(v[2])+"&searchWord="+q(name)+"&searchType=CT&checkin="+ci+"&checkout="+co+"&crn="+roomsOf(pax)+"&listFilters=29~1*29*1~"+pax+"*2&curr=CNY&locale=zh-CN&old=1&v2_mod=11&v2_version=E";};
@@ -699,7 +699,7 @@ const spanLabel=(ci,co)=>ci===co-1?("D"+ci):("D"+ci+"–D"+(co-1));
 const staySpans=s=>s.spans||[[s.ci,s.co]];
 const stayAvg=(k,t)=>Math.round(stayOf(k,t).reduce((a,h)=>a+h.mid,0)/stayOf(k,t).length);
 const stayRoomTotal=t=>STAYS.reduce((a,s)=>a+stayAvg(s.key,t)*s.nights,0);
-const roomsNeeded=()=>roomsOf(C.pax);
+const roomsNeeded=()=>Math.max(1,Math.ceil((C.pax||2)/2));
 const hotelPerCap=t=>Math.round(stayRoomTotal(t)*roomsNeeded()/C.pax);
 const mapsUrl=(n,city)=>"https://www.google.com/maps/search/?api=1&query="+q(n+" "+city);
 const STAY_SOURCES=[["平台评价", "Booking/Agoda公开页（2026-12-13）", "评分与房型来自公开页，价格参考区间，旺季更高", "https://www.booking.com/"], ["官方", "泰国旅游局", "目的地与住宿区域信息", "https://www.tourismthailand.org/"], ["渠道", "Agoda", "东南亚酒店比价", "https://www.agoda.com/"], ["渠道", "携程酒店", "中文订房入口", "https://hotels.ctrip.com/"]];
@@ -1284,7 +1284,7 @@ function copyAll(){
   copy(lines.join("\n"),"全文行程 + 全部链接已复制");
 }
 function resetChecks(){checks={};save();renderChecks();toast("勾选记录已清空");}
-function clearLocal(){try{localStorage.removeItem("thailand_cfg_v1");localStorage.removeItem("thailand_checks_v1");localStorage.removeItem("thailand_theme_v1");}catch(e){} C={from:"",custom:"",pax:2,rooms:1,start:"",tier:1};checks={};$("#start").value="";$("#fromCustom").value="";syncDatePh();$("#from").value=C.from;$("#pax").value=2;$("#rooms").value=1;$("#tier").value="1";syncCustom();renderAll();toast("本地设置已清除");}
+function clearLocal(){try{localStorage.removeItem("thailand_cfg_v1");localStorage.removeItem("thailand_checks_v1");localStorage.removeItem("thailand_theme_v1");}catch(e){} C={from:"",custom:"",pax:2,rooms:1,start:"",tier:1};checks={};$("#start").value="";$("#fromCustom").value="";syncDatePh();$("#from").value=C.from;$("#pax").value=2;$("#tier").value="1";syncCustom();renderAll();toast("本地设置已清除");}
 
 /* ============================================================
    初始化
@@ -1295,13 +1295,13 @@ const syncCustom=()=>{$("#customFld").style.display=C.from==="custom"?"":"none";
 syncCustom();
 $("#start").value=C.start;syncDatePh();
 $("#start").addEventListener("input",syncDatePh);$("#start").addEventListener("change",syncDatePh);$("#start").addEventListener("blur",syncDatePh);
-$("#pax").value=C.pax;$("#rooms").value=C.rooms||roomsOf(C.pax);$("#tier").value=String(C.tier);
+$("#pax").value=C.pax;$("#tier").value=String(C.tier);
 ["start","from","fromCustom","pax","rooms","tier"].forEach(id=>$("#"+id).addEventListener("change",()=>{
   C.start=$("#start").value;syncDatePh();
   C.from=$("#from").value;
   C.custom=($("#fromCustom").value||"").toUpperCase().replace(/[^A-Z]/g,"").slice(0,3);
   $("#fromCustom").value=C.custom;
-  C.pax=Math.max(1,Math.min(12,parseInt($("#pax").value,10)||2));C.rooms=Math.max(1,Math.min(12,parseInt($("#rooms").value,10)||roomsOf(C.pax)));$("#rooms").value=C.rooms;
+  C.pax=Math.max(1,Math.min(12,parseInt($("#pax").value,10)||2));
   C.tier=parseInt($("#tier").value,10);
   $("#pax").value=C.pax;syncCustom();save();renderAll();toast("已按新设置重算全部链接");
 }));
