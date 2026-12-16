@@ -83,11 +83,11 @@ a.card{text-decoration:none;color:inherit}.card *{text-decoration:none}.card{tex
 .col{border-top:1px solid rgba(242,239,232,.22);padding-top:18px}
 .col .no{font-family:var(--serif);color:#e0a184}.col h3{font-family:var(--serif);font-size:23px;margin:12px 0 8px}
 .col p{color:rgba(242,239,232,.74);font-size:14.5px;margin:0}
-.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.tool{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:24px}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start}
+.tool{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:22px 24px}
 .tool h3{font-family:var(--serif);font-size:21px;margin:8px 0}
 .tool p{color:var(--ink2);font-size:14px}
-.tool output{font-family:var(--serif);font-size:34px;font-weight:700;display:block}
+.tool output{font-family:var(--serif);font-size:30px;font-weight:700;display:block}
 .unit{font-size:12.5px;color:var(--muted)}
 .numrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .numrow label{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--muted)}
@@ -248,13 +248,9 @@ dialog::backdrop{background:rgba(14,12,10,.52)}
 </div></div></section>
 
 <section><div class="wrap">
-<div class="sec-head"><div class="kicker">Tools</div><h2>随行工具</h2><p>博物馆讲解、AA 分账都在这里，打开就能用。</p></div>
+<div class="sec-head"><div class="kicker">Tools</div><h2>随行工具</h2><p>博物馆讲解在这里，打开就能听。</p></div>
 <div class="tools">
 <div class="tool"><div class="kicker">Guides</div><h3>九本手册</h3><p>每本含逐日行程、住宿两档、预算表与预订清单，改设置即时重算。</p><output class="num">99 天</output><span class="unit">9 本手册 · 3 大洲</span><div style="margin-top:16px"><a class="btn btn-line" href="turkey-egypt.html">从精选主线开始</a></div></div>
-<div class="tool"><div class="kicker">Split</div><h3>AA 分账</h3><p>谁付了多少、每人应付多少，实时算清。</p>
-<output id="aaOut" class="num">¥250</output><span class="unit">每人应付</span>
-<div class="numrow"><div><label for="aaTotal">总金额 ¥</label><input id="aaTotal" type="number" value="1000" min="0"></div>
-<div><label for="aaPeople">人数</label><input id="aaPeople" type="number" value="4" min="1"></div></div></div>
 <div class="tool"><div class="kicker">Audio Guide</div><h3>博物馆语音讲解</h3><p>大埃及博物馆三版路线，缓存后馆内离线播放。</p>
 <output class="num">69 站</output><span class="unit">精华 15 · 一小时 22 · 两小时 32</span>
 <div style="margin-top:16px"><a class="btn btn-line" href="gem-audio.html">打开讲解</a></div></div>
@@ -304,10 +300,6 @@ $('drawer').addEventListener('click',e=>{if(e.target===$('drawer'))closeDrawer()
 addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
 
 
-/* AA 分账 */
-function aa(){var t=parseFloat($('aaTotal').value)||0,p=Math.max(1,parseInt($('aaPeople').value)||1);
- $('aaOut').textContent='¥'+(Math.round(t/p*10)/10).toLocaleString('zh-CN');}
-$('aaTotal').addEventListener('input',aa);$('aaPeople').addEventListener('input',aa);aa();
 const CURSOR_EFFECT=false; /* 鼠标特效代码保留且关闭 */
 </script>
 <script>(function(){try{var payload=JSON.stringify({path:location.pathname,referrer:document.referrer});if(navigator.sendBeacon){navigator.sendBeacon("https://travel-visits.zhangchenyu8888.workers.dev/collect",new Blob([payload],{type:"text/plain"}));}else{fetch("https://travel-visits.zhangchenyu8888.workers.dev/collect",{method:"POST",body:payload,keepalive:true});}}catch(e){}})();</script>
