@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f6"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141311">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>法国 12 天行程手册 · 世界旅行计划库</title>
 <meta property="og:title" content="法国 12 天行程手册">
@@ -501,7 +502,16 @@ img,video,iframe,table,pre{max-width:100%}
 table{overflow-wrap:anywhere}
 .pills,.tabs,.chips,.route,.stickynav,.sticky-nav{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
 h1,h2,h3,p,.set-summary,.panel,.card,.day,.note{overflow-wrap:break-word}
-</style><style>/* 设置项直接排开 */.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 22px}@media(max-width:640px){.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}</style></head>
+</style><style>/* 设置项直接排开 */.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 22px}@media(max-width:640px){.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}</style><style>/* 全站统一跟随系统深浅色（纯CSS，不依赖JS） */
+:root{color-scheme:light dark}
+@media(prefers-color-scheme:dark){
+ html{color-scheme:dark}
+ :root,body{--bg:#141311;--bg2:#1c1a17;--paper:#141311;--surface:#201e1a;--card:#201e1a;--card2:#26231e;--line:#35312a;--line2:#4a453a;--tx:#f2efe8;--ink:#f2efe8;--tx2:#c9c3b6;--ink2:#c9c3b6;--tx3:#a89f8f;--muted:#a89f8f;--gold:#e08a68;--gold2:#eda582;--accent:#e08a68;--accent-ink:#eda582;--teal:#7fc4bb;--coral:#e08a68;--btn-bg:#f2efe8;--btn-fg:#161513;--btn-bg-h:#a8431f;--btn-fg-h:#ffffff;--shadow:0 1px 2px rgba(0,0,0,.3),0 16px 40px -24px rgba(0,0,0,.7)}
+ body{background:var(--bg);color:var(--tx,var(--ink))}
+ input,select,textarea{color-scheme:dark}
+}
+@media(prefers-color-scheme:light){html{color-scheme:light}}
+</style></head>
 <body><script>try{document.body.classList.toggle("light",matchMedia("(prefers-color-scheme: dark)").matches)}catch(e){}</script><div class="tg-topbar"><a class="tg-back" href="index.html">← 旅行计划库</a><span class="tg-brand">Travel Guide</span></div>
 <a href="#main" class="skip-link">跳转到正文</a>
 <!-- 世界旅行计划库 · 大洲菜单（排序规则：土耳其×埃及固定置顶第一，日本归亚洲，其余按大洲；此规则只写在代码里，界面不展示） -->
