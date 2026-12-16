@@ -275,8 +275,9 @@ table{overflow-wrap:anywhere}
 h1,h2,h3,p,.set-summary,.panel,.card,.day,.note{overflow-wrap:break-word}
 </style><style>/* 整卡 Dock 放大：压过入场动画 .rv.in，图片本身不缩放 */
 .card-media img,.feature-media img{transition:none!important;transform:none!important}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
- a.card.rv.in:hover,a.card:hover{transform:translateY(-16px) scale(1.10)!important;z-index:5;position:relative}
+@media(hover:hover){
+ a.card{transition:transform .32s cubic-bezier(.22,1,.36,1),box-shadow .32s,border-color .32s!important}
+ a.card.rv.in:hover,a.card:hover{transform:translateY(-16px) scale(1.10)!important;z-index:5;position:relative;box-shadow:0 40px 80px -20px rgba(22,21,19,.36)}
  a.card:hover .card-media img{transform:none!important}
 }
 </style><style>/* 全站统一跟随系统深浅色（纯CSS，不依赖JS） */
@@ -403,5 +404,5 @@ const CURSOR_EFFECT=false; /* 鼠标特效代码保留且关闭 */
 </script>
 <script>(function(){try{var payload=JSON.stringify({path:location.pathname,referrer:document.referrer});if(navigator.sendBeacon){navigator.sendBeacon("https://travel-visits.zhangchenyu8888.workers.dev/collect",new Blob([payload],{type:"text/plain"}));}else{fetch("https://travel-visits.zhangchenyu8888.workers.dev/collect",{method:"POST",body:payload,keepalive:true});}}catch(e){}})();</script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
-<script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver'in window))return;var els=document.querySelectorAll('section,.card,.feature,.audio-strip');els.forEach(function(e){e.classList.add('rv')});var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.08});els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},2500)})();</script>
+<script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver'in window))return;var els=document.querySelectorAll('section,.feature,.audio-strip');els.forEach(function(e){e.classList.add('rv')});var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.08});els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},2500)})();</script>
 </body></html>
