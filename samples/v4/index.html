@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>旅行计划库 — 精选目的地手册</title>
+<meta name="description" content="逐日动线、交通、住宿与预算都核实过的精选旅行手册。">
+<style>
+:root{
+ --paper:#faf9f6;--surface:#fff;--ink:#161513;--ink2:#4c4842;--muted:#7a756c;
+ --line:#e3ded4;--line2:#cfc8b8;--accent:#9a3b26;--accent-ink:#7e2f1e;
+ --dark:#171512;--radius:16px;--max:1240px;
+ --serif:"Songti SC","Noto Serif SC",Georgia,serif;
+ --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
+ --shadow:0 1px 2px rgba(22,21,19,.05),0 12px 32px rgba(22,21,19,.08);
+}
+@media(prefers-color-scheme:dark){:root{
+ --paper:#131210;--surface:#1c1a17;--ink:#f2efe8;--ink2:#c9c3b6;--muted:#9b9588;
+ --line:#2e2b26;--line2:#403c34;--accent:#d98a6d;--accent-ink:#e8a488;--dark:#0d0c0b;
+ --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35);
+}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+ font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{width:min(var(--max),calc(100% - 48px));margin:0 auto}
+@media(max-width:640px){.wrap{width:calc(100% - 32px)}}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);
+ backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);
+ border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:36px;height:68px}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
+.brand b{font-family:var(--serif);font-size:21px;letter-spacing:.06em}
+.brand span{font-size:10px;letter-spacing:.28em;color:var(--muted);font-weight:700}
+nav.main{display:flex;gap:28px;margin-left:8px}
+nav.main a{color:var(--ink2);text-decoration:none;font-size:14.5px;padding:8px 0;position:relative}
+nav.main a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:2px;background:var(--accent);transition:right .28s cubic-bezier(.2,.8,.2,1)}
+nav.main a:hover{color:var(--ink)}nav.main a:hover::after{right:0}
+.hright{margin-left:auto;display:flex;align-items:center;gap:14px}
+.sample-tag{font-size:11px;letter-spacing:.18em;color:var(--muted);border:1px solid var(--line2);
+ padding:5px 10px;border-radius:999px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;
+ padding:0 22px;border-radius:10px;font-size:14.5px;font-weight:600;text-decoration:none;
+ transition:background .2s,border-color .2s,transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn-dark{background:var(--ink);color:var(--paper)}
+.btn-dark:hover{background:var(--accent-ink);color:#fff}
+.btn-line{border:1px solid var(--line2);color:var(--ink);background:var(--surface)}
+.btn-line:hover{border-color:var(--ink)}
+@media(max-width:860px){nav.main{display:none}.brand span{display:none}}
+
+/* hero */
+.hero{position:relative;color:#fff;isolation:isolate}
+.hero-media{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#2a241c}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.hero-media::after{content:"";position:absolute;inset:0;
+ background:linear-gradient(180deg,rgba(12,10,8,.34),rgba(12,10,8,.08) 38%,rgba(12,10,8,.72) 88%)}
+.hero-in{padding:104px 0 44px}
+.hero .kicker{color:#f0c9a8}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(44px,6.4vw,82px);
+ line-height:1.08;letter-spacing:.01em;margin:20px 0 18px;max-width:820px;text-wrap:balance}
+.hero .lede{font-size:clamp(16px,2vw,19px);line-height:1.75;color:rgba(255,255,255,.88);max-width:600px;margin:0}
+.searchbar{margin-top:40px;background:var(--surface);color:var(--ink);border-radius:14px;
+ box-shadow:0 24px 64px rgba(10,8,6,.35);display:grid;grid-template-columns:1.5fr 1fr 1fr auto;
+ overflow:hidden}
+.field{padding:14px 20px;border-right:1px solid var(--line);min-width:0}
+.field label{display:block;font-size:10.5px;font-weight:700;letter-spacing:.2em;color:var(--muted);margin-bottom:2px}
+.field input,.field select{width:100%;border:0;background:transparent;font-size:16px;padding:2px 0;appearance:none}
+.field input:focus,.field select:focus{outline:none}
+.field:focus-within{box-shadow:inset 0 0 0 2px var(--accent)}
+.searchbar .go{margin:10px;padding:0 34px;border-radius:10px;background:var(--accent);color:#fff;
+ font-weight:700;font-size:15px;min-height:52px;transition:background .2s}
+.searchbar .go:hover{background:var(--accent-ink)}
+.hero-stats{display:flex;gap:0;margin-top:34px;border-top:1px solid rgba(255,255,255,.28)}
+.hstat{padding:18px 34px 4px 0;margin-right:34px}
+.hstat b{font-family:var(--serif);font-size:30px;font-weight:700;display:block;line-height:1.1}
+.hstat span{font-size:12.5px;color:rgba(255,255,255,.78);letter-spacing:.06em}
+@media(max-width:820px){
+ .hero-in{padding:72px 0 36px}
+ .searchbar{grid-template-columns:1fr 1fr}
+ .field{border-bottom:1px solid var(--line)}
+ .searchbar .go{grid-column:1/-1;margin:12px}
+ .hero-stats{flex-wrap:wrap}.hstat{padding-right:22px;margin-right:22px}
+}
+
+/* sections */
+section{padding:84px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:32px;margin-bottom:40px}
+.sec-head h2{font-family:var(--serif);font-size:clamp(30px,4vw,44px);line-height:1.18;margin:12px 0 0;font-weight:700}
+.sec-head .aside{color:var(--muted);font-size:14.5px;max-width:360px;margin:0}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+@media(max-width:720px){section{padding:60px 0}.sec-head{display:block}.sec-head .aside{margin-top:12px}}
+
+/* featured */
+.feature{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+.feature-media{border-radius:var(--radius);overflow:hidden;position:relative;aspect-ratio:4/3;background:var(--line)}
+.feature-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.feature-media:hover img{transform:scale(1.03)}
+.feature-media figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 16px;color:#fff;
+ font-size:12.5px;letter-spacing:.04em;background:linear-gradient(transparent,rgba(10,8,6,.66))}
+.feature h3{font-family:var(--serif);font-size:clamp(32px,4vw,48px);line-height:1.16;margin:14px 0 16px}
+.feature p{color:var(--ink2);margin:0 0 8px;max-width:520px}
+.route-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:24px 0 6px;font-size:14px;font-weight:600}
+.route-line i{font-style:normal;color:var(--accent)}
+.meta-table{width:100%;border-collapse:collapse;margin:20px 0 28px;font-size:14.5px}
+.meta-table th,.meta-table td{padding:11px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.meta-table th{color:var(--muted);font-weight:500;width:112px}
+.meta-table tr:last-child th,.meta-table tr:last-child td{border-bottom:1px solid var(--line)}
+.feature-actions{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.feature{grid-template-columns:1fr;gap:32px}}
+
+/* destination index */
+.tabs{display:flex;gap:30px;border-bottom:1px solid var(--line);margin-bottom:36px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:12px 2px;font-size:15px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;min-height:48px}
+.tab:hover{color:var(--ink)}
+.tab[aria-pressed="true"]{color:var(--ink);font-weight:700;border-bottom-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 24px}
+.card{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+ overflow:hidden;transition:border-color .25s,box-shadow .25s,transform .25s;display:flex;flex-direction:column}
+.card:hover{border-color:var(--line2);box-shadow:var(--shadow);transform:translateY(-3px)}
+.card-media{aspect-ratio:16/10;overflow:hidden;background:var(--line);position:relative}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.card:hover .card-media img{transform:scale(1.045)}
+.card-media .pin{position:absolute;top:14px;left:14px;background:rgba(18,15,12,.72);color:#f5e3c8;
+ font-size:11px;font-weight:700;letter-spacing:.18em;padding:6px 11px;border-radius:999px;backdrop-filter:blur(6px)}
+.card-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card h3{font-family:var(--serif);font-size:23px;margin:0;line-height:1.25}
+.card .days{font-size:13px;color:var(--accent);font-weight:700;white-space:nowrap}
+.card .local{font-size:12.5px;color:var(--muted);letter-spacing:.08em;margin-top:3px}
+.card p{color:var(--ink2);font-size:14.5px;margin:12px 0 18px;flex:1}
+.card-meta{display:flex;gap:0;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--muted)}
+.card-meta div{flex:1}.card-meta b{display:block;color:var(--ink);font-size:13.5px;font-weight:600;margin-top:1px}
+.empty{display:none;color:var(--muted);padding:36px 0;font-size:15px}
+@media(max-width:980px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+
+/* standard */
+.standard{background:var(--dark);color:#f2efe8}
+.standard .kicker{color:#e0a184}
+.standard h2{color:#fff}
+.standard .aside{color:rgba(242,239,232,.66)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.col{padding:8px 36px 8px 0;margin-right:36px;border-top:1px solid rgba(242,239,232,.22)}
+.col .no{font-family:var(--serif);font-size:15px;color:#e0a184;letter-spacing:.14em}
+.col h3{font-family:var(--serif);font-size:24px;margin:16px 0 10px;font-weight:700}
+.col p{color:rgba(242,239,232,.74);font-size:14.5px;margin:0}
+@media(max-width:860px){.cols{grid-template-columns:1fr}.col{margin:0 0 30px;padding-right:0}}
+
+/* itinerary */
+.itin{display:grid;grid-template-columns:300px 1fr;gap:0;border:1px solid var(--line);
+ border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.daylist{border-right:1px solid var(--line);max-height:560px;overflow:auto}
+.daybtn{display:flex;width:100%;align-items:baseline;gap:14px;text-align:left;padding:15px 20px;
+ border-bottom:1px solid var(--line);min-height:56px;transition:background .18s}
+.daybtn:hover{background:var(--paper)}
+.daybtn .d{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--muted);width:38px;flex:0 0 auto}
+.daybtn .t{font-size:14.5px;font-weight:600}
+.daybtn .c{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.daybtn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.daybtn[aria-pressed="true"] .d,.daybtn[aria-pressed="true"] .c{color:color-mix(in srgb,var(--paper) 68%,transparent)}
+.daydetail{padding:34px 38px}
+.daydetail h3{font-family:var(--serif);font-size:28px;margin:8px 0 4px}
+.daydetail .sub{color:var(--muted);font-size:14px;margin:0 0 8px}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:70px 18px 1fr;gap:14px;padding:18px 0;border-top:1px solid var(--line)}
+.timeline time{font-weight:700;font-size:14px;padding-top:1px}
+.timeline .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);margin-top:8px;justify-self:center}
+.timeline b{display:block;font-size:15.5px}
+.timeline span{color:var(--ink2);font-size:14px}
+.timeline .tag{display:inline-block;margin-top:7px;font-size:11.5px;color:var(--accent-ink);
+ border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);border-radius:999px;padding:2px 10px}
+@media(max-width:820px){
+ .itin{grid-template-columns:1fr}
+ .daylist{display:flex;overflow-x:auto;max-height:none;border-right:0;border-bottom:1px solid var(--line)}
+ .daybtn{flex:0 0 auto;width:auto;border-bottom:0;border-right:1px solid var(--line)}
+ .daybtn .c{display:none}.daydetail{padding:26px 22px}
+}
+
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tool{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:28px}
+.tool h3{font-family:var(--serif);font-size:21px;margin:10px 0 8px}
+.tool p{color:var(--ink2);font-size:14px;margin:0 0 20px}
+.tool output{font-family:var(--serif);font-size:36px;font-weight:700;display:block;line-height:1.15}
+.tool .unit{font-size:12.5px;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent);min-height:44px;margin-top:10px}
+.numrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.numrow label{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--muted);display:block}
+.numrow input{width:100%;min-height:48px;margin-top:5px;border:1px solid var(--line2);border-radius:10px;
+ background:var(--paper);padding:0 14px;font-size:16px}
+@media(max-width:900px){.tools{grid-template-columns:1fr}}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:56px 0 44px;color:var(--muted);font-size:13.5px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px}
+.foot b{color:var(--ink);font-family:var(--serif);font-size:17px;display:block;margin-bottom:10px}
+.foot a{color:var(--muted);text-decoration:none;display:block;padding:4px 0}
+.foot a:hover{color:var(--ink)}
+.foot-base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+ border-top:1px solid var(--line);margin-top:42px;padding-top:22px;font-size:12.5px}
+@media(max-width:820px){.foot{grid-template-columns:1fr 1fr}}
+
+/* dialog */
+dialog{border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);
+ width:min(620px,calc(100% - 32px));padding:0;box-shadow:0 32px 90px rgba(10,8,6,.35);overflow:hidden}
+dialog::backdrop{background:rgba(14,12,10,.56);backdrop-filter:blur(5px)}
+dialog .d-media{aspect-ratio:16/8;overflow:hidden}dialog .d-media img{width:100%;height:100%;object-fit:cover}
+dialog .d-body{padding:30px 34px 34px}
+dialog h3{font-family:var(--serif);font-size:32px;margin:10px 0 10px}
+dialog p{color:var(--ink2);margin:0}
+dialog .row{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* v4 fusion: legacy requirements in v3 design, mobile first */
+.burger{position:fixed;top:14px;right:16px;z-index:90;width:44px;height:44px;display:grid;place-items:center;background:transparent}
+.burger span{display:block;width:24px;height:2px;background:currentColor;margin:2.5px 0;color:var(--ink)}
+.drawer{position:fixed;inset:0;z-index:95;background:rgba(14,12,10,.5);backdrop-filter:blur(4px);display:none}
+.drawer.open{display:block}
+.drawer-panel{position:absolute;top:0;right:0;height:100%;width:min(360px,88vw);background:var(--paper);overflow:auto;padding:22px 24px 40px;box-shadow:var(--shadow)}
+.drawer-close{position:absolute;top:10px;right:14px;width:44px;height:44px;font-size:28px;line-height:1;background:none}
+.drawer h4{font-size:11px;letter-spacing:.22em;color:var(--muted);margin:26px 0 8px}
+.drawer a{display:flex;justify-content:space-between;padding:12px 2px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:48px;align-items:center}
+.drawer .sub{padding-left:18px;font-size:14px;color:var(--ink2)}
+.drawer .soon{color:var(--muted);font-size:12px}
+.settings{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:22px;margin-bottom:28px}
+.settings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.settings label{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--muted);display:block}
+.settings input,.settings select{width:100%;min-height:48px;margin-top:6px;border:1px solid var(--line2);border-radius:10px;background:var(--paper);padding:0 12px;font-size:16px}
+.seg{display:flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;margin-top:6px}
+.seg button{flex:1;min-height:48px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.settings-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.settings-foot .note{flex:1;min-width:220px;color:var(--muted);font-size:12.5px}
+.pills{position:sticky;top:68px;z-index:30;display:flex;gap:8px;overflow-x:auto;padding:12px 2px;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;min-height:44px;padding:0 16px;border:1px solid var(--line2);border-radius:999px;font-weight:600;font-size:14px;background:var(--surface)}
+.pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.manual-tabs{display:flex;gap:24px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none;margin-bottom:28px}
+.manual-tabs::-webkit-scrollbar{display:none}
+.mtab{flex:0 0 auto;min-height:52px;padding:12px 2px;color:var(--muted);border-bottom:2px solid transparent;font-size:15px}
+.mtab[aria-pressed="true"]{color:var(--ink);font-weight:700;border-bottom-color:var(--accent)}
+.panel{display:none}.panel.on{display:block}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--accent-ink);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);padding:2px 9px;border-radius:999px;margin-left:8px;vertical-align:2px}
+.cost{font-size:13px;color:var(--muted);margin-top:4px}
+.tip{margin-top:10px;padding:12px 14px;border-left:3px solid var(--accent);background:var(--paper);font-size:13.5px;color:var(--ink2);border-radius:0 10px 10px 0}
+.place{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:13.5px}
+.place a{color:var(--accent-ink);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.speak{width:44px;height:44px;border:1px solid var(--line2);border-radius:999px;font-size:17px}
+.alt{border-top:1px solid var(--line);padding:18px 0}
+.alt b{font-family:var(--serif);font-size:19px}
+.alt p,.panel p{color:var(--ink2)}
+.check{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line);min-height:52px}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--accent);flex:0 0 auto}
+table.data{width:100%;border-collapse:collapse;font-size:14.5px}
+table.data th,table.data td{padding:12px 8px;border-top:1px solid var(--line);text-align:left}
+table.data td:last-child,table.data th:last-child{text-align:right}
+.progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:14px 0 6px}
+.progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+@media(max-width:720px){
+ .settings-grid{grid-template-columns:1fr 1fr}.settings{padding:18px}
+ .hright .btn{display:none}.sample-tag{display:none}
+ .pills{top:64px;margin:0 -16px;padding-left:16px;padding-right:16px}
+ .daydetail{padding:24px 18px}.timeline li{grid-template-columns:52px 14px 1fr;gap:10px}
+ section{padding:52px 0}.hero-in{padding:64px 0 32px}
+}
+@media print{header,.burger,.drawer,.pills,.settings-foot,.feature-actions{display:none!important}section{padding:24px 0}}
+</style></head>
+<body>
+<header><div class="wrap hbar">
+ <a class="brand" href="#"><b>旅行计划库</b><span>TRAVEL LIBRARY</span></a>
+ <nav class="main" aria-label="主导航">
+  <a href="#featured">精选</a><a href="#destinations">目的地</a><a href="#standard">编辑标准</a><a href="#tools">工具</a>
+ </nav>
+ <div class="hright"><span class="sample-tag">设计样片</span>
+ <button class="btn btn-dark" onclick="document.getElementById('q').focus()">查找手册</button></div>
+</div></header>
+<button class="burger" id="burger" aria-label="打开目的地菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+<div class="drawer" id="drawer" role="dialog" aria-label="目的地菜单"><div class="drawer-panel">
+<button class="drawer-close" id="drawerClose" aria-label="关闭菜单">×</button>
+<div class="kicker">Destinations</div>
+<h4>置顶</h4><a href="#featured">土耳其 × 埃及 <span class="num">13 天</span></a>
+<h4>亚洲</h4><a href="#destinations">日本</a><a href="#destinations">新疆</a><a href="#destinations">泰国</a>
+<a href="#destinations">俄罗斯</a><a class="sub" href="#destinations">俄罗斯 · 贝加尔湖 <span class="soon">待制作</span></a><a class="sub" href="#destinations">俄罗斯 · 阿尔泰 <span class="soon">待制作</span></a><a class="sub" href="#destinations">俄罗斯 · 堪察加 <span class="soon">待制作</span></a>
+<h4>欧洲</h4><a href="#destinations">法国</a><a href="#destinations">德国</a>
+<a href="#destinations">俄罗斯</a><a class="sub" href="#destinations">俄罗斯 · 经典线</a><a class="sub" href="#destinations">俄罗斯 · 摩尔曼斯克 <span class="soon">待制作</span></a><a class="sub" href="#destinations">俄罗斯 · 高加索 <span class="soon">待制作</span></a>
+<a href="#destinations">白俄罗斯</a>
+<h4>非洲</h4><a href="#destinations">肯尼亚</a><a href="#destinations">塞舌尔 <span class="soon">待制作</span></a>
+</div></div>
+
+<div class="hero">
+ <div class="hero-media"><img alt="吉萨金字塔群" fetchpriority="high"
+  src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/1280px-All_Gizah_Pyramids.jpg"></div>
+ <div class="wrap hero-in">
+  <div class="kicker">Curated Travel Manuals</div>
+  <h1>把一趟旅行，<br>提前走一遍。</h1>
+  <p class="lede">每一本手册都按真实动线编排：几点出发、坐什么车、在哪一站取舍、预算花在哪里。出发前读完，路上只管走。</p>
+  <form class="searchbar" role="search" onsubmit="return false">
+   <div class="field"><label for="q">目的地</label>
+    <input id="q" type="search" placeholder="国家、城市或主题" autocomplete="off"></div>
+   <div class="field"><label for="fRegion">区域</label>
+    <select id="fRegion"><option value="all">全部区域</option><option value="asia">亚洲</option>
+    <option value="europe">欧洲</option><option value="africa">非洲</option></select></div>
+   <div class="field"><label for="fDays">时长</label>
+    <select id="fDays"><option value="all">不限天数</option><option value="short">9 天以内</option>
+    <option value="long">10 天以上</option></select></div>
+   <button class="go" type="submit">搜索手册</button>
+  </form>
+  <div class="hero-stats num">
+   <div class="hstat"><b>9</b><span>本精选手册</span></div>
+   <div class="hstat"><b>99</b><span>天逐日行程</span></div>
+   <div class="hstat"><b>3</b><span>个大洲</span></div>
+   <div class="hstat"><b>69</b><span>站博物馆讲解</span></div>
+  </div>
+ </div>
+</div>
+
+<main>
+<section id="featured" class="reveal"><div class="wrap">
+ <div class="feature">
+  <figure class="feature-media" style="margin:0">
+   <img alt="伊斯坦布尔圣索菲亚大教堂" loading="lazy"
+    src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Hagia_Sophia_%2848985978757%29.jpg/1280px-Hagia_Sophia_%2848985978757%29.jpg">
+   <figcaption>伊斯坦布尔 · 圣索菲亚大教堂 — 主线第一站</figcaption>
+  </figure>
+  <div>
+   <div class="kicker">Featured · 置顶主线</div>
+   <h3>土耳其 × 埃及<br>十三天</h3>
+   <p>两个文明古国一条线走完：伊斯坦布尔的海峡与清真寺，开罗的金字塔与大埃及博物馆，再沿尼罗河到卢克索，最后在红海边收尾。</p>
+   <div class="route-line">伊斯坦布尔 <i>→</i> 开罗 · 吉萨 <i>→</i> 卢克索 <i>→</i> 赫尔格达 <i>→</i> 伊斯坦布尔</div>
+   <table class="meta-table num">
+    <tr><th>行程</th><td>13 天 12 晚 · 逐日动线与交通段</td></tr>
+    <tr><th>最佳季节</th><td>10 月下旬 — 4 月上旬</td></tr>
+    <tr><th>强度</th><td>中等偏高 · 含两个清晨项目</td></tr>
+    <tr><th>附带</th><td>大埃及博物馆中文语音讲解 69 站</td></tr>
+   </table>
+   <div class="feature-actions">
+    <button class="btn btn-dark" onclick="document.getElementById('itinerary').scrollIntoView({behavior:'smooth'})">查看逐日行程</button>
+    <button class="btn btn-line" onclick="openGuide(0)">手册概览</button>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<hr class="rule">
+<section id="destinations" class="reveal"><div class="wrap">
+ <div class="sec-head"><div><div class="kicker">Destinations</div><h2>目的地手册</h2></div>
+ <p class="aside">不求全，只收值得专程去的地方。天数按真实距离与季节研究，不套模板。</p></div>
+ <div class="tabs" role="group" aria-label="按区域筛选">
+  <button class="tab" data-filter="all" aria-pressed="true">全部</button>
+  <button class="tab" data-filter="asia" aria-pressed="false">亚洲</button>
+  <button class="tab" data-filter="europe" aria-pressed="false">欧洲</button>
+  <button class="tab" data-filter="africa" aria-pressed="false">非洲</button>
+ </div>
+ <div class="grid" id="grid"></div>
+ <p class="empty" id="empty">没有符合条件的手册。调整区域或天数再试。</p>
+</div></section>
+
+<section id="standard" class="standard reveal"><div class="wrap">
+ <div class="sec-head"><div><div class="kicker">Editorial Standard</div><h2>手册的编辑标准</h2></div>
+ <p class="aside">价格会过期，动线不会。每本手册上线前按同一套标准核查，查不到的宁可留白。</p></div>
+ <div class="cols">
+  <div class="col"><div class="no">01</div><h3>动线先于景点</h3>
+   <p>景点之间怎么走、走多久、在哪换乘、行李怎么办，逐段写明。低价值停留直接删，并说明删的理由。</p></div>
+  <div class="col"><div class="no">02</div><h3>事实带出处</h3>
+   <p>票价、开放时间、签证政策以官方来源为准，标注核查日期。未经核实的价格只给参考区间，不写死。</p></div>
+  <div class="col"><div class="no">03</div><h3>预算可重算</h3>
+   <p>两档预算逐行列明，改人数、改档位立刻重算。住宿给到具体酒店与官方订房入口，不给模糊推荐。</p></div>
+ </div>
+</div></section>
+
+<section id="itinerary" class="reveal"><div class="wrap">
+ <div class="sec-head"><div><div class="kicker">Inside a Manual</div><h2>手册内部</h2></div>
+ <p class="aside">以土耳其 × 埃及为例。先填你的出发设置，全页日期、预算与订房条件随之重算。</p></div>
+ <div class="settings" aria-label="出发设置">
+  <div class="settings-grid">
+   <div><label for="setDate">出发日期</label><input id="setDate" type="date"></div>
+   <div><label for="setCity">出发城市</label><select id="setCity"></select></div>
+   <div id="customWrap" style="display:none"><label for="setIata">机场代码 IATA</label><input id="setIata" maxlength="3" placeholder="如 PEK" autocapitalize="characters"></div>
+   <div><label for="setPeople">人数</label><input id="setPeople" type="number" min="1" max="12" value="2"></div>
+   <div><label for="setRooms">房间</label><input id="setRooms" type="number" min="1" max="6" value="1"></div>
+   <div><label>预算档位</label><div class="seg" role="group" aria-label="预算档位">
+     <button id="tierEco" aria-pressed="true">经济档</button><button id="tierCom" aria-pressed="false">舒适档</button></div></div>
+  </div>
+  <div class="settings-foot">
+   <button class="btn btn-dark" id="copyBtn">复制全文行程</button>
+   <button class="btn btn-line" onclick="window.print()">打印 / PDF</button>
+   <button class="btn btn-line" id="audioBtn">下载讲解</button>
+   <button class="btn btn-line" id="clearBtn">清除本地设置</button>
+   <span class="note">设置只存在这台设备浏览器里；共用电脑他人可见，清浏览器数据会丢失，换设备不同步。</span>
+  </div>
+  <p class="note" id="setSummary" style="color:var(--muted);font-size:13.5px;margin:14px 0 0"></p>
+ </div>
+ <nav class="pills" id="pills" aria-label="路线"></nav>
+ <div class="manual-tabs" role="tablist" aria-label="手册页签">
+  <button class="mtab" data-panel="p-day" aria-pressed="true">每日行程</button>
+  <button class="mtab" data-panel="p-alt" aria-pressed="false">备选景点</button>
+  <button class="mtab" data-panel="p-hotel" aria-pressed="false">住宿方案</button>
+  <button class="mtab" data-panel="p-channel" aria-pressed="false">订房渠道</button>
+  <button class="mtab" data-panel="p-check" aria-pressed="false">预订清单</button>
+  <button class="mtab" data-panel="p-budget" aria-pressed="false">预算表</button>
+  <button class="mtab" data-panel="p-notes" aria-pressed="false">出行须知</button>
+  <button class="mtab" data-panel="p-official" aria-pressed="false">官方核验</button>
+ </div>
+ <div class="panel on" id="p-day">
+ <div class="itin">
+  <div class="daylist" id="daylist" role="group" aria-label="选择天数"></div>
+  <div class="daydetail" id="daydetail" aria-live="polite"></div>
+ </div></div>
+ <div class="panel" id="p-alt">
+  <div class="alt"><b>苏莱曼尼耶清真寺</b><span class="badge">值得</span><p>换掉 D10 下午的休息一小时；多走约 1.2 公里，换全城最好的天际线视角。体力不够时不换。</p></div>
+  <div class="alt"><b>地下水宫殿</b><span class="badge">顺路</span><p>就在老城动线上，排队超过 30 分钟就放弃，机会成本是当天的午餐节奏。</p></div>
+  <div class="alt"><b>一日往返棉花堡</b><span class="badge">不推荐专程</span><p>单程交通吃掉大半天，挤占伊斯坦布尔尾段，不进主线。</p></div>
+ </div>
+ <div class="panel" id="p-hotel"><p id="hotelIntro"></p><div id="hotelList"></div>
+  <p class="cost">价格为参考区间，核验日期见官方核验页；订前在官网确认双床、含早与免费取消。</p></div>
+ <div class="panel" id="p-channel">
+  <table class="data"><tr><th>渠道</th><th>适合</th><th>注意</th></tr>
+  <tr><td>酒店官网</td><td>确认双床与取消政策</td><td>价格不一定最低</td></tr>
+  <tr><td>OTA 平台</td><td>比价与中文客服</td><td>房型描述以酒店确认信为准</td></tr></table>
+  <p><button class="btn btn-line" id="copyCond">复制搜索条件</button></p></div>
+ <div class="panel" id="p-check"><div class="progress"><i id="checkBar"></i></div>
+  <p class="cost" id="checkLabel"></p><div id="checkList"></div></div>
+ <div class="panel" id="p-budget"><table class="data" id="budgetTable"></table>
+  <p class="cost">参考区间，核验后更新；改人数、房间或档位即时重算。汇率与票价以订票时官方渠道为准。</p></div>
+ <div class="panel" id="p-notes">
+  <div class="alt"><b>季节与节奏</b><p>10 月下旬至 4 月上旬最舒适；夏季正午避开露天景点，清晨项目只排在转场日之前。</p></div>
+  <div class="alt"><b>礼仪与拍照</b><p>清真寺内着装遮肩膝，礼拜时不拍照；拍人先征得同意。</p></div>
+  <div class="alt"><b>通讯与换汇</b><p>出发前装好 eSIM，现金只备小额；大额消费走卡并保留小票。</p></div>
+ </div>
+ <div class="panel" id="p-official">
+  <table class="data"><tr><th>事项</th><th>口径</th><th>核验</th></tr>
+  <tr><td>大埃及博物馆门票</td><td>官网 timed entry</td><td>2026-12-14</td></tr>
+  <tr><td>固力宫旋转舞</td><td>以官方月度节目单为准</td><td>出发前复核</td></tr>
+  <tr><td>吉萨入口</td><td>新游客中心进，电动接驳含票内</td><td>2026-12-16</td></tr></table>
+  <p class="cost">查不到官方出处的价格不写死，只给参考区间与复核方法。</p></div>
+</div></section>
+
+<hr class="rule">
+<section id="tools" class="reveal"><div class="wrap">
+ <div class="sec-head"><div><div class="kicker">Tools</div><h2>随行工具</h2></div>
+ <p class="aside">预算、AA 分账与语音讲解独立成页，不挤占手册正文；数据只存在你的设备上。</p></div>
+ <div class="tools">
+  <div class="tool"><div class="kicker">Budget</div><h3>预算估算</h3>
+   <p>按天数估算每人参考预算，正式手册中逐行拆分并标注核查日期。</p>
+   <output id="budgetOut" class="num">¥12,805</output><span class="unit" id="budgetLabel">13 天 · 每人参考</span>
+   <input type="range" id="budgetDays" min="5" max="16" value="13" aria-label="旅行天数"></div>
+  <div class="tool"><div class="kicker">Split</div><h3>AA 分账</h3>
+   <p>谁付了多少、每人应付多少、最后谁转给谁，实时算清并可复制到群聊。</p>
+   <output id="aaOut" class="num">¥250</output><span class="unit">每人应付</span>
+   <div class="numrow">
+    <div><label for="aaTotal">总金额 ¥</label><input id="aaTotal" type="number" value="1000" min="0"></div>
+    <div><label for="aaPeople">人数</label><input id="aaPeople" type="number" value="4" min="1"></div>
+   </div></div>
+  <div class="tool"><div class="kicker">Audio Guide</div><h3>博物馆语音讲解</h3>
+   <p>大埃及博物馆三版路线，缓存后馆内离线播放，每站有图与站位指引。</p>
+   <output class="num">69 站</output><span class="unit">精华 15 · 一小时 22 · 两小时 32</span>
+   <div style="margin-top:18px"><button class="btn btn-line" onclick="openGuide(0)">查看讲解结构</button></div></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="foot">
+  <div><b>旅行计划库</b>精选目的地手册：逐日动线、交通、住宿与预算，出发前走一遍。</div>
+  <div><b style="font-family:var(--sans);font-size:13px;letter-spacing:.16em">亚洲</b>
+   <a href="#destinations">日本</a><a href="#destinations">新疆</a><a href="#destinations">泰国</a></div>
+  <div><b style="font-family:var(--sans);font-size:13px;letter-spacing:.16em">欧洲</b>
+   <a href="#destinations">法国</a><a href="#destinations">德国</a><a href="#destinations">俄罗斯</a><a href="#destinations">白俄罗斯</a></div>
+  <div><b style="font-family:var(--sans);font-size:13px;letter-spacing:.16em">非洲</b>
+   <a href="#destinations">埃及</a><a href="#destinations">肯尼亚</a></div>
+ </div>
+ <div class="foot-base"><span>设计样片 v4 · 本地审核稿，未上线</span>
+ <span>摄影：Wikimedia Commons（CC 授权）· 价格为参考区间，以官方渠道为准 · 本站记录访客 IP / 城市 / 页面，保留 90 天 · 紧急情况先拨当地急救电话并联系中国领保 12308</span></div>
+</div></footer>
+
+<dialog id="detail" aria-labelledby="dTitle">
+ <div class="d-media"><img id="dImg" alt=""></div>
+ <div class="d-body"><div class="kicker" id="dKicker"></div><h3 id="dTitle"></h3><p id="dBody"></p>
+ <table class="meta-table num" id="dMeta"></table>
+ <div class="row"><button class="btn btn-dark" onclick="document.getElementById('detail').close()">返回手册列表</button>
+ <button class="btn btn-line" onclick="document.getElementById('detail').close();document.getElementById('itinerary').scrollIntoView({behavior:'smooth'})">看行程结构</button></div></div>
+</dialog>
+
+<script>
+const GUIDES=[
+ {t:"土耳其 × 埃及",local:"Türkiye × Mısır",days:13,region:"asia europe africa",season:"10月—4月",pace:"中等偏高",pin:"置顶主线",
+  img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/1280px-All_Gizah_Pyramids.jpg",
+  d:"伊斯坦布尔、开罗、吉萨、卢克索、赫尔格达一条线走完，附大埃及博物馆中文语音讲解。"},
+ {t:"日本",local:"日本 · 東京 — 大阪",days:11,region:"asia",season:"3月—5月 / 10月—11月",pace:"中等",
+  img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/KyotoFushimiInariLarge.jpg/1280px-KyotoFushimiInariLarge.jpg",
+  d:"東京、箱根、京都、大阪，当地文字地名、逐段交通与温泉住宿的取舍。"},
+ {t:"新疆",local:"中国 · 北疆环线",days:13,region:"asia",season:"6月—9月",pace:"偏高",
+  img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Tianchi_Lake.jpg/1280px-Tianchi_Lake.jpg",
+  d:"天山、湖泊与草原的长距离环线，车程、季节窗口与住宿点逐段核实。"},
+ {t:"泰国",local:"ประเทศไทย",days:12,region:"asia",season:"11月—2月",pace:"轻松",
+  img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Templo_Wat_Arun%2C_Bangkok%2C_Tailandia%2C_2013-08-22%2C_DD_30.jpg/1280px-Templo_Wat_Arun%2C_Bangkok%2C_Tailandia%2C_2013-08-22%2C_DD_30.jpg",
+  d:"曼谷与海岛的节奏分配，避开雨季与人潮的走法。"},
+ {t:"法国",local:"France",days:12,region:"europe",season:"4月—6月 / 9月—10月",pace:"中等",
+  img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg/1280px-Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg",
+  d:"巴黎与外省，博物馆预约、街区步行线与火车衔接。"},
+ {t:"俄罗斯",local:"Россия",days:9,region:"europe asia",season:"5月—9月",pace:"中等",
+  img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Saint_Basil%27s_Cathedral%2C_Red_Square%2C_Moscow%2C_Russia.jpg/1280px-Saint_Basil%27s_Cathedral%2C_Red_Square%2C_Moscow%2C_Russia.jpg",
+  d:"莫斯科与圣彼得堡经典线，宫殿与博物馆的预约顺序。"},
+ {t:"白俄罗斯",local:"Беларусь",days:8,region:"europe",season:"5月—9月",pace:"轻松",
+  img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/5_50_64_2f_-_Belarus_National_Library%2C_Minsk_2009_%283901618837%29.jpg/1280px-5_50_64_2f_-_Belarus_National_Library%2C_Minsk_2009_%283901618837%29.jpg",
+  d:"明斯克与城堡小镇，苏联建筑与东欧日常。"},
+ {t:"肯尼亚",local:"Kenya · Safari",days:9,region:"africa",season:"7月—10月",pace:"偏高",
+  img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Kenya%2C_Safari_%2832244650638%29.jpg/1280px-Kenya%2C_Safari_%2832244650638%29.jpg",
+  d:"草原季节、营地选择与长距离移动的真实成本。"},
+ {t:"德国",local:"Deutschland",days:12,region:"europe",season:"5月—6月 / 9月",pace:"中等",
+  img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Brandenburg_Gate_-_Brandenburger_Tor_-_Berlin_-_Germany_-_02.jpg/1280px-Brandenburg_Gate_-_Brandenburger_Tor_-_Berlin_-_Germany_-_02.jpg",
+  d:"柏林进、慕尼黑出，汽车文化与城市文化并行，另附八天简单版。"}
+];
+const grid=document.getElementById('grid');
+function render(list){
+ grid.innerHTML=list.map(g=>`<button class="card" data-i="${GUIDES.indexOf(g)}" aria-label="打开${g.t}手册概览">
+  <span class="card-media"><img loading="lazy" alt="${g.t}" src="${g.img}">${g.pin?`<span class="pin">${g.pin}</span>`:''}</span>
+  <span class="card-body"><span class="card-top"><h3>${g.t}</h3><span class="days num">${g.days} 天</span></span>
+  <span class="local">${g.local}</span><p>${g.d}</p>
+  <span class="card-meta"><div>最佳季节<b>${g.season}</b></div><div>强度<b>${g.pace}</b></div></span></span></button>`).join('');
+ document.getElementById('empty').style.display=list.length?'none':'block';
+ grid.querySelectorAll('.card').forEach(el=>el.onclick=()=>openGuide(+el.dataset.i));
+}
+function openGuide(i){
+ const g=GUIDES[i];
+ document.getElementById('dImg').src=g.img;document.getElementById('dImg').alt=g.t;
+ document.getElementById('dKicker').textContent=g.local;
+ document.getElementById('dTitle').textContent=g.t+' · '+g.days+' 天';
+ document.getElementById('dBody').textContent=g.d;
+ document.getElementById('dMeta').innerHTML=
+  `<tr><th>最佳季节</th><td>${g.season}</td></tr><tr><th>行程强度</th><td>${g.pace}</td></tr>`+
+  `<tr><th>手册内容</th><td>逐日动线 · 交通段 · 住宿两档 · 预算表 · 预订清单 · 官方来源</td></tr>`;
+ document.getElementById('detail').showModal();
+}
+let region='all';
+function apply(){
+ const q=document.getElementById('q').value.trim();
+ const fr=document.getElementById('fRegion').value;
+ const fd=document.getElementById('fDays').value;
+ const r=fr!=='all'?fr:region;
+ render(GUIDES.filter(g=>
+  (r==='all'||g.region.includes(r)) &&
+  (fd==='all'||(fd==='short'?g.days<=9:g.days>=10)) &&
+  (!q||(g.t+g.local+g.d).toLowerCase().includes(q.toLowerCase()))));
+}
+render(GUIDES);
+document.getElementById('q').addEventListener('input',apply);
+document.getElementById('fRegion').addEventListener('change',apply);
+document.getElementById('fDays').addEventListener('change',apply);
+document.querySelectorAll('.tab').forEach(tab=>tab.onclick=()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed','false'));
+ tab.setAttribute('aria-pressed','true');region=tab.dataset.filter;
+ document.getElementById('fRegion').value='all';apply();
+});
+
+const DAYS=[
+ {t:"抵达伊斯坦布尔",c:"伊斯坦布尔",rows:[["14:50","抵达伊斯坦布尔机场","接机后直达老城酒店，车程约一小时。"],["17:30","老城散步","只走酒店周边，熟悉街区与换汇点。","不排景点"],["19:00","晚餐与早睡","第一天只做一件事：把时差倒过来。"]]},
+ {t:"老城与飞往开罗",c:"伊斯坦布尔 → 开罗",rows:[["09:00","蓝色清真寺与圣索菲亚外观","上午人少，步行串联。"],["13:00","前往机场","预留充足值机时间。"],["18:30","抵达开罗","入住吉萨方向酒店，为次日清晨做准备。"]]},
+ {t:"吉萨高原与大埃及博物馆",c:"开罗 · 吉萨",rows:[["08:30","吉萨高原","新入口进，电动接驳含在票内，私家车不上高原。"],["12:30","午餐与休息","高原与博物馆之间留一小时，不硬赶。"],["14:00","大埃及博物馆","中文语音讲解精华版，图坦卡蒙展厅优先。","讲解 69 站"],["19:30","晚间二选一","回酒店休息，或固力宫旋转舞（以官方节目单为准）。"]]},
+ {t:"开罗老城与飞往卢克索",c:"开罗 → 卢克索",rows:[["09:00","洞穴教堂与老城","包车串联，避开正午暴晒。"],["15:00","飞往卢克索","国内段约一小时。"],["19:00","卢克索神庙夜访","体力允许再去，累了顺延到次日晚。","可顺延"]]},
+ {t:"卡纳克神庙",c:"卢克索",rows:[["08:00","卡纳克神庙","柱厅清晨光线最好，讲解约两小时。"],["下午","酒店休息","这一天故意留白，恢复体力。"]]},
+ {t:"热气球与帝王谷",c:"卢克索",rows:[["04:30","尼罗河西岸热气球","订第一个清晨并留备用清晨，天气取消可改期。","清晨项目"],["09:00","帝王谷","只挑值得进的墓室，不贪多。"],["16:00","哈布城或帆船日落","二选一，默认回酒店休息。","二选一"]]},
+ {t:"前往赫尔格达",c:"卢克索 → 赫尔格达",rows:[["09:00","包车前往红海","约四小时，途中休息一次。"],["下午","入住与海边散步","不安排出海，先适应。"]]},
+ {t:"红海出海",c:"赫尔格达",rows:[["08:00","浮潜船","三岛线或半日线按体力选，晕船药提前吃。"],["傍晚","整理行李","次日转场，今晚打包。"]]},
+ {t:"返回伊斯坦布尔",c:"赫尔格达 → 伊斯坦布尔",rows:[["上午","飞往伊斯坦布尔","转场日不排景点。"],["傍晚","加拉塔一带晚餐","住回老城或贝伊奥卢。"]]},
+ {t:"托普卡帕宫与老城",c:"伊斯坦布尔",rows:[["09:00","托普卡帕宫","开门即入，珍宝馆优先。"],["14:00","回酒店休息一小时","高强度日中段留白。"],["16:00","加拉塔桥日落","步行前往，晚餐在桥下。"]]},
+ {t:"博斯普鲁斯海峡",c:"伊斯坦布尔",rows:[["10:00","多尔玛巴赫切宫","预约时段入场。"],["15:00","渡轮到亚洲岸","于斯屈达尔看日落，晚餐后返回。"]]},
+ {t:"巴扎与土耳其浴",c:"伊斯坦布尔",rows:[["10:00","大巴扎与香料市场","只买清单上的东西，价格先问三家。"],["16:00","土耳其浴","行程尾声的恢复项目，提前预约。"]]},
+ {t:"离境",c:"伊斯坦布尔",rows:[["上午","慢上午","不排景点，退房后从容前往机场。"],["提前三小时","抵达机场","国际段预留充足缓冲。","缓冲"]]}
+];
+const daylist=document.getElementById('daylist'),detail=document.getElementById('daydetail');
+DAYS.forEach((d,i)=>{
+ const b=document.createElement('button');b.className='daybtn';b.dataset.i=i;
+ b.innerHTML=`<span class="d num">D${i+1}</span><span class="t">${d.t}</span><span class="c">${d.c}</span>`;
+ b.setAttribute('aria-label','第'+(i+1)+'天 '+d.t);b.onclick=()=>showDay(i);daylist.appendChild(b);
+});
+function showDay(i){
+ daylist.querySelectorAll('.daybtn').forEach((x,j)=>x.setAttribute('aria-pressed',String(j===i)));
+ const d=DAYS[i];
+ detail.innerHTML=`<div class="kicker">Day ${i+1} · ${d.c}</div><h3>${d.t}</h3>
+ <p class="sub">时间、交通与取舍写在同一行里，照着走即可。</p>
+ <ul class="timeline">${d.rows.map(r=>`<li><time class="num">${r[0]}</time><span class="dot"></span>
+ <div><b>${r[1]}</b><span>${r[2]}</span>${r[3]?`<br><span class="tag">${r[3]}</span>`:''}</div></li>`).join('')}</ul>`;
+}
+showDay(2);
+const bd=document.getElementById('budgetDays');
+function budget(){const d=+bd.value;
+ document.getElementById('budgetOut').textContent='¥'+(d*985).toLocaleString('zh-CN');
+ document.getElementById('budgetLabel').textContent=d+' 天 · 每人参考';}
+bd.addEventListener('input',budget);budget();
+function aa(){const t=+document.getElementById('aaTotal').value||0,p=Math.max(1,+document.getElementById('aaPeople').value||1);
+ document.getElementById('aaOut').textContent='¥'+(t/p).toLocaleString('zh-CN',{maximumFractionDigits:1});}
+document.getElementById('aaTotal').addEventListener('input',aa);
+document.getElementById('aaPeople').addEventListener('input',aa);aa();
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
+ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));}
+
+/* cursor effect retained, off by default */
+const CURSOR_EFFECT=false;
+const CITIES=[["北京 首都","PEK"],["上海 浦东","PVG"],["中国香港","HKG"],["济南 遥墙","TNA"],["伊斯坦布尔","IST"],["开罗","CAI"],["乌鲁木齐","URC"],["東京 成田","NRT"],["曼谷","BKK"],["巴黎","CDG"],["莫斯科 谢列梅捷沃","SVO"],["明斯克","MSQ"],["内罗毕","NBO"],["柏林","BER"]];
+const $=id=>document.getElementById(id);
+const citySel=$('setCity');
+citySel.innerHTML=CITIES.map(c=>`<option value="${c[1]}">${c[0]} ${c[1]}</option>`).join('')+'<option value="CUSTOM">其他机场（手填 IATA）</option>';
+let tier='eco';
+function settings(){return{date:$('setDate').value,city:citySel.value,iata:$('setIata').value.toUpperCase(),people:+$('setPeople').value||2,rooms:+$('setRooms').value||1,tier}}
+function save(){try{localStorage.setItem('v4-settings',JSON.stringify(settings()))}catch(e){}}
+function load(){try{const v=JSON.parse(localStorage.getItem('v4-settings')||'null');if(!v)return;
+ if(v.date)$('setDate').value=v.date;
+ if(CITIES.some(c=>c[1]===v.city))citySel.value=v.city;else if(v.city){citySel.value='CUSTOM';$('setIata').value=v.city}
+ if(v.iata)$('setIata').value=v.iata;$('setPeople').value=v.people||2;$('setRooms').value=v.rooms||1;tier=v.tier||'eco';}catch(e){}}
+const HOTELS={eco:[["伊斯坦布尔 · 老城","老城精选酒店","双床可确认 · 安静内院","¥520–680 / 晚"],["开罗 · 吉萨","金字塔景观酒店","双床 · 含早","¥380–520 / 晚"],["卢克索 · 东岸","尼罗河畔酒店","双床 · 步行到神庙","¥340–460 / 晚"]],
+com:[["伊斯坦布尔 · 老城","老城精品酒店","双床 · 含早 · 免费取消","¥860–1,100 / 晚"],["开罗 · 吉萨","吉萨度假酒店","双床 · 含早","¥720–940 / 晚"],["卢克索 · 东岸","尼罗河景观酒店","双床 · 含早","¥640–820 / 晚"]]};
+function recalc(){
+ const st=settings();save();
+ $('customWrap').style.display=st.city==='CUSTOM'?'block':'none';
+ $('tierEco').setAttribute('aria-pressed',String(tier==='eco'));
+ $('tierCom').setAttribute('aria-pressed',String(tier==='com'));
+ const code=st.city==='CUSTOM'?(st.iata||'—'):st.city;
+ const d=st.date?new Date(st.date+'T12:00:00'):null;
+ const end=d?new Date(d.getTime()+12*864e5):null;
+ const fmt=x=>x?(x.getMonth()+1)+'月'+x.getDate()+'日':'未选日期';
+ $('setSummary').textContent=`${code} 出发 · ${fmt(d)} — ${fmt(end)} · ${st.people} 人 ${st.rooms} 间 · ${tier==='eco'?'经济档':'舒适档'}。订房与机票链接将带入这些条件。`;
+ $('hotelIntro').textContent=`当前档位：${tier==='eco'?'经济档':'舒适档'} · ${st.rooms} 间 · 每段 3 家候选（样片示意段）。`;
+ $('hotelList').innerHTML=HOTELS[tier].map(h=>`<div class="alt"><b>${h[1]}</b><span class="badge">${h[0]}</span><p>${h[2]} · ${h[3]}（参考，订前官网确认）</p><button class="btn btn-line" style="min-height:44px">官网订房</button></div>`).join('');
+ const per=tier==='eco'?985:1420, hotel=tier==='eco'?560:880;
+ const rows=[["国际机票（参考）",3200],["境内交通",1450],["住宿（12 晚 / 间均摊）",Math.round(hotel*12*st.rooms/st.people)],["门票与讲解",980],["餐饮",2100],["保险通讯杂项",520]];
+ const total=rows.reduce((a,r)=>a+r[1],0);
+ $('budgetTable').innerHTML='<tr><th>项目</th><th>每人参考</th></tr>'+rows.map(r=>`<tr><td>${r[0]}</td><td class="num">¥${r[1].toLocaleString()}</td></tr>`).join('')+`<tr><td><b>合计（${st.people} 人 ${st.rooms} 间）</b></td><td class="num"><b>¥${total.toLocaleString()}</b></td></tr>`;
+}
+['setDate','setCity','setIata','setPeople','setRooms'].forEach(id=>$(id).addEventListener('change',recalc));
+$('setIata').addEventListener('input',recalc);
+$('tierEco').onclick=()=>{tier='eco';recalc()};$('tierCom').onclick=()=>{tier='com';recalc()};
+$('clearBtn').onclick=()=>{try{localStorage.removeItem('v4-settings');localStorage.removeItem('v4-checks')}catch(e){}location.reload()};
+$('copyBtn').onclick=async()=>{const st=settings();
+ const txt='土耳其 × 埃及 13 天\n'+DAYS.map((d,i)=>`D${i+1} ${d.t}（${d.c}）`).join('\n')+`\n${st.people} 人 ${st.rooms} 间 · ${tier==='eco'?'经济档':'舒适档'}`;
+ try{await navigator.clipboard.writeText(txt);$('copyBtn').textContent='已复制';setTimeout(()=>$('copyBtn').textContent='复制全文行程',1600)}catch(e){alert(txt)}};
+$('copyCond').onclick=async()=>{const st=settings();const t=`${st.date||''} ${st.people}人 ${st.rooms}间 双床 免费取消`;
+ try{await navigator.clipboard.writeText(t);$('copyCond').textContent='已复制'}catch(e){alert(t)}};
+$('audioBtn').onclick=()=>{document.getElementById('tools').scrollIntoView({behavior:'smooth'})};
+/* drawer */
+const drawer=$('drawer');
+function setDrawer(o){drawer.classList.toggle('open',o);$('burger').setAttribute('aria-expanded',String(o));$('burger').style.visibility=o?'hidden':'visible'}
+$('burger').onclick=()=>setDrawer(true);$('drawerClose').onclick=()=>setDrawer(false);
+drawer.addEventListener('click',e=>{if(e.target===drawer||e.target.closest('a'))setDrawer(false)});
+/* manual tabs */
+document.querySelectorAll('.mtab').forEach(t=>t.onclick=()=>{
+ document.querySelectorAll('.mtab').forEach(x=>x.setAttribute('aria-pressed','false'));
+ t.setAttribute('aria-pressed','true');
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===t.dataset.panel));
+});
+/* route pills + scrollspy-lite */
+const SEGMENTS=[["伊斯坦布尔",0],["开罗 · 吉萨",2],["卢克索",4],["赫尔格达",6],["伊斯坦布尔",8]];
+const pills=$('pills');
+SEGMENTS.forEach((sg,i)=>{const b=document.createElement('button');b.className='pill';b.textContent=sg[0]+(i<SEGMENTS.length-1?' →':'');
+ b.onclick=()=>{showDay(sg[1]);document.querySelector('.mtab[data-panel="p-day"]').click();
+  document.getElementById('p-day').scrollIntoView({behavior:'smooth',block:'start'})};pills.appendChild(b)});
+function syncPills(day){let cur=0;SEGMENTS.forEach((sg,i)=>{if(day>=sg[1])cur=i});
+ pills.querySelectorAll('.pill').forEach((p,i)=>p.setAttribute('aria-pressed',String(i===cur)));
+ const el=pills.children[cur];if(el&&el.scrollIntoView)try{el.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}catch(e){}}
+const _showDay=showDay;showDay=function(i){_showDay(i);syncPills(i)};
+/* checklist persistence */
+const CHECKS=[["国际机票","提前 2–3 个月比价，官网与平台同查"],["大埃及博物馆门票","官网选时段，出发前一周确认"],["卢克索热气球","订第一个清晨，书面锁定天气退改"],["酒店双床确认","订后邮件确认 twin 与免费取消"],["eSIM 与保险","出发前装好并截图保存保单"]];
+function renderChecks(){let saved=[];try{saved=JSON.parse(localStorage.getItem('v4-checks')||'[]')}catch(e){}
+ $('checkList').innerHTML=CHECKS.map((c,i)=>`<label class="check"><input type="checkbox" data-i="${i}" ${saved.includes(i)?'checked':''}><span><b>${c[0]}</b><br><span class="cost">${c[1]}</span></span></label>`).join('');
+ const done=saved.length;$('checkBar').style.width=(done/CHECKS.length*100)+'%';
+ $('checkLabel').textContent=`已完成 ${done} / ${CHECKS.length}`;
+ $('checkList').querySelectorAll('input').forEach(cb=>cb.onchange=()=>{
+  let v=[];try{v=JSON.parse(localStorage.getItem('v4-checks')||'[]')}catch(e){}
+  v=cb.checked?[...new Set([...v,+cb.dataset.i])]:v.filter(x=>x!==+cb.dataset.i);
+  try{localStorage.setItem('v4-checks',JSON.stringify(v))}catch(e){}renderChecks();});}
+/* enrich day detail: badge/cost/tip/place/speak/alternatives */
+const _sd2=showDay;showDay=function(i){_sd2(i);
+ const extra=document.createElement('div');
+ extra.innerHTML=`<div class="place"><span>İstanbul · القاهرة · الأقصر</span>
+ <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(DAYS[i].c)}" target="_blank" rel="noopener">地图</a>
+ <button class="speak" aria-label="朗读当地语言地名" id="speakBtn">♪</button></div>
+ <div class="tip">提示：景点间交通逐段预留缓冲；低价值停留已删，备选见「备选景点」并写明机会成本。费用为参考区间，订前复核。</div>
+ <div class="alt"><b>弹性备选</b><p>① 体力好：加一个顺路小景点，多花约 1 小时。② 累了：回酒店休息，删掉晚间活动，不影响次日。</p></div>`;
+ detail.appendChild(extra);
+ const sb=document.getElementById('speakBtn');
+ if(sb)sb.onclick=()=>{try{const u=new SpeechSynthesisUtterance(DAYS[i].c);u.lang=i<2||i>7?'tr-TR':'ar-EG';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};};
+load();recalc();renderChecks();showDay(2);
+</script></body></html>
