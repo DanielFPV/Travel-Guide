@@ -920,7 +920,7 @@ function gotoDay(n){
     const btn=row?[...row.querySelectorAll(".node")].find(b=>b.getAttribute("onclick")==="gotoDay("+n+")"):null;
     if(row&&btn){
       const r=btn.getBoundingClientRect(),rr=row.getBoundingClientRect();
-      row.scrollTo({left:btn.offsetLeft-(row.clientWidth-btn.offsetWidth)/2,behavior:reduce?"auto":"smooth"});
+      row.scrollTo({left:Math.max(0,Math.min(row.scrollWidth-row.clientWidth,row.scrollLeft+r.left-rr.left-(row.clientWidth-btn.offsetWidth)/2)),behavior:reduce?"auto":"smooth"});
     }
   };
   const cur=document.querySelector(".tab.on");
@@ -1287,7 +1287,7 @@ document.addEventListener("click",e=>{
   let cur=-1,ticking=false;
   function setActive(idx){
     const btns=[...row.querySelectorAll(".node")];
-    if(idx===cur&&(idx<0||(btns[idx]&&btns[idx].classList.contains("active"))))return;cur=idx;
+    cur=idx;
     btns.forEach((b,i)=>{
       const on=i===idx;
       b.classList.toggle("active",on);
@@ -1295,7 +1295,7 @@ document.addEventListener("click",e=>{
     });
     if(idx<0||!btns[idx])return;
     const btn=btns[idx],r=btn.getBoundingClientRect(),rr=row.getBoundingClientRect();
-    row.scrollTo({left:btn.offsetLeft-(row.clientWidth-btn.offsetWidth)/2,behavior:reduce.matches?"auto":"smooth"});
+    row.scrollTo({left:Math.max(0,Math.min(row.scrollWidth-row.clientWidth,row.scrollLeft+r.left-rr.left-(row.clientWidth-btn.offsetWidth)/2)),behavior:reduce.matches?"auto":"smooth"});
   }
   function update(){
     ticking=false;
