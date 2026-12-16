@@ -86,8 +86,8 @@ section{padding:56px 0}
 .meta th,.meta td{padding:10px 0;border-top:1px solid var(--line);text-align:left}
 .meta th{color:var(--muted);font-weight:500;width:104px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-a.card{text-decoration:none;color:inherit}.card *{text-decoration:none}.card{position:relative;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1),border-color .55s;will-change:transform;backface-visibility:hidden}
-.card{transform-origin:center bottom}.card:hover{box-shadow:0 6px 12px rgba(22,21,19,.08),0 40px 80px -20px rgba(22,21,19,.36);transform:translateY(-12px) scale(1.06);z-index:3;border-color:var(--line2)}
+a.card{text-decoration:none;color:inherit}.card *{text-decoration:none}.card{position:relative;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .38s cubic-bezier(.22,1,.36,1),transform .38s cubic-bezier(.22,1,.36,1),border-color .38s;will-change:transform;backface-visibility:hidden}
+.card{transform-origin:center bottom}.card:hover{box-shadow:0 6px 12px rgba(22,21,19,.08),0 40px 80px -20px rgba(22,21,19,.36);transform:translateY(-16px) scale(1.10);z-index:3;border-color:var(--line2)}
 .card-media{aspect-ratio:16/10;overflow:hidden;position:relative}
 .card-media img{width:100%;height:100%;object-fit:cover}
 
@@ -310,10 +310,7 @@ h1,h2,h3,p,.set-summary,.panel,.card,.day,.note{overflow-wrap:break-word}
 <div class="wrap hero-in"><div class="hero-grid"><div class="hero-copy"><div class="kicker">Curated Travel Manuals</div>
 <h1>把一趟旅行，<br>提前走一遍。</h1>
 <p>逐日行程、交通、住宿与预算，一本走完。</p>
-<div class="chips" role="group" aria-label="按区域筛选">
-<button class="chip" data-r="all" aria-pressed="true">全部</button><button class="chip" data-r="asia" aria-pressed="false">亚洲</button>
-<button class="chip" data-r="europe" aria-pressed="false">欧洲</button><button class="chip" data-r="africa" aria-pressed="false">非洲</button>
-</div></div>
+</div>
 <aside class="audio-card"><div class="kicker">Audio Guide</div><h3>大埃及博物馆<br>中文语音讲解</h3><p>缓存后馆内离线播放 · 共 69 站</p><div class="vers"><span>精华 15 站</span><span>一小时 22 站</span><span>两小时 32 站</span></div><a class="btn" href="gem-audio.html">打开讲解</a></aside>
 </div></div></div>
 
@@ -375,9 +372,6 @@ function renderGuides(){
  <span class="card-meta"><div>最佳季节<b>${g.season}</b></div><div>强度<b>${g.pace}</b></div></span></span></a>`).join('');
  $('empty').style.display=list.length?'none':'block';
 }
-document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
- document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));
- c.setAttribute('aria-pressed','true');region=c.dataset.r;renderGuides();});
 renderGuides();
 
 /* 抽屉 */
