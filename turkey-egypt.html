@@ -2075,7 +2075,7 @@ syncCustom();
 $("#start").value=C.start;syncDatePh();
 $("#start").addEventListener("input",syncDatePh);$("#start").addEventListener("change",syncDatePh);$("#start").addEventListener("blur",syncDatePh);
 $("#pax").value=C.pax;$("#tier").value=String(C.tier);
-["start","from","fromCustom","pax","rooms","tier"].forEach(id=>$("#"+id).addEventListener("change",()=>{
+["start","from","fromCustom","pax","tier"].forEach(id=>$("#"+id).addEventListener("change",()=>{
   C.start=$("#start").value;syncDatePh();
   C.from=$("#from").value;
   C.custom=($("#fromCustom").value||"").toUpperCase().replace(/[^A-Z]/g,"").slice(0,3);
