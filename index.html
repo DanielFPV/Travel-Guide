@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://thumb.wikimedia.org" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>旅行计划库 · Travel Guide</title>
 <meta name="description" content="逐日动线、交通、住宿与预算都核实过的精选旅行手册。">
@@ -271,6 +272,12 @@ img,video,iframe,table,pre{max-width:100%}
 table{overflow-wrap:anywhere}
 .pills,.tabs,.chips,.route,.stickynav,.sticky-nav{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
 h1,h2,h3,p,.set-summary,.panel,.card,.day,.note{overflow-wrap:break-word}
+</style><style>/* 整卡 Dock 放大：压过入场动画 .rv.in，图片本身不缩放 */
+.card-media img,.feature-media img{transition:none!important;transform:none!important}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ a.card.rv.in:hover,a.card:hover{transform:translateY(-16px) scale(1.10)!important;z-index:5;position:relative}
+ a.card:hover .card-media img{transform:none!important}
+}
 </style></head>
 <body>
 <header class="topbar">
@@ -306,7 +313,7 @@ h1,h2,h3,p,.set-summary,.panel,.card,.day,.note{overflow-wrap:break-word}
 </div></div>
 
 <div id="libraryView">
-<div class="hero"><div class="hero-media"><img alt="吉萨金字塔群" fetchpriority="high" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/1280px-All_Gizah_Pyramids.jpg"></div>
+<div class="hero"><div class="hero-media"><img alt="吉萨金字塔群" fetchpriority="high" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/960px-All_Gizah_Pyramids.jpg"></div>
 <div class="wrap hero-in"><div class="hero-grid"><div class="hero-copy"><div class="kicker">Curated Travel Manuals</div>
 <h1>把一趟旅行，<br>提前走一遍。</h1>
 <p>逐日行程、交通、住宿与预算，一本走完。</p>
@@ -316,7 +323,7 @@ h1,h2,h3,p,.set-summary,.panel,.card,.day,.note{overflow-wrap:break-word}
 
 <main>
 <section><div class="wrap"><div class="feature">
-<figure class="feature-media"><img alt="伊斯坦布尔圣索菲亚大教堂" loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Hagia_Sophia_%2848985978757%29.jpg/1280px-Hagia_Sophia_%2848985978757%29.jpg">
+<figure class="feature-media"><img alt="伊斯坦布尔圣索菲亚大教堂" loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Hagia_Sophia_%2848985978757%29.jpg/960px-Hagia_Sophia_%2848985978757%29.jpg">
 <figcaption>伊斯坦布尔 · 圣索菲亚大教堂 — 主线第一站</figcaption></figure>
 <div><div class="kicker">Featured</div><h3>土耳其 × 埃及 十三天</h3>
 <p>伊斯坦布尔的海峡与清真寺，开罗的金字塔与大埃及博物馆，沿尼罗河到卢克索，最后在红海边收尾。</p>
@@ -353,7 +360,7 @@ h1,h2,h3,p,.set-summary,.panel,.card,.day,.note{overflow-wrap:break-word}
 const $=id=>document.getElementById(id);
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)};
 const GUIDES=[
-{t:"土耳其 × 埃及",href:"turkey-egypt.html",local:"Türkiye × Mısır",days:13,region:"asia europe africa",season:"10月—4月",pace:"中等偏高",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/1280px-All_Gizah_Pyramids.jpg",d:"海峡与清真寺、金字塔与大埃及博物馆、尼罗河神庙，最后到红海边。"},
+{t:"土耳其 × 埃及",href:"turkey-egypt.html",local:"Türkiye × Mısır",days:13,region:"asia europe africa",season:"10月—4月",pace:"中等偏高",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/960px-All_Gizah_Pyramids.jpg",d:"海峡与清真寺、金字塔与大埃及博物馆、尼罗河神庙，最后到红海边。"},
 {t:"日本",href:"japan.html",local:"日本 · 東京 — 大阪",days:11,region:"asia",season:"3月—5月 / 10月—11月",pace:"中等",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/KyotoFushimiInariLarge.jpg/1280px-KyotoFushimiInariLarge.jpg",d:"東京的街区、箱根的温泉、京都的寺社与大阪的夜市，一条线慢慢走。"},
 {t:"新疆",href:"xinjiang.html",local:"中国 · 北疆环线",days:13,region:"asia",season:"6月—9月",pace:"偏高",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Tianchi_Lake.jpg/1280px-Tianchi_Lake.jpg",d:"天山雪峰、赛里木湖、那拉提草原与喀什古城，夏天的北疆环线。"},
 {t:"泰国",href:"thailand.html",local:"ประเทศไทย",days:12,region:"asia",season:"11月—2月",pace:"轻松",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Templo_Wat_Arun%2C_Bangkok%2C_Tailandia%2C_2013-08-22%2C_DD_30.jpg/1280px-Templo_Wat_Arun%2C_Bangkok%2C_Tailandia%2C_2013-08-22%2C_DD_30.jpg",d:"曼谷的寺庙与夜市、清迈山城、甲米海岛，旱季的慢节奏。"},
@@ -366,7 +373,7 @@ let region='all';
 function renderGuides(){
  const list=GUIDES.filter(g=>region==='all'||g.region.includes(region));
  $('grid').innerHTML=list.map(g=>`<a class="card" href="${g.href}" aria-label="打开${g.t}手册">
- <span class="card-media"><img loading="lazy" alt="${g.t}" src="${g.img}"></span>
+ <span class="card-media"><img loading="lazy" decoding="async" alt="${g.t}" src="${g.img.replace('/1280px-','/500px-')}" srcset="${g.img.replace('/1280px-','/500px-')} 500w, ${g.img.replace('/1280px-','/960px-')} 960w" sizes="(max-width:640px) 118px, (max-width:1100px) 45vw, 400px"></span>
  <span class="card-body"><span class="card-top"><h3>${g.t}</h3><span class="days num">${g.days} 天</span></span>
  <span class="local">${g.local}</span><p>${g.d}</p>
  <span class="card-meta"><div>最佳季节<b>${g.season}</b></div><div>强度<b>${g.pace}</b></div></span></span></a>`).join('');

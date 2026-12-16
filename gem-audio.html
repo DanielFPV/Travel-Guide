@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<link rel="preconnect" href="https://thumb.wikimedia.org" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>大埃及博物馆 · 中文语音讲解</title>
 <meta name="description" content="大埃及博物馆中文语音讲解：精华版26分钟、一小时版、两小时版，按步行顺序逐站播放。">
@@ -353,7 +354,7 @@ function renderCards(){
   const V=GEM_AUDIO[ver];
   document.getElementById("cards").innerHTML=V.items.map((it,i)=>{
     const im=imgFor(it[0]);
-    const fig=im?`<figure><img src="${im[0]}" alt="${esc(im[1])}" loading="lazy" style="object-position:${im[4]||'50% 50%'}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}else{this.closest('.stop').classList.add('noimg');this.closest('figure').remove()}"><figcaption>${esc(im[1])}</figcaption></figure>`:"";
+    const fig=im?`<figure><img decoding="async" src="${im[0]}" alt="${esc(im[1])}" loading="lazy" style="object-position:${im[4]||'50% 50%'}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}else{this.closest('.stop').classList.add('noimg');this.closest('figure').remove()}"><figcaption>${esc(im[1])}</figcaption></figure>`:"";
     return `
   <article class="stop${im?"":" noimg"}" id="stop-${i}">
     <div>
