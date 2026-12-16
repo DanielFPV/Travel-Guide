@@ -101,8 +101,71 @@ h1,h2,h3,p,.set-summary,.panel,.card,.day,.note{overflow-wrap:break-word}
  input,select,textarea{color-scheme:dark}
 }
 @media(prefers-color-scheme:light){html{color-scheme:light}}
+</style><style>.lib-menu-btn{position:absolute;top:18px;right:18px;z-index:10020;width:46px;height:46px;padding:0;border:none;border-radius:0;background:transparent;box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;transition:opacity .18s ease,visibility .18s ease}
+.lib-menu-btn span{display:block;width:18px;height:2px;background:var(--tx);border-radius:2px;transition:transform .2s,opacity .2s}
+.lib-menu-btn:hover span{background:var(--gold)}
+.lib-menu-btn[aria-expanded="true"]{opacity:0;visibility:hidden;pointer-events:none}
+.lib-menu-btn:focus-visible,.lib-close:focus-visible,a.lib-item:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.lib-backdrop{position:fixed;inset:0;z-index:10018;background:rgba(24,19,12,.45);backdrop-filter:blur(2px);cursor:pointer}
+.lib-drawer{position:fixed;top:0;right:0;z-index:10019;width:min(420px,94vw);height:100dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;cursor:auto;user-select:text;background:var(--bg);color:var(--tx);border-left:1px solid var(--line2);box-shadow:-24px 0 60px -24px rgba(60,45,20,.45);padding:26px 24px 40px;transform:translateX(105%);transition:transform .28s ease}
+.lib-drawer.open{transform:translateX(0)}
+.lib-drawer-head{position:sticky;top:-26px;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:-26px -24px 18px;padding:26px 24px 18px;background:var(--bg);border-bottom:1px solid var(--line)}
+.lib-kicker{font-size:11px;letter-spacing:.28em;color:var(--tx3);font-weight:700}
+.lib-drawer-head h2{font-family:var(--serif);font-size:28px;line-height:1.25;margin:6px 0 6px;font-weight:600}
+.lib-drawer-head p{margin:0;font-size:13px;color:var(--tx2);line-height:1.7}
+.lib-close{flex:0 0 auto;width:40px;height:40px;padding:0;border:none;border-radius:0;font-size:24px;line-height:1;background:transparent;box-shadow:none;color:var(--tx);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lib-close:hover{color:var(--gold)}
+.lib-pinned{margin-bottom:8px}
+.lib-sec{margin-top:24px}
+.lib-sec-h{display:flex;align-items:baseline;gap:10px;font-family:var(--serif);font-size:19px;font-weight:600;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.lib-sec-h small{font-family:var(--sans);font-size:11px;letter-spacing:.24em;color:var(--tx3);font-weight:700}
+.lib-list{display:flex;flex-direction:column}
+.lib-item{display:flex;align-items:center;gap:12px;padding:11px 10px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--tx);border-radius:6px}
+a.lib-item{cursor:pointer}
+a.lib-item:hover{background:var(--card)}
+a.lib-item:hover .lib-item-name{color:var(--gold)}
+.lib-item.is-soon{opacity:.58;cursor:default}
+.lib-item.is-sub{margin-left:18px;padding:9px 10px;border-left:2px solid var(--line2);border-radius:0 6px 6px 0}
+.lib-item.is-sub .lib-item-name{font-size:14px}
+.lib-item.is-pinned{border:1px solid var(--gold);background:var(--card);padding:14px 14px}
+.lib-num{font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:800}
+.lib-item-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.lib-item-name{font-weight:700;font-size:15px;line-height:1.45}
+.lib-item-sub{font-size:12.5px;color:var(--tx2);line-height:1.6}
+.lib-badge{flex:0 0 auto;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--tx3);background:var(--card2)}
+.lib-badge.live{color:var(--gold);border-color:var(--gold);background:var(--card)}
+.lib-parent{display:flex;flex-direction:column;padding:13px 10px 5px}.lib-parent .lib-item-name{font-size:15px}.lib-item-sub{word-break:keep-all;overflow-wrap:break-word}
+.lib-foot{margin-top:28px;font-size:12.5px;color:var(--tx3);line-height:1.8;border-left:2px solid var(--line2);padding-left:12px}
+body.lib-open{overflow:hidden}
+@media (max-width:640px){.lib-menu-btn{top:12px;right:12px;width:44px;height:44px}.lib-drawer{width:100vw;border-left:none;padding:22px 18px 36px}.lib-drawer-head{top:-22px;margin:-22px -18px 18px;padding:22px 18px 16px}}
+@media (prefers-reduced-motion:reduce){.lib-drawer,.lib-menu-btn,.lib-menu-btn span{transition:none}}
+@media print{.lib-menu-btn,.lib-backdrop,.lib-drawer{display:none !important}}</style><style>/* 二级页菜单统一跟随系统深浅色 */
+.lib-drawer,.lib-drawer-head{background:#faf9f6!important;color:#161513!important}
+.lib-drawer .lib-item,.lib-drawer .lib-close,.lib-drawer .lib-item-name{color:#161513!important}
+.lib-drawer .lib-item-sub,.lib-drawer .lib-drawer-head p{color:#4c4842!important}
+.lib-menu-btn span{background:#161513!important}
+.tg-topbar{background:#faf9f6!important;color:#161513!important;border-bottom-color:#e4ded2!important}
+@media(prefers-color-scheme:dark){
+.lib-drawer,.lib-drawer-head{background:#141311!important;color:#f2efe8!important;border-left-color:#4a453a!important}
+.lib-drawer .lib-item,.lib-drawer .lib-close,.lib-drawer .lib-item-name{color:#f2efe8!important}
+.lib-drawer .lib-item-sub,.lib-drawer .lib-drawer-head p{color:#c9c3b6!important}
+.lib-drawer .lib-item:hover,.lib-drawer .lib-item.is-pinned{background:#201e1a!important}
+.lib-menu-btn span{background:#f2efe8!important}
+.tg-topbar{background:#141311!important;color:#f2efe8!important;border-bottom-color:#35312a!important}
+}
 </style></head>
-<body><div class="tg-topbar"><a class="tg-back" href="index.html">← 旅行计划库</a><span class="tg-brand">Travel Guide</span></div><div class="wrap">
+<body><div class="tg-topbar"><a class="tg-back" href="index.html">← 旅行计划库</a><span class="tg-brand">Travel Guide</span></div><button type="button" id="libMenuBtn" class="lib-menu-btn" aria-label="打开世界旅行计划库菜单" aria-expanded="false" aria-controls="libDrawer"><span></span><span></span><span></span></button>
+<div id="libBackdrop" class="lib-backdrop" hidden></div>
+<aside id="libDrawer" class="lib-drawer" role="dialog" aria-modal="true" aria-labelledby="libDrawerTitle" hidden>
+  <div class="lib-drawer-head">
+    <div><div class="lib-kicker">WORLD TRAVEL LIBRARY</div><h2 id="libDrawerTitle">世界旅行计划库</h2></div>
+    <button type="button" id="libCloseBtn" class="lib-close" aria-label="关闭菜单">×</button>
+  </div>
+  <div class="lib-pinned">
+    <a class="lib-item is-pinned" href="turkey-egypt.html"><span class="lib-num">01</span><span class="lib-item-main"><span class="lib-item-name">土耳其 × 埃及 13 天</span><span class="lib-item-sub">İstanbul · القاهرة · الأقصر · الغردقة</span></span></a>
+  </div>
+  <section class="lib-sec" aria-label="亚洲"><h3 class="lib-sec-h"><span>亚洲</span><small>ASIA</small></h3><div class="lib-list"><a class="lib-item" href="xinjiang.html"><span class="lib-item-main"><span class="lib-item-name">中国 · 新疆</span><span class="lib-item-sub">乌鲁木齐 · 伊犁 · 独库 · 喀什 · 帕米尔</span></span></a><a class="lib-item" href="japan.html"><span class="lib-item-main"><span class="lib-item-name">日本</span><span class="lib-item-sub">東京 · 鎌倉 · 箱根 · 京都 · 大阪</span></span></a><a class="lib-item" href="thailand.html"><span class="lib-item-main"><span class="lib-item-name">泰国</span><span class="lib-item-sub">กรุงเทพมหานคร · เชียงใหม่ · กระบี่</span></span></a><div class="lib-parent"><span class="lib-item-name">俄罗斯</span><span class="lib-item-sub">贝加尔湖 · 阿尔泰 · 堪察加</span></div><span class="lib-item is-soon is-sub" aria-disabled="true"><span class="lib-item-main"><span class="lib-item-name">贝加尔湖</span><span class="lib-item-sub">Иркутск · Ольхон</span></span></span><span class="lib-item is-soon is-sub" aria-disabled="true"><span class="lib-item-main"><span class="lib-item-name">阿尔泰</span><span class="lib-item-sub">Алтай · 山地风光</span></span></span><span class="lib-item is-soon is-sub" aria-disabled="true"><span class="lib-item-main"><span class="lib-item-name">堪察加</span><span class="lib-item-sub">Камчатка · 火山 · 棕熊 · 间歇泉</span></span></span></div></section><section class="lib-sec" aria-label="欧洲"><h3 class="lib-sec-h"><span>欧洲</span><small>EUROPE</small></h3><div class="lib-list"><a class="lib-item" href="france.html"><span class="lib-item-main"><span class="lib-item-name">法国</span><span class="lib-item-sub">Paris · Provence · Nice</span></span></a><a class="lib-item" href="germany.html"><span class="lib-item-main"><span class="lib-item-name">德国</span><span class="lib-item-sub">Berlin · Köln · Stuttgart · München</span></span></a><div class="lib-parent"><span class="lib-item-name">俄罗斯</span><span class="lib-item-sub">经典线 · 摩尔曼斯克 · 高加索</span></div><a class="lib-item is-sub" href="russia-classic.html"><span class="lib-item-main"><span class="lib-item-name">经典线</span><span class="lib-item-sub">Москва · Санкт-Петербург</span></span></a><span class="lib-item is-soon is-sub" aria-disabled="true"><span class="lib-item-main"><span class="lib-item-name">摩尔曼斯克</span><span class="lib-item-sub">Мурманск · 极光 · Териберка</span></span></span><span class="lib-item is-soon is-sub" aria-disabled="true"><span class="lib-item-main"><span class="lib-item-name">高加索</span><span class="lib-item-sub">Кавказ · 山地风光</span></span></span><a class="lib-item" href="belarus.html"><span class="lib-item-main"><span class="lib-item-name">白俄罗斯</span><span class="lib-item-sub">Мінск · Нясвіж · Брэст</span></span></a></div></section><section class="lib-sec" aria-label="非洲"><h3 class="lib-sec-h"><span>非洲</span><small>AFRICA</small></h3><div class="lib-list"><a class="lib-item" href="kenya.html"><span class="lib-item-main"><span class="lib-item-name">肯尼亚</span><span class="lib-item-sub">Nairobi · Amboseli · Naivasha · Maasai Mara</span></span></a><span class="lib-item is-soon" aria-disabled="true"><span class="lib-item-main"><span class="lib-item-name">塞舌尔</span><span class="lib-item-sub">Seychelles · 海岛</span></span></span></div></section>
+</aside><div class="wrap">
 <div class="top"><a class="back" href="turkey-egypt.html">← 返回土耳其 × 埃及手册</a>
 <h1>防坑技巧</h1><p class="lead">伊斯坦布尔与埃及自由行常见套路：会遇到什么、对方怎么说、你怎么处理，附一句当地语。出发前通读一遍，现场心里有底。</p></div>
 
@@ -183,4 +246,41 @@ h1,h2,h3,p,.set-summary,.panel,.card,.day,.note{overflow-wrap:break-word}
 
 <div class="foot">通用模板页，不含任何一次具体出行的个人信息。内容为经验整理，价格均为参考区间（人民币），以现场与官方信息为准。图片来源见各卡标注。</div>
 </div><script>/* 主题跟随系统：同步地址栏颜色 */(function(){function sync(){var d=matchMedia("(prefers-color-scheme: dark)").matches;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",d?"#171410":"#faf7f0");document.documentElement.style.colorScheme=d?"dark":"light"}sync();try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",sync)}catch(e){}})();</script><script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver'in window))return;var els=document.querySelectorAll('.day,.note,.hrow');if(!els.length)return;els.forEach(function(e){e.classList.add('rv')});var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.05});els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},2500)})();</script>
-</body></html>
+<script>
+(function(){
+  var btn=document.getElementById('libMenuBtn'),drawer=document.getElementById('libDrawer'),backdrop=document.getElementById('libBackdrop'),closeBtn=document.getElementById('libCloseBtn');
+  if(!btn||!drawer||!backdrop||!closeBtn)return;
+  var lastFocus=null,isOpen=false,closeTimer=null;
+  function openMenu(){
+    if(isOpen)return;isOpen=true;if(closeTimer){clearTimeout(closeTimer);closeTimer=null;}
+    lastFocus=document.activeElement;
+    backdrop.hidden=false;drawer.hidden=false;
+    requestAnimationFrame(function(){drawer.classList.add('open');});
+    btn.setAttribute('aria-expanded','true');
+    document.body.classList.add('lib-open');
+    closeBtn.focus();
+  }
+  function closeMenu(){
+    if(!isOpen)return;isOpen=false;
+    drawer.classList.remove('open');
+    btn.setAttribute('aria-expanded','false');
+    document.body.classList.remove('lib-open');
+    closeTimer=setTimeout(function(){if(!isOpen){drawer.hidden=true;backdrop.hidden=true;}},280);
+    if(lastFocus&&lastFocus.focus&&lastFocus!==document.body)lastFocus.focus();else btn.focus();
+  }
+  btn.addEventListener('click',function(){isOpen?closeMenu():openMenu();});
+  closeBtn.addEventListener('click',closeMenu);
+  backdrop.addEventListener('click',closeMenu);
+  drawer.addEventListener('click',function(e){if(e.target.closest('a.lib-item'))closeMenu();});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&isOpen)closeMenu();
+    if(e.key==='Tab'&&isOpen){
+      var f=drawer.querySelectorAll('a[href],button:not([disabled])');
+      if(!f.length)return;
+      var first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
+  });
+})();
+</script></body></html>

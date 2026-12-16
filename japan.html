@@ -501,6 +501,20 @@ h1,h2,h3,p,.set-summary,.panel,.card,.day,.note{overflow-wrap:break-word}
  input,select,textarea{color-scheme:dark}
 }
 @media(prefers-color-scheme:light){html{color-scheme:light}}
+</style><style>/* 二级页菜单统一跟随系统深浅色 */
+.lib-drawer,.lib-drawer-head{background:#faf9f6!important;color:#161513!important}
+.lib-drawer .lib-item,.lib-drawer .lib-close,.lib-drawer .lib-item-name{color:#161513!important}
+.lib-drawer .lib-item-sub,.lib-drawer .lib-drawer-head p{color:#4c4842!important}
+.lib-menu-btn span{background:#161513!important}
+.tg-topbar{background:#faf9f6!important;color:#161513!important;border-bottom-color:#e4ded2!important}
+@media(prefers-color-scheme:dark){
+.lib-drawer,.lib-drawer-head{background:#141311!important;color:#f2efe8!important;border-left-color:#4a453a!important}
+.lib-drawer .lib-item,.lib-drawer .lib-close,.lib-drawer .lib-item-name{color:#f2efe8!important}
+.lib-drawer .lib-item-sub,.lib-drawer .lib-drawer-head p{color:#c9c3b6!important}
+.lib-drawer .lib-item:hover,.lib-drawer .lib-item.is-pinned{background:#201e1a!important}
+.lib-menu-btn span{background:#f2efe8!important}
+.tg-topbar{background:#141311!important;color:#f2efe8!important;border-bottom-color:#35312a!important}
+}
 </style></head>
 <body><script>try{document.body.classList.toggle("light",matchMedia("(prefers-color-scheme: dark)").matches)}catch(e){}</script><div class="tg-topbar"><a class="tg-back" href="index.html">← 旅行计划库</a><span class="tg-brand">Travel Guide</span></div>
 <a href="#main" class="skip-link">跳转到正文</a>
