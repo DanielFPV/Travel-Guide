@@ -53,7 +53,7 @@ summary{color:var(--tx2);cursor:pointer;font-size:13.5px;letter-spacing:.06em}
 .route p{font-size:13px;color:var(--tx2);margin:10px 0 0}
 .route .f-tx{fill:var(--tx)}.route .f-tx2{fill:var(--tx2)}.route .f-gold{fill:var(--gold)}.route .f-gold2{fill:var(--gold2)}.route .f-card{fill:var(--card)}.route .s-gold{stroke:var(--gold)}.route .s-line{stroke:var(--line)}.route .s-line2{stroke:var(--gold);opacity:.55}
 .route p a{color:var(--gold2)}
-.stop figure{margin:0;display:flex;flex-direction:column;align-self:start}
+.stop figure{margin:0;display:flex;flex-direction:column;align-self:start;overflow:hidden;border-radius:12px}
 .stop figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px;display:block;background:var(--line)}
 .stop figcaption{font-size:11px;color:var(--tx2);margin-top:8px;line-height:1.5}
 .stop figcaption a{color:var(--tx2)}
@@ -355,7 +355,7 @@ const IMG={
  hunefer:["https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/BD_Hunefer.jpg/500px-BD_Hunefer.jpg","亡灵书心脏称量图","Jon Bodsworth · 免费使用","https://commons.wikimedia.org/wiki/File:BD_Hunefer.jpg","50% 45%"],
  mask:["https://upload.wikimedia.org/wikipedia/commons/2/2d/Tutmask.jpg","图坦卡蒙黄金面具","Jon Bodsworth · 免费使用","https://commons.wikimedia.org/wiki/File:Tutmask.jpg","50% 22%"],
  boat:["https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Barque_Solaire4.JPG/500px-Barque_Solaire4.JPG","胡夫太阳船","Alex Lbh / Bradipus · CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Barque_Solaire4.JPG","50% 50%"],
- canopic:["https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Vallei_der_Koningen._Tombe_van_Toetanchamon_Canopenschrijn_De_vier_beschermgodinnen_van_de_schrijn%2C_GDE002120.jpg/500px-Vallei_der_Koningen._Tombe_van_Toetanchamon_Canopenschrijn_De_vier_beschermgodinnen_van_de_schrijn%2C_GDE002120.jpg","内脏箱四位守护女神","Wikimedia Commons","https://commons.wikimedia.org/wiki/Category:Tutankhamun_tomb_photographs","50% 40%"],
+ canopic:["https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Vallei_der_Koningen._Tombe_van_Toetanchamon_Canopenschrijn_De_vier_beschermgodinnen_van_de_schrijn%2C_GDE002120.jpg/500px-Vallei_der_Koningen._Tombe_van_Toetanchamon_Canopenschrijn_De_vier_beschermgodinnen_van_de_schrijn%2C_GDE002120.jpg","内脏箱四位守护女神","Wikimedia Commons","https://commons.wikimedia.org/wiki/Category:Tutankhamun_tomb_photographs","50% 40%",1.16],
  throne:["https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Tutankhamun_throne_2.jpg/500px-Tutankhamun_throne_2.jpg","图坦卡蒙宝座","Wikimedia Commons","https://commons.wikimedia.org/wiki/File:Tutankhamun_throne_2.jpg","50% 35%"],
  soldiers:["https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Grand_Egyptian_Museum_-_Wooden_model_of_soldiers_%281%29.jpg/960px-Grand_Egyptian_Museum_-_Wooden_model_of_soldiers_%281%29.jpg","中王国彩绘木俑士兵","Alena Belova for Exhibo · CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Grand_Egyptian_Museum_-_Wooden_model_of_soldiers_(1).jpg","50% 50%"],
  bes:["https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Statue_of_the_god_Bes%2C_Gregorian_Egyptian_Museum%2C_Vatican_Museums.jpg/960px-Statue_of_the_god_Bes%2C_Gregorian_Egyptian_Museum%2C_Vatican_Museums.jpg","贝斯神像","Wilfredo Rodríguez · CC0","https://commons.wikimedia.org/wiki/File:Statue_of_the_god_Bes,_Gregorian_Egyptian_Museum,_Vatican_Museums.jpg","50% 2%"],
@@ -427,7 +427,7 @@ function renderCards(){
   const V=GEM_AUDIO[ver];
   document.getElementById("cards").innerHTML=V.items.map((it,i)=>{
     const im=imgFor(it[0]);
-    const fig=im?`<figure><img decoding="async" src="${im[0]}" alt="${esc(im[1])}" loading="lazy" style="object-position:${im[4]||'50% 50%'}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}else{this.closest('.stop').classList.add('noimg');this.closest('figure').remove()}"><figcaption>${esc(im[1])}</figcaption></figure>`:"";
+    const fig=im?`<figure><img decoding="async" src="${im[0]}" alt="${esc(im[1])}" loading="lazy" style="object-position:${im[4]||'50% 50%'}${im[5]?`;transform:scale(${im[5]})`:''}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}else{this.closest('.stop').classList.add('noimg');this.closest('figure').remove()}"><figcaption>${esc(im[1])}</figcaption></figure>`:"";
     return `
   <article class="stop${im?"":" noimg"}" id="stop-${i}">
     <div>
