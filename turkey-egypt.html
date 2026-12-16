@@ -525,7 +525,7 @@ img,video,iframe,table,pre{max-width:100%}
 table{overflow-wrap:anywhere}
 .pills,.tabs,.chips,.route,.stickynav,.sticky-nav{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
 h1,h2,h3,p,.set-summary,.panel,.card,.day,.note{overflow-wrap:break-word}
-</style></head>
+</style><style>/* 设置项直接排开 */.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 22px}@media(max-width:640px){.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}</style></head>
 <body><script>try{document.body.classList.toggle("light",matchMedia("(prefers-color-scheme: dark)").matches)}catch(e){}</script><div class="tg-topbar"><a class="tg-back" href="index.html">← 旅行计划库</a><span class="tg-brand">Travel Guide</span></div>
 <a href="#main" class="skip-link">跳转到正文</a>
 <!-- 世界旅行计划库 · 大洲菜单（排序规则：土耳其×埃及固定置顶第一，日本归亚洲，其余按大洲；此规则只写在代码里，界面不展示） -->
@@ -564,7 +564,6 @@ h1,h2,h3,p,.set-summary,.panel,.card,.day,.note{overflow-wrap:break-word}
         <button onclick="window.print()">打印 / 存 PDF</button>
         <button onclick="clearLocal()">清除本地设置</button>
       </div>
-      <p class="hint" style="margin:12px 2px 0">通用模板说明：本页不含任何一次具体出行的航班号、出发日期与人数。上面的设置只保存在本机浏览器（localStorage），不会上传；共用电脑时别人能看到填写内容，清浏览器数据会丢失，换设备不会同步。点「清除本地设置」可一键删掉本页保存的全部内容。离线讲解：有网时点「下载讲解」进讲解页，点一次「缓存全部讲解」，之后断网也能从桌面图标进首页、再点进讲解页逐站播放。</p>
     </div>
   </div>
 </div>
@@ -2401,32 +2400,13 @@ loop();
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 
 <script>
-/* 设置收进可展开区：顶部只留摘要行，展开改任一项仍走原引擎全页重算 */
+/* 设置直接排开显示；右侧 AI 讲解入口 */
 (function(){
  var panel=document.querySelector('.panel'); if(!panel) return;
- var controls=panel.querySelector('.controls'), tools=panel.querySelector('.tools'), hint=panel.querySelector('.hint');
- if(!controls) return;
- var det=document.createElement('details'); det.className='tg-settings';
- var sum=document.createElement('summary'); sum.className='tg-setbar';
- sum.innerHTML='<span class="tg-sum" id="tgSum">行程设置</span><button type="button" class="primary" id="tgSetBtn">调整设置</button>';
- det.appendChild(sum);
- var body=document.createElement('div'); body.className='tg-settings-body';
- [controls,tools,hint].forEach(function(el){ if(el) body.appendChild(el); });
- det.appendChild(body); panel.appendChild(det); panel.classList.add('tg-split');
+ panel.classList.add('tg-split');
  var ai=document.createElement('aside'); ai.className='tg-ai';
  ai.innerHTML='<div class="k">AI AUDIO GUIDE</div><h3>大埃及博物馆中文语音讲解</h3><p>共 69 站，缓存后馆内离线播放。</p><div class="vers"><span>精华 15 站</span><span>一小时 22 站</span><span>两小时 32 站</span></div><a href="gem-audio.html">打开讲解</a>';
  panel.appendChild(ai);
- sum.addEventListener('click',function(e){ if(e.target.id==='tgSetBtn'){e.preventDefault();det.open=!det.open;} });
- function upd(){
-   var from=document.querySelector('#from'),start=document.querySelector('#start'),pax=document.querySelector('#pax'),tier=document.querySelector('#tier');
-   var parts=[];
-   if(from&&from.value)parts.push(from.options[from.selectedIndex].text);
-   if(start&&start.value)parts.push(start.value+' 出发');
-   if(pax&&pax.value)parts.push(pax.value+' 人');
-   if(tier)parts.push(tier.value==='1'?'经济档':'舒适档');
-   document.getElementById('tgSum').textContent=parts.length?parts.join(' · '):'出发地 · 日期 · 人数 · 档位';
- }
- panel.addEventListener('change',upd); panel.addEventListener('input',upd); upd();
 })();
 </script>
 <script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver'in window))return;var els=document.querySelectorAll('.day,.note,.hrow');if(!els.length)return;els.forEach(function(e){e.classList.add('rv')});var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.05});els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},2500)})();</script>
