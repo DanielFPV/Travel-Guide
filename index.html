@@ -88,8 +88,8 @@ section{padding:56px 0}
 .meta th,.meta td{padding:10px 0;border-top:1px solid var(--line);text-align:left}
 .meta th{color:var(--muted);font-weight:500;width:104px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-a.card{text-decoration:none;color:inherit}.card *{text-decoration:none}.card{position:relative;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .38s cubic-bezier(.22,1,.36,1),transform .38s cubic-bezier(.22,1,.36,1),border-color .38s;will-change:transform;backface-visibility:hidden}
-.card{transform-origin:center bottom}.card:hover{box-shadow:0 6px 12px rgba(22,21,19,.08),0 40px 80px -20px rgba(22,21,19,.36);transform:translateY(-16px) scale(1.10);z-index:3;border-color:var(--line2)}
+a.card{text-decoration:none;color:inherit}.card *{text-decoration:none}.card{position:relative;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1),border-color .55s;will-change:transform;backface-visibility:hidden}
+.card{transform-origin:center bottom}.card:hover{box-shadow:0 6px 12px rgba(22,21,19,.08),0 40px 80px -20px rgba(22,21,19,.36);transform:translateY(-12px) scale(1.06);z-index:3;border-color:var(--line2)}
 .card-media{aspect-ratio:16/10;overflow:hidden;position:relative}
 .card-media img{width:100%;height:100%;object-fit:cover}
 
@@ -276,8 +276,8 @@ h1,h2,h3,p,.set-summary,.panel,.card,.day,.note{overflow-wrap:break-word}
 </style><style>/* 整卡 Dock 放大：压过入场动画 .rv.in，图片本身不缩放 */
 .card-media img,.feature-media img{transition:none!important;transform:none!important}
 @media(hover:hover){
- a.card{transition:transform .32s cubic-bezier(.22,1,.36,1),box-shadow .32s,border-color .32s!important}
- a.card.rv.in:hover,a.card:hover{transform:translateY(-16px) scale(1.10)!important;z-index:5;position:relative;box-shadow:0 40px 80px -20px rgba(22,21,19,.36)}
+ a.card{transition:transform .55s cubic-bezier(.22,1,.36,1),box-shadow .55s,border-color .55s!important}
+ a.card.rv.in:hover,a.card:hover{transform:translateY(-12px) scale(1.06)!important;z-index:5;position:relative;box-shadow:0 40px 80px -20px rgba(22,21,19,.36)}
  a.card:hover .card-media img{transform:none!important}
 }
 </style><style>/* 全站统一跟随系统深浅色（纯CSS，不依赖JS） */
