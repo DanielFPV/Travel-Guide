@@ -1,4 +1,4 @@
-const CACHE='travel-guide-v5';
+const CACHE='travel-guide-v6';
 const IMG_CACHE='travel-guide-img-v1';
 const PAGES=['./','index.html','turkey-egypt.html','japan.html','xinjiang.html','thailand.html','france.html','russia-classic.html','belarus.html','kenya.html','germany.html','gem-audio.html','photo-spots.html','anti-scam.html','manifest.webmanifest'];
 /* 全站图片预缓存：首页卡片/首屏、讲解页每站图、路线图，共63张，打开任意页即后台自动缓存 */
