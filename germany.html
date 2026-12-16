@@ -935,7 +935,7 @@ function gotoDay(n){
     const btn=row?[...row.querySelectorAll(".node")].find(b=>b.getAttribute("onclick")==="gotoDay("+n+")"):null;
     if(row&&btn){
       const r=btn.getBoundingClientRect(),rr=row.getBoundingClientRect();
-      if(r.left<rr.left||r.right>rr.right)row.scrollTo({left:row.scrollLeft+(r.left-rr.left)-8,behavior:reduce?"auto":"smooth"});
+      row.scrollTo({left:btn.offsetLeft-(row.clientWidth-btn.offsetWidth)/2,behavior:reduce?"auto":"smooth"});
     }
   };
   const cur=document.querySelector(".tab.on");
@@ -1316,9 +1316,7 @@ document.addEventListener("click",e=>{
     });
     if(idx<0||!btns[idx])return;
     const btn=btns[idx],r=btn.getBoundingClientRect(),rr=row.getBoundingClientRect();
-    if(r.left<rr.left+4||r.right>rr.right-4){
-      row.scrollTo({left:row.scrollLeft+(r.left-rr.left)-(rr.width-r.width)/2,behavior:reduce.matches?"auto":"smooth"});
-    }
+    row.scrollTo({left:btn.offsetLeft-(row.clientWidth-btn.offsetWidth)/2,behavior:reduce.matches?"auto":"smooth"});
   }
   function update(){
     ticking=false;
