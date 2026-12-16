@@ -474,6 +474,12 @@ a.lib-item .lib-item-main{transition:transform .2s}
  img{transition:transform .5s cubic-bezier(.32,.72,.24,1)}
 }
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.lib-drawer,.tab::after{transition:none}}
+</style><style>/* 按钮对比度：防 visited 覆盖字色 */
+a.btn-dark,a.btn-dark:visited{background:var(--ink,#161513);color:var(--paper,#faf9f6)}
+a.btn-dark:hover,a.btn-dark:active{color:#fff}
+.tg-ai a,.tg-ai a:visited{color:var(--bg,#faf7f0)} .tg-ai a:hover{color:#fff}
+button.primary{color:var(--bg,#faf7f0)} button.primary:hover{color:#fff}
+.audio-card .btn,.audio-card .btn:visited{background:#fff;color:#161513}
 </style></head>
 <body><script>try{document.body.classList.toggle("light",matchMedia("(prefers-color-scheme: dark)").matches)}catch(e){}</script><div class="tg-topbar"><a class="tg-back" href="index.html">← 旅行计划库</a><span class="tg-brand">Travel Guide</span></div>
 <a href="#main" class="skip-link">跳转到正文</a>
