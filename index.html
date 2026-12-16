@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>旅行计划库 — 精选目的地手册</title>
+<title>旅行计划库 · Travel Guide</title>
 <meta name="description" content="逐日动线、交通、住宿与预算都核实过的精选旅行手册。">
 <style>
 :root{--paper:#faf9f6;--surface:#fff;--ink:#161513;--ink2:#4c4842;--muted:#6f6a60;--line:#e4ded2;--line2:#cdc4b2;--accent:#9a3b26;--accent-ink:#7e2f1e;--dark:#171512;--r:16px;--max:1180px;
@@ -189,7 +189,7 @@ dialog::backdrop{background:rgba(14,12,10,.52)}
 @media(max-width:420px){.sgrid{grid-template-columns:1fr}.sheet-actions{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 @media print{.topbar,.burger,.drawer,.setbar,.sticky-nav,.toast{display:none!important}.panel{display:block!important}}
-</style></head>
+</style><meta name="description" content="精选旅行计划库：9 本目的地手册，逐日动线、交通、住宿与预算都核实过。"><meta property="og:title" content="旅行计划库 · Travel Guide"><meta property="og:type" content="website"><meta property="og:url" content="https://danielfpv.github.io/Travel-Guide/"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="旅行计划库"><link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230d1117%27/%3E%3Cpath d=%27M32 16 L48 46 L16 46 Z%27 fill=%27%23e5ac63%27/%3E%3Ccircle cx=%2747%27 cy=%2719%27 r=%274%27 fill=%27%23f6c98a%27/%3E%3C/svg%3E"></head>
 <body>
 <header class="topbar">
  <button class="back" id="backBtn" aria-label="返回手册库">← 手册库</button>
@@ -199,13 +199,13 @@ dialog::backdrop{background:rgba(14,12,10,.52)}
 <div class="drawer" id="drawer" role="dialog" aria-label="目的地菜单"><div class="drawer-panel">
 <button class="drawer-close" id="drawerClose" aria-label="关闭菜单">×</button>
 <div class="kicker">Destinations</div>
-<h4>置顶</h4><a href="#" data-open="0">土耳其 × 埃及 <span class="num">13 天</span></a>
-<h4>亚洲</h4><a href="#" data-open="1">日本</a><a href="#" data-open="2">新疆</a><a href="#" data-open="3">泰国</a>
-<a href="#" data-open="5">俄罗斯</a><a class="sub" href="#">俄罗斯 · 贝加尔湖 <span class="soon">待制作</span></a><a class="sub" href="#">俄罗斯 · 阿尔泰 <span class="soon">待制作</span></a><a class="sub" href="#">俄罗斯 · 堪察加 <span class="soon">待制作</span></a>
-<h4>欧洲</h4><a href="#" data-open="4">法国</a><a href="#" data-open="8">德国</a>
-<a href="#" data-open="5">俄罗斯</a><a class="sub" href="#" data-open="5">俄罗斯 · 经典线</a><a class="sub" href="#">俄罗斯 · 摩尔曼斯克 <span class="soon">待制作</span></a><a class="sub" href="#">俄罗斯 · 高加索 <span class="soon">待制作</span></a>
-<a href="#" data-open="6">白俄罗斯</a>
-<h4>非洲</h4><a href="#" data-open="7">肯尼亚</a><a href="#">塞舌尔 <span class="soon">待制作</span></a>
+<h4>置顶</h4><a href="turkey-egypt.html">土耳其 × 埃及 <span class="num">13 天</span></a>
+<h4>亚洲</h4><a href="japan.html">日本</a><a href="xinjiang.html">新疆</a><a href="thailand.html">泰国</a>
+<a href="russia-classic.html">俄罗斯</a><a class="sub" href="#">俄罗斯 · 贝加尔湖</a><a class="sub" href="#">俄罗斯 · 阿尔泰</a><a class="sub" href="#">俄罗斯 · 堪察加</a>
+<h4>欧洲</h4><a href="france.html">法国</a><a href="germany.html">德国</a>
+<a href="russia-classic.html">俄罗斯</a><a class="sub" href="russia-classic.html">俄罗斯 · 经典线</a><a class="sub" href="#">俄罗斯 · 摩尔曼斯克</a><a class="sub" href="#">俄罗斯 · 高加索</a>
+<a href="belarus.html">白俄罗斯</a>
+<h4>非洲</h4><a href="kenya.html">肯尼亚</a><a href="#">塞舌尔</a>
 </div></div>
 
 <div id="libraryView">
@@ -229,7 +229,7 @@ dialog::backdrop{background:rgba(14,12,10,.52)}
 <table class="meta num"><tr><th>行程</th><td>13 天 12 晚 · 逐日动线与交通段</td></tr>
 <tr><th>最佳季节</th><td>10 月下旬 — 4 月上旬</td></tr><tr><th>强度</th><td>中等偏高 · 含清晨项目</td></tr>
 <tr><th>附带</th><td>大埃及博物馆中文语音讲解 69 站</td></tr></table>
-<button class="btn btn-dark" data-open="0">打开手册</button></div>
+<a class="btn btn-dark" href="turkey-egypt.html">打开手册</a></div>
 </div></div></section>
 
 <section style="padding-top:8px"><div class="wrap">
@@ -250,135 +250,51 @@ dialog::backdrop{background:rgba(14,12,10,.52)}
 <section><div class="wrap">
 <div class="sec-head"><div class="kicker">Tools</div><h2>随行工具</h2><p>独立成页，不挤占手册正文；数据只存在你的设备上。</p></div>
 <div class="tools">
-<div class="tool"><div class="kicker">Budget</div><h3>预算估算</h3><p>按天数估算每人参考预算。</p>
-<output id="budgetOut" class="num">¥12,805</output><span class="unit" id="budgetLabel">13 天 · 每人参考</span>
-<input type="range" id="budgetDays" min="5" max="16" value="13" aria-label="旅行天数"></div>
+<div class="tool"><div class="kicker">Guides</div><h3>九本手册</h3><p>每本含逐日行程、住宿两档、预算表与预订清单，改设置即时重算。</p><output class="num">99 天</output><span class="unit">9 本手册 · 3 大洲</span><div style="margin-top:16px"><a class="btn btn-line" href="turkey-egypt.html">从置顶主线开始</a></div></div>
 <div class="tool"><div class="kicker">Split</div><h3>AA 分账</h3><p>谁付了多少、每人应付多少，实时算清。</p>
 <output id="aaOut" class="num">¥250</output><span class="unit">每人应付</span>
 <div class="numrow"><div><label for="aaTotal">总金额 ¥</label><input id="aaTotal" type="number" value="1000" min="0"></div>
 <div><label for="aaPeople">人数</label><input id="aaPeople" type="number" value="4" min="1"></div></div></div>
 <div class="tool"><div class="kicker">Audio Guide</div><h3>博物馆语音讲解</h3><p>大埃及博物馆三版路线，缓存后馆内离线播放。</p>
 <output class="num">69 站</output><span class="unit">精华 15 · 一小时 22 · 两小时 32</span>
-<div style="margin-top:16px"><button class="btn btn-line" data-open="0">在手册中查看</button></div></div>
+<div style="margin-top:16px"><a class="btn btn-line" href="gem-audio.html">打开讲解</a></div></div>
 </div></div></section>
 </main>
-<footer><div class="wrap">旅行计划库 · 设计样片 v5 本地审核稿，未上线<br>
+<footer><div class="wrap">旅行计划库 · Travel Guide<br>
 摄影：Wikimedia Commons（CC 授权）· 价格为参考区间，以官方渠道为准 · 本站记录访客 IP / 城市 / 页面，保留 90 天 · 紧急情况先拨当地急救电话并联系中国领保 12308</div></footer>
 </div>
 
-<div id="manualView">
-<div class="m-hero"><img alt="吉萨金字塔群" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/1280px-All_Gizah_Pyramids.jpg">
-<div class="wrap m-hero-in"><div class="kicker" style="color:#f0c9a8">Türkiye × Mısır · 13 天</div>
-<h1>土耳其 × 埃及</h1><p>伊斯坦布尔 → 开罗 · 吉萨 → 卢克索 → 赫尔格达 → 伊斯坦布尔</p></div></div>
-
-<div class="setbar"><div class="wrap setbar-in">
-<button class="set-summary" id="setSummary" aria-haspopup="dialog"></button>
-<button class="set-btn" id="copyBtn">复制行程</button>
-<button class="set-btn" id="audioBtn">下载讲解</button>
-</div></div>
-
-<div class="sticky-nav"><div class="wrap">
-<nav class="mtabs" role="tablist" aria-label="手册页签" id="mtabs"></nav>
-<nav class="pills" id="pills" aria-label="路线段"></nav>
-</div><div class="progress"><i id="readBar"></i></div></div>
-
-<div class="wrap">
-<div class="panel on" id="p-day"><div class="manual-layout">
-<aside class="day-index" id="dayIndex" aria-label="天数索引"></aside>
-<div id="days"></div>
-</div></div>
-<div class="panel" id="p-alt"></div>
-<div class="panel" id="p-hotel"><p id="hotelIntro"></p><div id="hotelList"></div>
-<p class="cost">价格为参考区间，核验日期见官方核验页；订前在官网确认双床、含早与免费取消。</p></div>
-<div class="panel" id="p-channel">
-<table class="data"><tr><th>渠道</th><th>适合</th><th>注意</th></tr>
-<tr><td>酒店官网</td><td>确认双床与取消政策</td><td>价格不一定最低</td></tr>
-<tr><td>OTA 平台</td><td>比价与中文客服</td><td>房型以酒店确认信为准</td></tr></table>
-<p><button class="btn btn-line" id="copyCond">复制搜索条件</button></p></div>
-<div class="panel" id="p-check"><p class="cost" id="checkLabel"></p><div id="checkList"></div></div>
-<div class="panel" id="p-budget"><table class="data" id="budgetTable"></table>
-<p class="cost">参考区间；改人数、房间或档位即时重算。票价以订票时官方渠道为准。</p></div>
-<div class="panel" id="p-notes"></div>
-<div class="panel" id="p-official">
-<table class="data"><tr><th>事项</th><th>口径</th><th>核验</th></tr>
-<tr><td>大埃及博物馆门票</td><td>官网 timed entry</td><td>2026-12-14</td></tr>
-<tr><td>固力宫旋转舞</td><td>以官方月度节目单为准</td><td>出发前复核</td></tr>
-<tr><td>吉萨入口</td><td>新游客中心进，电动接驳含票内</td><td>2026-12-16</td></tr></table>
-<p class="cost">查不到官方出处的价格不写死，只给参考区间与复核方法。</p></div>
-</div>
-<footer><div class="wrap">土耳其 × 埃及 · 价格参考区间，以官方渠道为准 · 紧急情况先拨当地急救电话并联系中国领保 12308</div></footer>
-</div>
-
-<dialog id="settingsDlg" aria-labelledby="setTitle"><div class="sheet">
-<div class="kicker">Your Trip</div><h3 id="setTitle">出发设置</h3>
-<p>只存在这台设备浏览器里；共用电脑他人可见，清浏览器数据会丢失，换设备不同步。改完关掉即可，阅读位置不丢。</p>
-<div class="sgrid">
-<div><label for="setDate">出发日期</label><input id="setDate" type="date"></div>
-<div><label for="setCity">出发城市</label><select id="setCity"></select></div>
-<div id="customWrap" style="display:none"><label for="setIata">机场代码 IATA</label><input id="setIata" maxlength="3" placeholder="如 PEK" autocapitalize="characters"></div>
-<div><label for="setPeople">人数</label><input id="setPeople" type="number" min="1" max="12" value="2"></div>
-<div><label for="setRooms">房间</label><input id="setRooms" type="number" min="1" max="6" value="1"></div>
-<div><label>预算档位</label><div class="seg" role="group" aria-label="预算档位">
-<button id="tierEco" aria-pressed="true">经济档</button><button id="tierCom" aria-pressed="false">舒适档</button></div></div>
-</div>
-<div class="sheet-actions">
-<button class="btn btn-dark" id="setDone">完成</button>
-<button class="btn btn-line" id="printBtn">打印 / PDF</button>
-<button class="btn btn-line" id="clearBtn">清除本地设置</button>
-</div></div></dialog>
-
-<dialog id="detail" aria-labelledby="dTitle"><div class="d-media"><img id="dImg" alt=""></div>
-<div class="d-body"><div class="kicker" id="dKicker"></div><h3 id="dTitle"></h3><p id="dBody"></p>
-<table class="meta num" id="dMeta"></table>
-<button class="btn btn-line" onclick="document.getElementById('detail').close()">返回列表</button></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 const $=id=>document.getElementById(id);
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)};
 const GUIDES=[
-{t:"土耳其 × 埃及",local:"Türkiye × Mısır",days:13,region:"asia europe africa",season:"10月—4月",pace:"中等偏高",pin:"置顶主线",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/1280px-All_Gizah_Pyramids.jpg",d:"伊斯坦布尔、开罗、吉萨、卢克索、赫尔格达一条线走完，附大埃及博物馆中文语音讲解。"},
-{t:"日本",local:"日本 · 東京 — 大阪",days:11,region:"asia",season:"3月—5月 / 10月—11月",pace:"中等",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/KyotoFushimiInariLarge.jpg/1280px-KyotoFushimiInariLarge.jpg",d:"東京、箱根、京都、大阪，当地文字地名、逐段交通与温泉住宿的取舍。"},
-{t:"新疆",local:"中国 · 北疆环线",days:13,region:"asia",season:"6月—9月",pace:"偏高",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Tianchi_Lake.jpg/1280px-Tianchi_Lake.jpg",d:"天山、湖泊与草原的长距离环线，车程、季节窗口与住宿点逐段核实。"},
-{t:"泰国",local:"ประเทศไทย",days:12,region:"asia",season:"11月—2月",pace:"轻松",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Templo_Wat_Arun%2C_Bangkok%2C_Tailandia%2C_2013-08-22%2C_DD_30.jpg/1280px-Templo_Wat_Arun%2C_Bangkok%2C_Tailandia%2C_2013-08-22%2C_DD_30.jpg",d:"曼谷与海岛的节奏分配，避开雨季与人潮的走法。"},
-{t:"法国",local:"France",days:12,region:"europe",season:"4月—6月 / 9月—10月",pace:"中等",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg/1280px-Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg",d:"巴黎与外省，博物馆预约、街区步行线与火车衔接。"},
-{t:"俄罗斯",local:"Россия",days:9,region:"europe asia",season:"5月—9月",pace:"中等",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Saint_Basil%27s_Cathedral%2C_Red_Square%2C_Moscow%2C_Russia.jpg/1280px-Saint_Basil%27s_Cathedral%2C_Red_Square%2C_Moscow%2C_Russia.jpg",d:"莫斯科与圣彼得堡经典线，宫殿与博物馆的预约顺序。"},
-{t:"白俄罗斯",local:"Беларусь",days:8,region:"europe",season:"5月—9月",pace:"轻松",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/5_50_64_2f_-_Belarus_National_Library%2C_Minsk_2009_%283901618837%29.jpg/1280px-5_50_64_2f_-_Belarus_National_Library%2C_Minsk_2009_%283901618837%29.jpg",d:"明斯克与城堡小镇，苏联建筑与东欧日常。"},
-{t:"肯尼亚",local:"Kenya · Safari",days:9,region:"africa",season:"7月—10月",pace:"偏高",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Kenya%2C_Safari_%2832244650638%29.jpg/1280px-Kenya%2C_Safari_%2832244650638%29.jpg",d:"草原季节、营地选择与长距离移动的真实成本。"},
-{t:"德国",local:"Deutschland",days:12,region:"europe",season:"5月—6月 / 9月",pace:"中等",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Brandenburg_Gate_-_Brandenburger_Tor_-_Berlin_-_Germany_-_02.jpg/1280px-Brandenburg_Gate_-_Brandenburger_Tor_-_Berlin_-_Germany_-_02.jpg",d:"柏林进、慕尼黑出，汽车文化与城市文化并行，另附八天简单版。"}];
+{t:"土耳其 × 埃及",href:"turkey-egypt.html",local:"Türkiye × Mısır",days:13,region:"asia europe africa",season:"10月—4月",pace:"中等偏高",pin:"置顶主线",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/1280px-All_Gizah_Pyramids.jpg",d:"伊斯坦布尔、开罗、吉萨、卢克索、赫尔格达一条线走完，附大埃及博物馆中文语音讲解。"},
+{t:"日本",href:"japan.html",local:"日本 · 東京 — 大阪",days:11,region:"asia",season:"3月—5月 / 10月—11月",pace:"中等",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/KyotoFushimiInariLarge.jpg/1280px-KyotoFushimiInariLarge.jpg",d:"東京、箱根、京都、大阪，当地文字地名、逐段交通与温泉住宿的取舍。"},
+{t:"新疆",href:"xinjiang.html",local:"中国 · 北疆环线",days:13,region:"asia",season:"6月—9月",pace:"偏高",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Tianchi_Lake.jpg/1280px-Tianchi_Lake.jpg",d:"天山、湖泊与草原的长距离环线，车程、季节窗口与住宿点逐段核实。"},
+{t:"泰国",href:"thailand.html",local:"ประเทศไทย",days:12,region:"asia",season:"11月—2月",pace:"轻松",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Templo_Wat_Arun%2C_Bangkok%2C_Tailandia%2C_2013-08-22%2C_DD_30.jpg/1280px-Templo_Wat_Arun%2C_Bangkok%2C_Tailandia%2C_2013-08-22%2C_DD_30.jpg",d:"曼谷与海岛的节奏分配，避开雨季与人潮的走法。"},
+{t:"法国",href:"france.html",local:"France",days:12,region:"europe",season:"4月—6月 / 9月—10月",pace:"中等",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg/1280px-Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg",d:"巴黎与外省，博物馆预约、街区步行线与火车衔接。"},
+{t:"俄罗斯",href:"russia-classic.html",local:"Россия",days:9,region:"europe asia",season:"5月—9月",pace:"中等",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Saint_Basil%27s_Cathedral%2C_Red_Square%2C_Moscow%2C_Russia.jpg/1280px-Saint_Basil%27s_Cathedral%2C_Red_Square%2C_Moscow%2C_Russia.jpg",d:"莫斯科与圣彼得堡经典线，宫殿与博物馆的预约顺序。"},
+{t:"白俄罗斯",href:"belarus.html",local:"Беларусь",days:8,region:"europe",season:"5月—9月",pace:"轻松",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/5_50_64_2f_-_Belarus_National_Library%2C_Minsk_2009_%283901618837%29.jpg/1280px-5_50_64_2f_-_Belarus_National_Library%2C_Minsk_2009_%283901618837%29.jpg",d:"明斯克与城堡小镇，苏联建筑与东欧日常。"},
+{t:"肯尼亚",href:"kenya.html",local:"Kenya · Safari",days:9,region:"africa",season:"7月—10月",pace:"偏高",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Kenya%2C_Safari_%2832244650638%29.jpg/1280px-Kenya%2C_Safari_%2832244650638%29.jpg",d:"草原季节、营地选择与长距离移动的真实成本。"},
+{t:"德国",href:"germany.html",local:"Deutschland",days:12,region:"europe",season:"5月—6月 / 9月",pace:"中等",img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Brandenburg_Gate_-_Brandenburger_Tor_-_Berlin_-_Germany_-_02.jpg/1280px-Brandenburg_Gate_-_Brandenburger_Tor_-_Berlin_-_Germany_-_02.jpg",d:"柏林进、慕尼黑出，汽车文化与城市文化并行，另附八天简单版。"}];
 let region='all';
 function renderGuides(){
  const q=$('q').value.trim().toLowerCase();
  const list=GUIDES.filter(g=>(region==='all'||g.region.includes(region))&&(!q||(g.t+g.local+g.d).toLowerCase().includes(q)));
- $('grid').innerHTML=list.map(g=>`<button class="card" data-i="${GUIDES.indexOf(g)}" aria-label="打开${g.t}手册">
+ $('grid').innerHTML=list.map(g=>`<a class="card" href="${g.href}" aria-label="打开${g.t}手册">
  <span class="card-media"><img loading="lazy" alt="${g.t}" src="${g.img}">${g.pin?`<span class="pin">${g.pin}</span>`:''}</span>
  <span class="card-body"><span class="card-top"><h3>${g.t}</h3><span class="days num">${g.days} 天</span></span>
  <span class="local">${g.local}</span><p>${g.d}</p>
- <span class="card-meta"><div>最佳季节<b>${g.season}</b></div><div>强度<b>${g.pace}</b></div></span></span></button>`).join('');
+ <span class="card-meta"><div>最佳季节<b>${g.season}</b></div><div>强度<b>${g.pace}</b></div></span></span></a>`).join('');
  $('empty').style.display=list.length?'none':'block';
- $('grid').querySelectorAll('.card').forEach(el=>el.onclick=()=>openGuide(+el.dataset.i));
 }
 $('q').addEventListener('input',renderGuides);
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
  document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));
  c.setAttribute('aria-pressed','true');region=c.dataset.r;renderGuides();});
 renderGuides();
-
-/* 视图切换：进手册记下库的滚动位，返回原样恢复，不让人重新找 */
-let libraryScroll=0;
-function openGuide(i){
- if(i===0){libraryScroll=window.scrollY;document.body.classList.add('in-manual');
-  window.scrollTo(0,0);requestAnimationFrame(updateSpy);return;}
- const g=GUIDES[i];
- $('dImg').src=g.img;$('dImg').alt=g.t;$('dKicker').textContent=g.local;
- $('dTitle').textContent=g.t+' · '+g.days+' 天';$('dBody').textContent=g.d+'（样片只展开土耳其 × 埃及一本，其余手册结构相同。）';
- $('dMeta').innerHTML=`<tr><th>最佳季节</th><td>${g.season}</td></tr><tr><th>行程强度</th><td>${g.pace}</td></tr><tr><th>手册内容</th><td>逐日动线 · 交通段 · 住宿两档 · 预算表 · 预订清单 · 官方来源</td></tr>`;
- $('detail').showModal();
-}
-document.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',e=>{
- e.preventDefault();closeDrawer();openGuide(+el.dataset.open);}));
-$('backBtn').onclick=()=>{document.body.classList.remove('in-manual');
- requestAnimationFrame(()=>window.scrollTo(0,libraryScroll));};
 
 /* 抽屉 */
 function closeDrawer(){$('drawer').classList.remove('open');$('burger').setAttribute('aria-expanded','false');$('burger').style.visibility='visible'}
@@ -387,149 +303,13 @@ $('drawerClose').onclick=closeDrawer;
 $('drawer').addEventListener('click',e=>{if(e.target===$('drawer'))closeDrawer()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
 
-/* 行程数据：连续纵向渲染，滚动到哪天高亮哪段 */
-const SEGMENTS=[["伊斯坦布尔",1],["开罗 · 吉萨",3],["卢克索",5],["赫尔格达",7],["伊斯坦布尔尾段",9]];
-const DAYS=[
-{t:"抵达伊斯坦布尔",c:"İstanbul",seg:0,rows:[["14:50","抵达机场，接机去老城","车程约一小时，入住后只在酒店周边活动。","转场","İstanbul Havalimanı","tr-TR","接机参考 ¥260–380 / 车"],["17:30","老城散步","熟悉街区、换汇点与次日早餐位置，不排景点。","","Sultanahmet","tr-TR",""],["19:00","晚餐与早睡","第一天只做一件事：把时差倒过来。","","","",""]],alt:"不累可去加拉塔桥看夜景，代价是次日早起更难，默认不去。"},
-{t:"老城与飞往开罗",c:"İstanbul → القاهرة",seg:0,rows:[["09:00","圣索菲亚外观与蓝色清真寺","上午人少，步行串联，预留安检时间。","需预约时段","Ayasofya","tr-TR","游客层参考 €25"],["13:00","前往机场","老城出发预留充足值机与交通时间。","转场","","",""],["18:30","抵达开罗，入住吉萨方向","为次日清晨高原做准备，晚餐在酒店附近。","","الجيزة","ar-EG",""]],alt:"哈利利市场与尾段巴扎重复，累了直接跳过，不损失主线。"},
-{t:"吉萨高原与大埃及博物馆",c:"الجيزة · القاهرة",seg:1,rows:[["08:30","吉萨高原","新游客中心进，电动接驳含在票内，私家车不上高原。","必订","أهرامات الجيزة","ar-EG","区域票参考 700 EGP"],["12:30","午餐与休息一小时","高原与博物馆之间留白，不硬赶。","","","",""],["14:00","大埃及博物馆","中文语音讲解，图坦卡蒙展厅优先；先缓存全部讲解再进馆。","讲解 69 站","المتحف المصري الكبير","ar-EG","外国成人参考 1,830 EGP，官网订时段"],["19:30","晚间二选一","回酒店休息，或固力宫旋转舞（以官方月度节目单为准，提前一小时到）。","二选一","قبة الغوري","ar-EG","参考 90–150 EGP"]],alt:"胡夫金字塔内部票价两说待确认，预算按高值留，现场再决定。"},
-{t:"开罗老城与飞往卢克索",c:"القاهرة → الأقصر",seg:1,rows:[["09:00","洞穴教堂与老城","包车串联，避开正午暴晒。","","كنيسة القديس سمعان","ar-EG","包车参考 ¥300–420 / 车"],["15:00","飞往卢克索","国内段约一小时，行李直挂与否订票时确认。","转场","","",""],["19:00","卢克索神庙夜访","体力允许再去，累了顺延次日晚，不硬撑。","可顺延","معبد الأقصر","ar-EG",""]],alt:"埃及博物馆老馆与大埃及博物馆内容重叠，不专程加。"},
-{t:"卡纳克神庙",c:"الأقصر",seg:2,rows:[["08:00","卡纳克神庙","柱厅清晨光线最好，讲解约两小时。","必订","معابد الكرنك","ar-EG",""],["下午","酒店休息","这一天故意留白，恢复体力，为次日清晨气球蓄力。","","","",""]],alt:"不累可加卢克索博物馆，代价是下午休息缩短。"},
-{t:"热气球与帝王谷",c:"الأقصر",seg:2,rows:[["04:30","尼罗河西岸热气球","订第一个清晨并留备用清晨；天气取消的改期/退款条款订前书面锁定。","清晨项目","البر الغربي","ar-EG","旺季参考价订前复核"],["09:00","帝王谷","只挑值得进的墓室，不贪多，带水与遮阳。","必订","وادي الملوك","ar-EG",""],["16:00","哈布城或帆船日落","二选一，默认回酒店休息。","二选一","مدينة هابو","ar-EG",""]],alt:"气球若取消，帝王谷提前到清晨凉快时段，整天顺移。"},
-{t:"前往赫尔格达",c:"الأقصر → الغردقة",seg:3,rows:[["09:00","包车前往红海","约四小时，途中休息一次，行李随车。","转场","","","包车参考 €144–155 / 车"],["下午","入住与海边散步","不安排出海，先适应。","","الغردقة","ar-EG",""]],alt:"路上不加停靠景点，长途日只做转场。"},
-{t:"红海出海",c:"الغردقة",seg:3,rows:[["08:00","浮潜船","三岛线或半日线按体力选，晕船药提前吃。","需预约","","",""],["傍晚","整理行李","次日转场，今晚打包。","","","",""]],alt:"怕晕船改半日线，下午回酒店，体验损失小。"},
-{t:"返回伊斯坦布尔",c:"الغردقة → İstanbul",seg:4,rows:[["上午","飞往伊斯坦布尔","转场日不排景点。","转场","","",""],["傍晚","加拉塔一带晚餐","住回老城或贝伊奥卢，步行可达。","","Galata","tr-TR",""]],alt:"到得早可加独立大街散步，不排需预约项目。"},
-{t:"托普卡帕宫与老城",c:"İstanbul",seg:4,rows:[["09:00","托普卡帕宫","开门即入，珍宝馆优先。","必订","Topkapı Sarayı","tr-TR",""],["14:00","回酒店休息一小时","高强度日中段留白。","","","",""],["16:00","加拉塔桥日落","步行前往，晚餐在桥下。","","Galata Köprüsü","tr-TR",""]],alt:"苏莱曼尼耶清真寺换掉休息一小时，多走约 1.2 公里，体力不够不换。"},
-{t:"博斯普鲁斯海峡",c:"İstanbul",seg:4,rows:[["10:00","多尔玛巴赫切宫","预约时段入场，提前到达安检。","需预约","Dolmabahçe Sarayı","tr-TR",""],["15:00","渡轮到亚洲岸","于斯屈达尔看日落，晚餐后返回。","","Üsküdar","tr-TR","Istanbulkart 可多人共用，余额按不退计"]],alt:"独立大街改为自由活动，累了直接回酒店。"},
-{t:"巴扎与土耳其浴",c:"İstanbul",seg:4,rows:[["10:00","大巴扎与香料市场","只买清单上的东西，价格先问三家。","","Kapalıçarşı","tr-TR",""],["16:00","土耳其浴","行程尾声的恢复项目，提前预约。","需预约","Hamam","tr-TR",""]],alt:"地下水宫殿排队超过 30 分钟就放弃，保午餐节奏。"},
-{t:"离境",c:"İstanbul",rows:[["上午","慢上午","不排景点，退房后从容前往机场。","","","",""],["提前三小时","抵达机场","国际段预留充足缓冲。","缓冲","İstanbul Havalimanı","tr-TR",""]],alt:"不加任何景点，离境日只保缓冲。"}];
-DAYS[12].seg=4;
-$('days').innerHTML=DAYS.map((d,i)=>`<article class="day" id="day-${i+1}" data-seg="${d.seg}">
-<div class="day-head"><span class="day-no num">DAY ${i+1}</span><h3>${d.t}</h3><span class="city">${d.c}</span><span class="date num" data-date="${i}"></span></div>
-<ul class="timeline">${d.rows.map(r=>`<li><time class="num">${r[0]}</time><span class="dot"></span><div>
-<b>${r[1]}</b>${r[3]?`<span class="badge">${r[3]}</span>`:''}
-<div class="desc">${r[2]}</div>${r[6]?`<div class="cost num">${r[6]}</div>`:''}
-${r[4]?`<div class="place"><span>${r[4]}</span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r[4])}">地图</a><button class="speak" data-say="${r[4]}" data-lang="${r[5]}" aria-label="朗读 ${r[4]}">🔊</button></div>`:''}
-</div></li>`).join('')}</ul>
-<div class="flex-alt"><b>弹性备选</b> · ${d.alt}</div></article>`).join('');
-$('dayIndex').innerHTML=DAYS.map((d,i)=>`<button data-day="${i+1}"><span class="d num">D${i+1}</span><span>${d.t}</span></button>`).join('');
-$('pills').innerHTML=SEGMENTS.map((s,i)=>`<button class="pill" data-seg="${i}" data-day="${s[1]}">${s[0]}</button>`).join('');
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function goDay(n){document.getElementById('day-'+n).scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})}
-$('pills').querySelectorAll('.pill').forEach(p=>p.onclick=()=>goDay(+p.dataset.day));
-$('dayIndex').querySelectorAll('button').forEach(b=>b.onclick=()=>goDay(+b.dataset.day));
-document.querySelectorAll('.speak').forEach(b=>b.onclick=()=>{
- try{const u=new SpeechSynthesisUtterance(b.dataset.say);u.lang=b.dataset.lang;speechSynthesis.cancel();speechSynthesis.speak(u);toast('正在朗读当地语言…')}
- catch(e){toast('朗读失败，检查静音开关与音量')}});
-/* scrollspy：当前天由视口上部判定，路线 pill 与桌面索引同步高亮，pill 自动滚入可见 */
-let currentDay=1;
-function setCurrent(n){
- if(n===currentDay&&document.querySelector('.pill[aria-current="true"]'))return;
- currentDay=n;const seg=DAYS[n-1].seg;
- document.querySelectorAll('.pill').forEach(p=>{
-  const on=+p.dataset.seg===seg;p.setAttribute('aria-current',String(on));
-  if(on)p.scrollIntoView({behavior:reduced?'auto':'smooth',inline:'center',block:'nearest'});});
- document.querySelectorAll('#dayIndex button').forEach(b=>b.setAttribute('aria-current',String(+b.dataset.day===n)));
-}
-function updateSpy(){
- if(!document.body.classList.contains('in-manual'))return;
- if(!$('p-day').classList.contains('on'))return;
- const probe=innerHeight*.32;let n=1;
- DAYS.forEach((d,i)=>{const el=document.getElementById('day-'+(i+1));
-  if(el&&el.getBoundingClientRect().top<=probe)n=i+1;});
- setCurrent(n);
- const doc=document.documentElement;
- $('readBar').style.width=Math.min(100,scrollY/Math.max(1,doc.scrollHeight-innerHeight)*100)+'%';
-}
-addEventListener('scroll',()=>requestAnimationFrame(updateSpy),{passive:true});
 
-/* 8 页签：切换不跳位，路线 pill 只在每日行程出现 */
-const TABS=[["p-day","每日行程"],["p-alt","备选景点"],["p-hotel","住宿方案"],["p-channel","订房渠道"],["p-check","预订清单"],["p-budget","预算表"],["p-notes","出行须知"],["p-official","官方核验"]];
-$('mtabs').innerHTML=TABS.map((t,i)=>`<button class="mtab" role="tab" data-panel="${t[0]}" aria-pressed="${i===0}">${t[1]}</button>`).join('');
-document.querySelectorAll('.mtab').forEach(tab=>tab.onclick=()=>{
- document.querySelectorAll('.mtab').forEach(x=>x.setAttribute('aria-pressed','false'));
- tab.setAttribute('aria-pressed','true');
- document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===tab.dataset.panel));
- $('pills').style.display=tab.dataset.panel==='p-day'?'flex':'none';
- tab.scrollIntoView({behavior:reduced?'auto':'smooth',inline:'center',block:'nearest'});
- const nav=document.querySelector('.sticky-nav');
- if(nav.getBoundingClientRect().top<124)window.scrollTo({top:nav.offsetTop-124,behavior:reduced?'auto':'smooth'});
- updateSpy();});
-$('p-alt').innerHTML=[["苏莱曼尼耶清真寺","值得","换掉 D10 休息一小时；多走约 1.2 公里，换全城最好的天际线视角。"],
-["地下水宫殿","顺路","就在老城动线上，排队超过 30 分钟放弃，机会成本是午餐节奏。"],
-["一日往返棉花堡","不推荐专程","单程交通吃掉大半天，挤占尾段，不进主线。"]]
-.map(a=>`<div class="alt"><b>${a[0]}</b><span class="badge">${a[1]}</span><p>${a[2]}</p></div>`).join('');
-$('p-notes').innerHTML=[["季节与节奏","10 月下旬至 4 月上旬最舒适；夏季正午避开露天景点，清晨项目只排在转场日之前。"],
-["礼仪与拍照","清真寺内着装遮肩膝，礼拜时不拍照；拍人先征得同意。"],
-["通讯与换汇","出发前装好 eSIM，现金只备小额；大额消费走卡并保留小票。"]]
-.map(a=>`<div class="alt"><b>${a[0]}</b><p>${a[1]}</p></div>`).join('');
-
-/* 设置：底部抽屉，改任一项全页重算，关闭回到原阅读位置 */
-const CITIES=[["北京 首都","PEK"],["上海 浦东","PVG"],["中国香港","HKG"],["济南 遥墙","TNA"],["伊斯坦布尔","IST"],["开罗","CAI"],["乌鲁木齐","URC"],["東京 成田","NRT"],["曼谷","BKK"],["巴黎","CDG"],["莫斯科 谢列梅捷沃","SVO"],["明斯克","MSQ"],["内罗毕","NBO"],["柏林","BER"]];
-$('setCity').innerHTML=CITIES.map(c=>`<option value="${c[1]}">${c[0]} ${c[1]}</option>`).join('')+'<option value="CUSTOM">其他机场（手填 IATA）</option>';
-let tier='eco';
-const settings=()=>({date:$('setDate').value,city:$('setCity').value,iata:$('setIata').value.toUpperCase(),people:+$('setPeople').value||2,rooms:+$('setRooms').value||1,tier});
-const HOTELS={eco:[["伊斯坦布尔 · 老城","老城精选酒店","双床可确认 · 安静内院","¥520–680 / 晚"],["开罗 · 吉萨","金字塔景观酒店","双床 · 含早","¥380–520 / 晚"],["卢克索 · 东岸","尼罗河畔酒店","双床 · 步行到神庙","¥340–460 / 晚"]],
-com:[["伊斯坦布尔 · 老城","老城精品酒店","双床 · 含早 · 免费取消","¥860–1,100 / 晚"],["开罗 · 吉萨","吉萨度假酒店","双床 · 含早","¥720–940 / 晚"],["卢克索 · 东岸","尼罗河景观酒店","双床 · 含早","¥640–820 / 晚"]]};
-function recalc(){
- const st=settings();
- try{localStorage.setItem('v5-settings',JSON.stringify(st))}catch(e){}
- $('customWrap').style.display=st.city==='CUSTOM'?'block':'none';
- $('tierEco').setAttribute('aria-pressed',String(tier==='eco'));
- $('tierCom').setAttribute('aria-pressed',String(tier==='com'));
- const code=st.city==='CUSTOM'?(st.iata||'未填 IATA'):st.city;
- const d=st.date?new Date(st.date+'T12:00:00'):null;
- const fmt=x=>x?(x.getMonth()+1)+'月'+x.getDate()+'日':'未选日期';
- const end=d?new Date(d.getTime()+12*864e5):null;
- $('setSummary').innerHTML=`<b>${code}</b> 出发 · ${fmt(d)} — ${fmt(end)} · ${st.people} 人 ${st.rooms} 间 · ${tier==='eco'?'经济档':'舒适档'} <span aria-hidden="true">›</span>`;
- document.querySelectorAll('[data-date]').forEach(el=>{
-  el.textContent=d?fmt(new Date(d.getTime()+(+el.dataset.date)*864e5)):'';});
- $('hotelIntro').textContent=`当前档位：${tier==='eco'?'经济档':'舒适档'} · ${st.rooms} 间 · 每段 3 家候选（样片示意段）。`;
- $('hotelList').innerHTML=HOTELS[tier].map(h=>`<div class="alt"><b>${h[1]}</b><span class="badge">${h[0]}</span><p>${h[2]} · ${h[3]}（参考，订前官网确认）</p><button class="btn btn-line" onclick="toast('样片：正式版跳酒店官网并带入日期人数')">官网订房</button></div>`).join('');
- const hotel=tier==='eco'?560:880;
- const rows=[["国际机票（参考）",3200],["境内交通",1450],["住宿（12 晚 / 间均摊）",Math.round(hotel*12*st.rooms/st.people)],["门票与讲解",980],["餐饮",2100],["保险通讯杂项",520]];
- const total=rows.reduce((a,r)=>a+r[1],0);
- $('budgetTable').innerHTML='<tr><th>项目</th><th>每人参考</th></tr>'+rows.map(r=>`<tr><td>${r[0]}</td><td class="num">¥${r[1].toLocaleString()}</td></tr>`).join('')+`<tr><td><b>合计（${st.people} 人 ${st.rooms} 间）</b></td><td class="num"><b>¥${total.toLocaleString()}</b></td></tr>`;
-}
-try{const v=JSON.parse(localStorage.getItem('v5-settings')||'null');
- if(v){if(v.date)$('setDate').value=v.date;
-  if(CITIES.some(c=>c[1]===v.city))$('setCity').value=v.city;
-  else if(v.city){$('setCity').value='CUSTOM';$('setIata').value=v.city}
-  if(v.iata)$('setIata').value=v.iata;$('setPeople').value=v.people||2;$('setRooms').value=v.rooms||1;tier=v.tier||'eco';}}catch(e){}
-['setDate','setCity','setPeople','setRooms'].forEach(id=>$(id).addEventListener('change',recalc));
-$('setIata').addEventListener('input',recalc);
-$('tierEco').onclick=()=>{tier='eco';recalc()};$('tierCom').onclick=()=>{tier='com';recalc()};
-$('setSummary').onclick=()=>$('settingsDlg').showModal();
-$('setDone').onclick=()=>$('settingsDlg').close();
-$('printBtn').onclick=()=>window.print();
-$('clearBtn').onclick=()=>{try{localStorage.removeItem('v5-settings');localStorage.removeItem('v5-checks')}catch(e){}toast('本地设置已清除');setTimeout(()=>location.reload(),600)};
-recalc();
-
-/* 预订清单：勾选持久化 */
-const CHECKS=[["国际机票","提前 6–8 周","价格波动最大的一项"],["大埃及博物馆门票","提前 2–4 周","官网 timed entry，热门时段先售罄"],["热气球","提前 2 周","订第一个清晨，留备用清晨"],["酒店双床确认","订房时","确认信写明 twin，不接受口头"],["eSIM 与保险","出发前一周","落地即有网，医疗保额足够"]];
-let checks=[];try{checks=JSON.parse(localStorage.getItem('v5-checks')||'[]')}catch(e){}
-function renderChecks(){
- $('checkList').innerHTML=CHECKS.map((c,i)=>`<label class="check"><input type="checkbox" data-i="${i}" ${checks.includes(i)?'checked':''}><span><b>${c[0]}</b><small>${c[1]} · ${c[2]}</small></span></label>`).join('');
- $('checkLabel').textContent=`已完成 ${checks.length} / ${CHECKS.length}`;
- $('checkList').querySelectorAll('input').forEach(x=>x.onchange=()=>{
-  checks=x.checked?[...checks,+x.dataset.i]:checks.filter(i=>i!==+x.dataset.i);
-  try{localStorage.setItem('v5-checks',JSON.stringify(checks))}catch(e){}renderChecks();});
-}
-renderChecks();
-
-async function copyText(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){toast('复制失败，请长按选择文本')}}
-$('copyBtn').onclick=()=>{const st=settings();
- copyText('土耳其 × 埃及 13 天\n'+DAYS.map((d,i)=>`D${i+1} ${d.t}（${d.c}）`).join('\n')+`\n${st.people} 人 ${st.rooms} 间 · ${tier==='eco'?'经济档':'舒适档'}`,'全文行程已复制')};
-$('copyCond').onclick=()=>{const st=settings();copyText(`${st.date||''} ${st.people}人 ${st.rooms}间 双床 免费取消`,'搜索条件已复制')};
-$('audioBtn').onclick=()=>toast('样片：正式版跳讲解页离线缓存区');
-
-/* 工具 */
-const bd=$('budgetDays');
-function budget(){const d=+bd.value;$('budgetOut').textContent='¥'+(d*985).toLocaleString('zh-CN');$('budgetLabel').textContent=d+' 天 · 每人参考'}
-bd.addEventListener('input',budget);budget();
-function aa(){const t=+$('aaTotal').value||0,p=Math.max(1,+$('aaPeople').value||1);
- $('aaOut').textContent='¥'+(t/p).toLocaleString('zh-CN',{maximumFractionDigits:1})}
+/* AA 分账 */
+function aa(){var t=parseFloat($('aaTotal').value)||0,p=Math.max(1,parseInt($('aaPeople').value)||1);
+ $('aaOut').textContent='¥'+(Math.round(t/p*10)/10).toLocaleString('zh-CN');}
 $('aaTotal').addEventListener('input',aa);$('aaPeople').addEventListener('input',aa);aa();
-/* 鼠标特效代码保留，默认关闭 */
-const CURSOR_EFFECT=false;
-</script></body></html>
+const CURSOR_EFFECT=false; /* 鼠标特效代码保留且关闭 */
+</script>
+<script>(function(){try{var payload=JSON.stringify({path:location.pathname,referrer:document.referrer});if(navigator.sendBeacon){navigator.sendBeacon("https://travel-visits.zhangchenyu8888.workers.dev/collect",new Blob([payload],{type:"text/plain"}));}else{fetch("https://travel-visits.zhangchenyu8888.workers.dev/collect",{method:"POST",body:payload,keepalive:true});}}catch(e){}})();</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+</body></html>
