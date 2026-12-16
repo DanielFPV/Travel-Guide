@@ -140,12 +140,23 @@ a.lib-item .lib-item-main{transition:transform .2s}
  img{transition:transform .5s cubic-bezier(.32,.72,.24,1)}
 }
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.lib-drawer,.tab::after{transition:none}}
-</style><style>/* 按钮对比度：防 visited 覆盖字色 */
-a.btn-dark,a.btn-dark:visited{background:var(--ink,#161513);color:var(--paper,#faf9f6)}
-a.btn-dark:hover,a.btn-dark:active{color:#fff}
-.tg-ai a,.tg-ai a:visited{color:var(--bg,#faf7f0)} .tg-ai a:hover{color:#fff}
-button.primary{color:var(--bg,#faf7f0)} button.primary:hover{color:#fff}
-.audio-card .btn,.audio-card .btn:visited{background:#fff;color:#161513}
+</style><style>/* 按钮对比度+防横滑：底/字成对变量，深浅两模式同规则 */
+:root{--btn-bg:#161513;--btn-fg:#faf9f6;--btn-bg-h:#9a3b26;--btn-fg-h:#ffffff}
+@media(prefers-color-scheme:dark){:root{--btn-bg:#f2efe8;--btn-fg:#161513;--btn-bg-h:#a8431f;--btn-fg-h:#ffffff}}
+body.light{--btn-bg:#f2efe8;--btn-fg:#161513;--btn-bg-h:#a8431f;--btn-fg-h:#ffffff}
+a.btn-dark,a.btn-dark:visited,button.primary,button.primary:visited,.tg-ai a,.tg-ai a:visited,.tierpick button.cur,.seg button[aria-pressed="true"],.toast{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+a.btn-dark:hover,a.btn-dark:active,button.primary:hover,button.primary:active,.tg-ai a:hover,.tg-ai a:active,.tierpick button.cur:hover,.seg button[aria-pressed="true"]:hover{background:var(--btn-bg-h);color:var(--btn-fg-h);border-color:var(--btn-bg-h)}
+.pill[aria-current="true"],.pill[aria-current="true"]:hover{background:var(--btn-bg-h);color:var(--btn-fg-h);border-color:var(--btn-bg-h)}
+.audio-card .btn,.audio-card .btn:visited{background:#ffffff;color:#161513}
+.audio-card .btn:hover,.audio-card .btn:active{background:var(--btn-bg-h);color:#ffffff}
+.chip[aria-pressed="true"],.chip:hover{background:#ffffff;color:#161513;border-color:#ffffff}
+.play button:active,.dl button:active{background:var(--btn-bg-h);color:#ffffff}
+html,body{overflow-x:clip;max-width:100%}
+*,*::before,*::after{box-sizing:border-box}
+img,video,iframe,table,pre{max-width:100%}
+table{overflow-wrap:anywhere}
+.pills,.tabs,.chips,.route,.stickynav,.sticky-nav{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+h1,h2,h3,p,.set-summary,.panel,.card,.day,.note{overflow-wrap:break-word}
 </style></head>
 <body><div class="tg-topbar"><a class="tg-back" href="index.html">← 旅行计划库</a><span class="tg-brand">Travel Guide</span></div><div class="wrap">
 <a class="back" href="turkey-egypt.html#day-3">← 返回土耳其 × 埃及手册 D3</a>
