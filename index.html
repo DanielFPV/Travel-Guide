@@ -28,13 +28,37 @@ background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(
 body.in-manual .back{display:inline-flex}body.in-manual .brand{display:none}
 .burger{position:fixed;top:8px;right:12px;z-index:90;width:44px;height:44px;display:grid;place-content:center;gap:5px}
 .burger i{display:block;width:24px;height:2px;background:var(--ink)}
-.drawer{position:fixed;inset:0;z-index:95;background:rgba(14,12,10,.5);display:none}
-.drawer.open{display:block}
-.drawer-panel{position:absolute;top:0;right:0;height:100%;width:min(360px,88vw);background:var(--paper);overflow:auto;padding:20px 24px 40px}
-.drawer-close{position:absolute;top:8px;right:12px;width:44px;height:44px;font-size:28px}
-.drawer h4{font-size:11px;letter-spacing:.22em;color:var(--muted);margin:26px 0 6px}
-.drawer a{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:10px 2px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
-.drawer-parent{display:flex;align-items:center;min-height:44px;padding:10px 2px 2px;font-weight:700;color:var(--ink)}.drawer span.sub,.drawer span.soon{display:flex;align-items:center;min-height:44px;padding:8px 2px;border-top:1px solid var(--line)}.drawer .sub{padding-left:18px;font-size:14px;color:var(--ink2)}.drawer .soon{color:var(--muted);font-size:12px}
+/* 目的地抽屉：与手册页同一套设计语言 */
+.drawer{position:fixed;inset:0;z-index:95;background:rgba(14,12,10,.52);opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s}
+.drawer.open{opacity:1;visibility:visible}
+.drawer-panel{position:absolute;top:0;right:0;height:100dvh;width:min(420px,94vw);background:var(--paper);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;border-left:1px solid var(--line);box-shadow:-28px 0 64px -28px rgba(20,14,8,.5);padding:0 26px 44px;transform:translateX(104%);transition:transform .32s cubic-bezier(.32,.72,.24,1)}
+.drawer.open .drawer-panel{transform:none}
+.drawer-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:0 -26px 6px;padding:26px 26px 18px;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.drawer-head h2{font-family:var(--serif);font-size:28px;line-height:1.25;margin:6px 0 4px;font-weight:600}
+.drawer-head p{margin:0;font-size:13px;color:var(--muted);line-height:1.7}
+.drawer-close{flex:0 0 auto;width:44px;height:44px;font-size:28px;line-height:1;border-radius:999px;transition:background .2s,color .2s,transform .2s}
+.drawer-close:hover{background:var(--surface);color:var(--accent-ink);transform:rotate(90deg)}
+.lib-feature{display:flex;align-items:center;gap:14px;margin-top:20px;padding:16px;border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:14px;background:var(--surface);text-decoration:none;color:var(--ink);transition:box-shadow .25s,transform .25s,border-color .25s}
+.lib-feature .no{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--accent);letter-spacing:.08em}
+.lib-feature .main{flex:1;min-width:0;display:flex;flex-direction:column}
+.lib-feature .name{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.35}
+.lib-feature .sub{font-size:12.5px;color:var(--muted);line-height:1.6;word-break:keep-all}
+.lib-days{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--accent-ink);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.lib-sec{margin-top:28px}
+.lib-sec-h{display:flex;align-items:baseline;gap:10px;font-family:var(--serif);font-size:19px;font-weight:600;margin:0 0 6px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.lib-sec-h small{font-family:var(--sans);font-size:11px;letter-spacing:.24em;color:var(--muted);font-weight:700}
+.lib-item{display:flex;align-items:center;gap:12px;padding:12px 10px;border-bottom:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);transition:background .2s}
+.lib-item .main{flex:1;min-width:0;display:flex;flex-direction:column;transition:transform .2s}
+.lib-item .name{font-weight:700;font-size:15.5px;line-height:1.45;transition:color .2s}
+.lib-item .sub{font-size:12.5px;color:var(--muted);line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+.lib-item .days{flex:0 0 auto;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.lib-item.is-soon{opacity:.55}
+.lib-item.is-sub{margin-left:16px;padding:10px;border-left:2px solid var(--line2);border-radius:0 8px 8px 0}
+.lib-item.is-sub .name{font-size:14.5px}
+.lib-parent{display:flex;align-items:baseline;gap:10px;padding:16px 10px 4px}
+.lib-parent .name{font-weight:700;font-size:15.5px}
+.lib-parent .tag{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700}
+@media(max-width:640px){.drawer-panel{width:100vw;border-left:none;padding:0 20px 40px}.drawer-head{margin:0 -20px 6px;padding:22px 20px 16px}}
 /* 库首页：先找手册，不先读说明书 */
 .hero{position:relative;color:#fff;isolation:isolate}
 .hero-media{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#2a241c}
@@ -62,8 +86,8 @@ section{padding:56px 0}
 .meta th,.meta td{padding:10px 0;border-top:1px solid var(--line);text-align:left}
 .meta th{color:var(--muted);font-weight:500;width:104px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-a.card{text-decoration:none;color:inherit}.card *{text-decoration:none}.card{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .25s,transform .25s}
-.card:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+a.card{text-decoration:none;color:inherit}.card *{text-decoration:none}.card{position:relative;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .42s cubic-bezier(.22,.61,.21,1),transform .42s cubic-bezier(.22,.61,.21,1),border-color .42s;will-change:transform}
+.card:hover{box-shadow:0 2px 4px rgba(22,21,19,.06),0 30px 64px -18px rgba(22,21,19,.30);transform:translateY(-6px) scale(1.04);z-index:3;border-color:var(--line2)}
 .card-media{aspect-ratio:16/10;overflow:hidden;position:relative}
 .card-media img{width:100%;height:100%;object-fit:cover}
 
@@ -186,6 +210,34 @@ dialog::backdrop{background:rgba(14,12,10,.52)}
 }
 @media(max-width:420px){.sgrid{grid-template-columns:1fr}.sheet-actions{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+/* 交互反馈：克制、只在能 hover 的设备上位移 */
+.btn,.chip,.pill,.set-btn,.mtab,.day-index button,.speak,.place a{transition:background .2s,color .2s,border-color .2s,box-shadow .2s,transform .2s}
+.card-media img,.feature-media img{transition:transform .45s cubic-bezier(.22,.61,.21,1)} .feature{transition:transform .42s cubic-bezier(.22,.61,.21,1)} .feature-media{transition:box-shadow .42s cubic-bezier(.22,.61,.21,1)}
+.mtab{position:relative}
+.mtab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .28s ease}
+.mtab[aria-pressed="true"]::after{transform:scaleX(1)}
+.audio-strip,.tool{transition:box-shadow .25s,transform .25s,border-color .25s}
+.burger i{transition:background .2s,transform .2s}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.32,.72,.24,1)}
+.rv.in{opacity:1;transform:none}
+@media(hover:hover){
+ .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+ .btn-dark:hover{background:var(--accent-ink);color:#fff}
+ .chip:hover{background:rgba(255,255,255,.92);color:#161513}
+ .pill:hover,.set-btn:hover{border-color:var(--accent);color:var(--accent-ink)}
+ .mtab:hover{color:var(--ink)} .mtab:hover::after{transform:scaleX(.45)}
+ .day-index button:hover{background:var(--surface);color:var(--ink)}
+ .card:hover .card-media img{transform:scale(1.08)} .feature:hover{transform:scale(1.015)} .feature:hover .feature-media{box-shadow:0 30px 64px -20px rgba(22,21,19,.32)} .feature:hover .feature-media img{transform:scale(1.06)}
+ .card:hover h3{color:var(--accent-ink)} .card h3{transition:color .2s}
+ a.lib-item:hover{background:var(--surface)} a.lib-item:hover .main{transform:translateX(4px)} a.lib-item:hover .name{color:var(--accent-ink)}
+ .lib-feature:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--accent)}
+ .audio-strip:hover,.tool:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+ .burger:hover i{background:var(--accent)}
+ .speak:hover{border-color:var(--accent);color:var(--accent-ink)}
+}
+.btn:active,.chip:active,.pill:active,.set-btn:active{transform:translateY(1px) scale(.985)}
+@media(prefers-reduced-motion:reduce){.drawer,.drawer-panel,.rv,.card,.card-media img,.feature-media img,.mtab::after{transition:none}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 @media print{.topbar,.burger,.drawer,.setbar,.sticky-nav,.toast{display:none!important}.panel{display:block!important}}
 </style><meta name="description" content="精选旅行计划库：9 本目的地手册，逐日行程、交通、住宿与预算。"><meta property="og:title" content="旅行计划库 · Travel Guide"><meta property="og:type" content="website"><meta property="og:url" content="https://danielfpv.github.io/Travel-Guide/"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="旅行计划库"><link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230d1117%27/%3E%3Cpath d=%27M32 16 L48 46 L16 46 Z%27 fill=%27%23e5ac63%27/%3E%3Ccircle cx=%2747%27 cy=%2719%27 r=%274%27 fill=%27%23f6c98a%27/%3E%3C/svg%3E"></head>
 <body>
@@ -194,16 +246,31 @@ dialog::backdrop{background:rgba(14,12,10,.52)}
  <div class="brand">旅行计划库<small>TRAVEL LIBRARY</small></div>
 </header>
 <button class="burger" id="burger" aria-label="打开目的地菜单" aria-expanded="false"><i></i><i></i><i></i></button>
-<div class="drawer" id="drawer" role="dialog" aria-label="目的地菜单"><div class="drawer-panel">
-<button class="drawer-close" id="drawerClose" aria-label="关闭菜单">×</button>
-<div class="kicker">Destinations</div>
-<h4>精选</h4><a href="turkey-egypt.html">土耳其 × 埃及 <span class="num">13 天</span></a>
-<h4>亚洲</h4><a href="xinjiang.html">中国 · 新疆</a><a href="japan.html">日本</a><a href="thailand.html">泰国</a>
-<div class="drawer-parent">俄罗斯</div><span class="sub soon">贝加尔湖</span><span class="sub soon">阿尔泰</span><span class="sub soon">堪察加</span>
-<h4>欧洲</h4><a href="france.html">法国</a><a href="germany.html">德国</a>
-<div class="drawer-parent">俄罗斯</div><a class="sub" href="russia-classic.html">经典线 · Москва · Санкт-Петербург</a><span class="sub soon">摩尔曼斯克</span><span class="sub soon">高加索</span>
-<a href="belarus.html">白俄罗斯</a>
-<h4>非洲</h4><a href="kenya.html">肯尼亚</a><span class="soon">塞舌尔</span>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="目的地菜单"><div class="drawer-panel">
+<div class="drawer-head"><div><div class="kicker">World Travel Library</div><h2>世界旅行计划库</h2><p>选一本手册，慢慢读。</p></div><button class="drawer-close" id="drawerClose" aria-label="关闭菜单">×</button></div>
+<a class="lib-feature" href="turkey-egypt.html"><span class="no">01</span><span class="main"><span class="name">土耳其 × 埃及</span><span class="sub">İstanbul · القاهرة · الأقصر · الغردقة</span></span><span class="lib-days">13 天</span></a>
+<section class="lib-sec" aria-label="亚洲"><h3 class="lib-sec-h"><span>亚洲</span><small>ASIA</small></h3>
+<a class="lib-item" href="japan.html"><span class="main"><span class="name">日本</span><span class="sub">東京 · 鎌倉 · 箱根 · 京都 · 大阪</span></span><span class="days">11 天</span></a>
+<a class="lib-item" href="xinjiang.html"><span class="main"><span class="name">中国 · 新疆</span><span class="sub">乌鲁木齐 · 伊犁 · 独库 · 喀什 · 帕米尔</span></span><span class="days">13 天</span></a>
+<a class="lib-item" href="thailand.html"><span class="main"><span class="name">泰国</span><span class="sub">กรุงเทพมหานคร · เชียงใหม่ · กระบี่</span></span><span class="days">12 天</span></a>
+<div class="lib-parent"><span class="name">俄罗斯</span><span class="tag">亚洲部分</span></div>
+<span class="lib-item is-sub is-soon" aria-disabled="true"><span class="main"><span class="name">贝加尔湖</span><span class="sub">Иркутск · Ольхон</span></span></span>
+<span class="lib-item is-sub is-soon" aria-disabled="true"><span class="main"><span class="name">阿尔泰</span><span class="sub">Алтай · 山地风光</span></span></span>
+<span class="lib-item is-sub is-soon" aria-disabled="true"><span class="main"><span class="name">堪察加</span><span class="sub">Камчатка · 火山 · 棕熊 · 间歇泉</span></span></span>
+</section>
+<section class="lib-sec" aria-label="欧洲"><h3 class="lib-sec-h"><span>欧洲</span><small>EUROPE</small></h3>
+<a class="lib-item" href="france.html"><span class="main"><span class="name">法国</span><span class="sub">Paris · Provence · Nice</span></span><span class="days">12 天</span></a>
+<a class="lib-item" href="germany.html"><span class="main"><span class="name">德国</span><span class="sub">Berlin · Köln · Stuttgart · München</span></span><span class="days">12 天</span></a>
+<div class="lib-parent"><span class="name">俄罗斯</span><span class="tag">欧洲部分</span></div>
+<a class="lib-item is-sub" href="russia-classic.html"><span class="main"><span class="name">经典线</span><span class="sub">Москва · Санкт-Петербург</span></span><span class="days">9 天</span></a>
+<span class="lib-item is-sub is-soon" aria-disabled="true"><span class="main"><span class="name">摩尔曼斯克</span><span class="sub">Мурманск · 极光 · Териберка</span></span></span>
+<span class="lib-item is-sub is-soon" aria-disabled="true"><span class="main"><span class="name">高加索</span><span class="sub">Кавказ · 山地风光</span></span></span>
+<a class="lib-item" href="belarus.html"><span class="main"><span class="name">白俄罗斯</span><span class="sub">Мінск · Нясвіж · Брэст · Гродна</span></span><span class="days">8 天</span></a>
+</section>
+<section class="lib-sec" aria-label="非洲"><h3 class="lib-sec-h"><span>非洲</span><small>AFRICA</small></h3>
+<a class="lib-item" href="kenya.html"><span class="main"><span class="name">肯尼亚</span><span class="sub">Nairobi · Amboseli · Naivasha · Maasai Mara</span></span><span class="days">9 天</span></a>
+<span class="lib-item is-soon" aria-disabled="true"><span class="main"><span class="name">塞舌尔</span><span class="sub">Seychelles · 海岛</span></span></span>
+</section>
 </div></div>
 
 <div id="libraryView">
@@ -292,4 +359,5 @@ const CURSOR_EFFECT=false; /* 鼠标特效代码保留且关闭 */
 </script>
 <script>(function(){try{var payload=JSON.stringify({path:location.pathname,referrer:document.referrer});if(navigator.sendBeacon){navigator.sendBeacon("https://travel-visits.zhangchenyu8888.workers.dev/collect",new Blob([payload],{type:"text/plain"}));}else{fetch("https://travel-visits.zhangchenyu8888.workers.dev/collect",{method:"POST",body:payload,keepalive:true});}}catch(e){}})();</script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+<script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver'in window))return;var els=document.querySelectorAll('section,.card,.feature,.audio-strip');els.forEach(function(e){e.classList.add('rv')});var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.08});els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},2500)})();</script>
 </body></html>
