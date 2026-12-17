@@ -32,7 +32,7 @@
   --gold:#835a22; --gold2:#6f4a1a; --teal:#2f6f6a; --coral:#a34a27;
   --blue:#3a5f8a; --purple:#6d5a9e; --orange:#96540f; --green:#356e45;
   --shadow:0 1px 0 rgba(60,45,20,.04),0 18px 44px -22px rgba(60,45,20,.28);
-  --dy-bg:#fdf0b8; --dy-line:#d9a400; --dy-tx:#5c4a00;
+  --dy-line:#d9a400;
   --serif:"Songti SC","STSong","Noto Serif SC","Songti","Georgia","Times New Roman",serif;
   --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
 }
@@ -43,7 +43,7 @@ body.light{
   --gold:#d9a86a; --gold2:#e8c48d; --teal:#7fc4bb; --coral:#e08a68;
   --blue:#9dbfe8; --purple:#c2aee6; --orange:#e0a866; --green:#8ec9a0;
   --shadow:0 1px 0 rgba(0,0,0,.2),0 18px 44px -22px rgba(0,0,0,.6);
-  --dy-bg:#3d3208; --dy-line:#e6c200; --dy-tx:#f5e3a0;
+  --dy-line:#e6c200;
 }
 *{box-sizing:border-box}
 html,body{max-width:100%}
@@ -151,7 +151,7 @@ button.primary:hover{background:var(--gold);border-color:var(--gold);color:#fff}
 .tip{font-size:14.5px;color:var(--tx2);background:var(--bg2);border-left:2px solid var(--teal);padding:10px 14px;border-radius:0 4px 4px 0;margin:0 0 12px;line-height:1.8}
 .tip.warn{border-left-color:var(--coral)}
 .tip.gold{border-left-color:var(--gold)}
-.tip.douyin{background:var(--dy-bg);border-left:3px solid var(--dy-line);color:var(--dy-tx);white-space:pre-line}
+.tip.douyin{background:transparent;border:1.5px solid var(--dy-line);border-radius:6px;color:var(--tx2);white-space:pre-line;margin:12px 0 0}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .lnk{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600;text-decoration:none;padding:7px 13px;border-radius:999px;border:1px solid var(--line2);background:transparent;transition:transform .15s,border-color .15s;white-space:nowrap}
 .lnk:hover{transform:translateY(-1px);border-color:var(--gold);color:var(--gold)}
@@ -1442,7 +1442,7 @@ const NOTES=[
  {h:"门票已基本无现金化",html:'<p>埃及主要古迹售票口不收现金，请带芯片 <b>Visa / Mastercard</b>。官方统一入口 <a href="https://egymonuments.com/" target="_blank" rel="noopener">egymonuments.com</a>（埃及旅游与文物部票务站），一次可买多个景点，邮件收二维码 PDF。2026 年 11–12 月官方价（外国成人，EGP；约 6.7 EGP ≈ ¥1）：吉萨高原 700 EGP、胡夫内部 1,000 EGP、帝王谷 750（含 3 墓）、卡纳克 600、卢克索神庙 500、哈特谢普苏特 440、哈布城 220、KV9 加价 220、KV62 加价 700、科普特博物馆 280、卢克索博物馆 400、拉美西斯神庙（Ramesseum）220；萨卡拉 600 与解放广场老馆 550 为官方价但已不进主线；学生约半价。开罗 Al-Muizz 街、爱资哈尔清真寺、哈利利市场、赫尔戈达 El Dahar 老城与米纳清真寺、伊斯坦布尔苏莱曼尼耶清真寺均<b>免费</b>。</p><p><b>本次审订核到的停止入园时间（全年 / 冬季同样适用）：</b>吉萨高原 16:00、卡纳克 16:00、帝王谷冬季 16:00、哈布城冬季 16:00、卢克索神庙 19:00、GEM 闭馆前 1 小时。行程里所有「下午去看古迹」的条目都已按这些时间重排，别再改回傍晚。</p><p>大埃及博物馆独立系统 <a href="https://tickets.gem.eg/" target="_blank" rel="noopener">tickets.gem.eg</a>：首页原文「这是唯一官方售票网站，本馆对其他平台售出的票不负责」，现场售票已停，必须选时段；<a href="https://english.ahram.org.eg/NewsClubWorldCup2025/2025/580158.aspx" target="_blank" rel="noopener">官方涨价公告</a>自 2026-11-01 起外国成人 1,830 EGP / 学生儿童 920 EGP。展厅 09:00 开，闭馆前 1 小时停止入场，只收 Visa / Mastercard。</p><p>中文平台上大量「门票」其实是<b>讲解服务（不含门票）</b>，下单前一定看「费用包含」。</p>'},
  {h:"季节、天气与「追鲸鱼」",html:'<p><b>12 个月怎么调（月均温量级，非天气预报）：</b><b>1–2 月</b>伊斯坦布尔 4–10°C 多雨、开罗 9–21°C、卢克索 6–25°C、赫尔戈达 14–24°C，凉季最舒服但海水偏凉，热气球清晨务必厚外套；<b>3 月</b>伊斯坦布尔 6–12°C、埃及 13–28°C，旺季尾巴、风沙渐起；<b>4 月</b>伊斯坦布尔 9–17°C 春花季、开罗 16–28°C、卢克索已 16–34°C，上午逛遗址、午后躲阴；<b>5 月</b>伊斯坦布尔 14–22°C 最宜人，埃及 20–39°C，卢克索/赫尔戈达改清晨与傍晚活动、红海下水正好；<b>6–8 月</b>伊斯坦布尔 18–30°C、开罗 23–36°C、卢克索 25–43°C、赫尔戈达 29–40°C，埃及内陆极热——金字塔与帝王谷只排清晨、午间回酒店，红海靠海风与下水续命，防晒补水按硬指标执行；<b>9 月</b>伊斯坦布尔 18–26°C、埃及 23–38°C 仍热但人少价低；<b>10 月</b>伊斯坦布尔 14–21°C、开罗 20–30°C、卢克索 20–35°C、赫尔戈达 24–32°C，全年最均衡的窗口之一；<b>11–12 月</b>伊斯坦布尔 7–16°C 多雨带伞、开罗 11–25°C、卢克索 8–29°C、赫尔戈达 16–28°C、水温约 22–25°C，冬季托普卡帕可能 16:30 提前闭馆。斋月与宗教节日每年漂移，出发前按官网复核营业时间；夏季博物馆与遗址午间人少但体感最差，别用中午硬扛换「人少」。</p><p>红海可遇的是<b>鲸鲨</b>和野生飞旋海豚，不是大型鲸鱼。按当地潜店 / 船家口径，鲸鲨窗口大致 4/5–8 月（6–8 月最常被提到），<b>12 月–2 月概率最低</b>，且没有任何船能保证；海豚屋全年可遇、清晨 07:00–10:00 最活跃。吉夫顿等海洋公园禁用普通化学防晒，带氧化锌物理防晒。</p><p><b>安全提醒（中国驻埃及使馆 2026-08 通报）：</b>今年赫尔戈达、达哈卜已发生多起中国游客溺亡事件。潜水、热气球、拖拽伞、香蕉船、沙发船等高风险项目务必选正规服务商，全程规范穿戴救生装备、须有专业陪护，不前往无救生员值守的野滩。</p><p>10 月–4 月是埃及旺季也是风浪季，出海团务必选可免费取消的，并留 D8 傍晚作缓冲。</p>'},
  {h:"住宿怎么选 · 安静度口径",html:'<p>「住宿方案」页共 <b>24 家独立酒店</b>（5 段 × 2 档 × 3 家 = 30 个住宿位，返程伊斯坦布尔复用 D1 同 6 家），安静度 ★ 是按<b>区位 + 近年住客反馈</b>综合给的相对评级，不是实测分贝。浅眠的人请直接看每家「安静」那一行的噪音来源，比星级更有用。</p><p><b>各地通用取舍：</b>伊斯坦布尔老城躲不开清晨宣礼与 T1 电车，要内院 / 背街高层；吉萨 Nazlet El Semman 贴着金字塔但马夫叫卖、声光秀扩音与村街车流整夜不停，要 3 层以上背街房，或干脆住 GEM 对面；赫尔戈达 Marina / Sigala 接送方便但酒吧 DJ 到深夜，Makadi / Sahl Hasheesh 安静却要加长途接送费；卢克索东岸省接送时间，西岸农田村落更静、离热气球起飞点与帝王谷更近，但过河靠渡船 / 车。</p><p><b>订房关键词：</b>Pyramids View（吉萨，别订 City View）、Front Nile View（卢克索东岸）、Garden / Courtyard facing（老城）、adults only 或远离剧场 / 酒吧一侧（红海）。全部选<b>可免费取消</b>，并把「酒店是否在出海团免费接送范围」和「D7 上午能否按时到 Go Bus 市区站」写进下单前的确认清单。</p><p><b>两处 2026 年变动：</b>Winter Palace（原索菲特冬宫）已停业修复至 2027；Le Méridien Pyramids 停业、Marriott Mena House 宫殿翼装修中。旧攻略推荐的店不一定还能订，付款前按官网核实营业状态。</p>'},
- {h:"钱、通讯与交通",html:'<p>土耳其用 TRY、埃及用 EGP，景区和酒店刷卡为主；只换少量现金用于小费、集市、码头现收的海洋保护区费（常见 €5 / 人）。机场到达厅的 Orange / Vodafone / Etisalat 柜台或提前买 eSIM 都行，别在非正规小摊买 SIM。</p><p>开罗市内用 <b>Uber / Careem</b>，明码标价，别在街上拦车议价。埃及城市间：本行程四段飞机（含回伊斯坦布尔）+ 一段 Go Bus 大巴是最省时间的组合；<b>赫尔戈达没有客运火车站</b>，也没有靠谱的直飞卢克索，别被搜索结果里的经停开罗联程骗了。Go Bus 官网是动态查询表单，选 From / To / 日期后逐班核对，不给固定班次深链接。</p><div class="tip douyin"><b>开罗机场打车防坑：</b>\n<b>@海海日常</b>（抖音作品正文，2026-10-04）：到达厅外黑车曾开价 $20（约 ¥142）。\n<b>@夏姐生活</b>（抖音作品正文，2026-11-24）：网约车也有在 App 价外虚构「外国人过路费」、索要 $35（约 ¥249）的实录。</div><div class="tip douyin"><b>WE 卡与换汇实录：</b>\n<b>@海海日常</b>（抖音创作者评论，2026-09~10）：WE 57.5G 约 ¥84、69.5G 约 ¥95，15 天有效、实名、约 5 分钟激活、可开热点；WE App 可能绑不了中国信用卡，提前买够。\n<b>@海海日常</b>（抖音作品正文，2026-12）：换汇基准约 $500 / 2 人 / 15 天，EGP 银行不回兑，少换多取、剩余可在中餐厅换掉。</div><div class="tip gold">离机场前先在正规柜台换少量 EGP，优先预订接机或用明码标价 App，上车前截图车牌与订单总价；司机临时加价就取消换车，不在车上现金补差价。</div><p>转换头：土耳其、埃及均为欧标两圆孔。</p>'},
+ {h:"钱、通讯与交通",html:'<p>土耳其用 TRY、埃及用 EGP，景区和酒店刷卡为主；只换少量现金用于小费、集市、码头现收的海洋保护区费（常见 €5 / 人）。机场到达厅的 Orange / Vodafone / Etisalat 柜台或提前买 eSIM 都行，别在非正规小摊买 SIM。</p><p>开罗市内用 <b>Uber / Careem</b>，明码标价，别在街上拦车议价。埃及城市间：本行程四段飞机（含回伊斯坦布尔）+ 一段 Go Bus 大巴是最省时间的组合；<b>赫尔戈达没有客运火车站</b>，也没有靠谱的直飞卢克索，别被搜索结果里的经停开罗联程骗了。Go Bus 官网是动态查询表单，选 From / To / 日期后逐班核对，不给固定班次深链接。</p><div class="tip gold">离机场前先在正规柜台换少量 EGP，优先预订接机或用明码标价 App，上车前截图车牌与订单总价；司机临时加价就取消换车，不在车上现金补差价。</div><p>转换头：土耳其、埃及均为欧标两圆孔。</p><div class="tip douyin"><b>开罗机场打车防坑：</b>\n<b>@海海日常</b>（抖音作品正文，2026-10-04）：到达厅外黑车曾开价 $20（约 ¥142）。\n<b>@夏姐生活</b>（抖音作品正文，2026-11-24）：网约车也有在 App 价外虚构「外国人过路费」、索要 $35（约 ¥249）的实录。</div><div class="tip douyin"><b>WE 卡与换汇实录：</b>\n<b>@海海日常</b>（抖音创作者评论，2026-09~10）：WE 57.5G 约 ¥84、69.5G 约 ¥95，15 天有效、实名、约 5 分钟激活、可开热点；WE App 可能绑不了中国信用卡，提前买够。\n<b>@海海日常</b>（抖音作品正文，2026-12）：换汇基准约 $500 / 2 人 / 15 天，EGP 银行不回兑，少换多取、剩余可在中餐厅换掉。</div>'},
  {h:"常见坑与注意事项",html:'<p>金字塔景区里「免费向导 / 免费牵骆驼 / 帮你拍照」都会要钱，明确说 no 并走开；骑骆驼前把价格、时长、是否含下骆驼都写清楚。餐厅结账看是否含服务费，埃及小费文化普遍，备小额 EGP 最省事。</p><p><b>禁带 / 禁拍：</b>无人机、航拍设备、对讲机、文物、违禁药品属埃及海关严禁携带；避免拍摄军警人员、军事设施与执法现场；西奈半岛除沙姆沙伊赫、塞得东港外避免前往。外币 / 埃镑现金超限需申报。</p><p>进入清真寺遮肩遮膝、女士带头巾、脱鞋；古迹内禁用闪光灯；不要拍摄儿童和当地人（需对方书面同意）。</p><p>紧急电话见本页最底部，号码点一下就能直接拨打。</p>'},
  {h:"当地法律 · 游客必须知道",html:'<p>以下几条最容易让游客栽跟头，出发前务必看一遍：</p><p><b>埃及</b></p><ul><li><b>毒品零容忍：</b>持有、使用、贩运毒品（包括大麻）重判，贩运可判死刑。曲马多、可待因等处方药须带处方和医生证明，且只带够用的量。</li><li><b>无人机禁带：</b>未经许可携带和使用无人机，海关会没收，严重可判刑，别带。</li><li><b>文物、珊瑚不能带走：</b>买卖、携带出境文物是重罪；路边“古董”别买，要买去正规店并留收据。珊瑚、贝壳、海星、化石也不能带走。</li><li><b>拍照禁区：</b>军警人员、军事设施、桥梁、苏伊士运河禁止拍摄；拍人（尤其女性）先征得同意。</li><li><b>现金：</b>埃镑带出 / 带入限 5,000 EGP；外币超 $10,000 须申报。</li></ul><p><b>土耳其</b></p><ul><li><b>言论：</b>侮辱总统、阿塔图尔克、国旗、国家是犯罪，可判监禁，包括网上言论（哪怕是以前发的）。</li><li><b>毒品：</b>持有、使用、贩运，包括大麻，4–24 年监禁。</li><li><b>随身带护照：</b>法律规定必须随身携带带照片的身份证件，伊斯坦布尔常有临检。</li><li><b>无人机：</b>500g 以上须向民航局（SHGM）注册，外国人须提前申请许可；博斯普鲁斯、历史遗址、军事区禁飞。</li><li><b>文物：</b>买卖、携带出境文物违法，可判 5–12 年；古董地毯要证书。</li><li><b>现金与酒精：</b>带出超 $5,000 等值的里拉受限，其他货币超 $5,000 须申报；商店 22:00–06:00 禁售酒，警惕假酒。</li></ul><p>以上是最常踩的红线，不是完整法律条文；遇事先报警（埃及 122、土耳其 112），再联系使领馆（见本页最底部紧急电话）。</p>'},
  {h:"为什么是 13 天 · 短版怎么砍",html:'<p><b>13 天的理由：</b>这是两个国家、四个落点（伊斯坦布尔 1+4 晚、吉萨 2 晚、卢克索 3 晚、赫尔戈达 2 晚）加 4 段飞机与 1 段大巴的线。埃及段不能再压：金字塔+GEM 要整天、卢克索东西岸+热气球要两个清晨、红海出海要留天气缓冲；伊斯坦布尔返程 3 个完整整天分别给老城核心、海峡/亚洲侧、大巴扎补遗，还能吸收托普卡帕周二、多尔玛巴赫切周一、大巴扎周日的闭馆对调。少于 12 天必然开始删清晨时段或把转场日当游览日，体验先崩。</p><p><b>9–10 天短版：</b>砍赫尔戈达整段（省 2 晚+1 段飞），或伊斯坦布尔返程压到 2 个整天并删大巴扎慢逛/土耳其浴；卢克索保 2 晚只做帝王谷+卡纳克，热气球看天气二选一。</p><p><b>7 天短版：</b>只选一国——要么伊斯坦布尔 4 天+土耳其内陆方向另册规划，要么开罗/吉萨 3 天+卢克索 3 天；硬把两国塞进 7 天只剩机场与打卡，不推荐。</p>'},
@@ -1867,7 +1867,7 @@ function renderDays(){
       const costH=cost?`<p class="it-cost"><b>费用</b> · ${esc(cost)}</p>`:"";
       let tips="";
       if(it.tip)tips+=`<div class="tip ${it.tipC||""}">${esc(it.tip)}</div>`;
-      if(it.dy)tips+=`<div class="tip douyin">${esc(it.dy)}</div>`;
+      const dyH=it.dy?`<div class="tip douyin">${esc(it.dy)}</div>`:"";
       if(it.dyn){const dyn=it.dyn(c);if(dyn)tips+=`<div class="tip warn">${esc(dyn)}</div>`;}
       let links=[];
       try{links=(typeof it.links==="function"?it.links(c):(it.links||[]))}catch(e){links=[]}
@@ -1878,7 +1878,7 @@ function renderDays(){
       return `<div class="item"><div class="it-time">${esc(it.t)}</div><div class="it-main">
         <div class="it-top"><span class="it-name">${esc(it.name)}</span>${badge}</div>
         ${locH}<p class="it-desc">${esc(it.desc)}</p>${costH}${tips}
-        ${(lh||cpH)?`<div class="links">${lh}${cpH}</div>`:""}</div></div>${_gemSlot}`;
+        ${(lh||cpH)?`<div class="links">${lh}${cpH}</div>`:""}${dyH}</div></div>${_gemSlot}`;
     }).join("");
     const alts=(D.opts||[]).map(o=>{
       const stars=Math.max(1,Math.min(5,Number(o.stars)||3));

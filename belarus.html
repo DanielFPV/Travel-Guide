@@ -418,7 +418,7 @@ body.lib-open{overflow:hidden}
 @media (max-width:640px){.lib-menu-btn{top:12px;right:12px;width:44px;height:44px}.lib-drawer{width:100vw;border-left:none;padding:22px 18px 36px}.lib-drawer-head{top:-22px;margin:-22px -18px 18px;padding:22px 18px 16px}}
 @media (prefers-reduced-motion:reduce){.lib-drawer,.lib-menu-btn,.lib-menu-btn span{transition:none}}
 @media print{.lib-menu-btn,.lib-backdrop,.lib-drawer{display:none !important}}
-.tip.douyin{background:#fdf0b8;border-left:3px solid #d9a400;color:#5c4a00;white-space:pre-line}@media (prefers-color-scheme:dark){.tip.douyin{background:#3d3208;border-left-color:#e6c200;color:#f5e3a0}}</style>
+.tip.douyin{background:transparent;border:1.5px solid #d9a400;border-radius:6px;white-space:pre-line;margin:12px 0 0}@media (prefers-color-scheme:dark){.tip.douyin{background:transparent;border-color:#e6c200}}</style>
 <style id="glowfx-css">
 /* Mousemove Particles — Canvas Glow Trail & Custom Cursor.
    After the CodePen by Zarko Rvovic (nocni_sovac), pen MWwBqJV.
@@ -1015,7 +1015,7 @@ function renderDays(){
       const costH=cost?`<p class="it-cost">费用 · ${esc(cost)}</p>`:"";
       let tips="";
       if(it.tip)tips+=`<div class="tip ${it.tipC||""}">${esc(it.tip)}</div>`;
-      if(it.dy)tips+=`<div class="tip douyin">${esc(it.dy)}</div>`;
+      const dyH=it.dy?`<div class="tip douyin">${esc(it.dy)}</div>`:"";
       if(it.dyn){const dyn=it.dyn(c);if(dyn)tips+=`<div class="tip warn">${esc(dyn)}</div>`;}
       let links=[];
       try{links=(typeof it.links==="function"?it.links(c):(it.links||[]))}catch(e){links=[]}
@@ -1025,7 +1025,7 @@ function renderDays(){
       return `<div class="item"><div class="it-time">${esc(it.t)}</div><div class="it-main">
         <div class="it-top"><span class="it-name">${esc(it.name)}</span>${badge}</div>
         ${locH}<p class="it-desc">${esc(it.desc)}</p>${costH}${tips}
-        ${(lh||cpH)?`<div class="links">${lh}${cpH}</div>`:""}</div></div>`;
+        ${(lh||cpH)?`<div class="links">${lh}${cpH}</div>`:""}${dyH}</div></div>`;
     }).join("");
     const alts=(D.opts||[]).map(o=>{
       const stars=Math.max(1,Math.min(5,Number(o.stars)||3));
