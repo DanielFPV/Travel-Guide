@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>坦桑尼亚 · 待上线 — 旅行计划库</title>
+<meta name="description" content="坦桑尼亚旅行手册待上线：框架已建，内容核查完成后上线。">
+<meta property="og:title" content="坦桑尼亚 · 待上线 — 旅行计划库">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://danielfpv.github.io/Travel-Guide/tanzania.html">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="旅行计划库">
+<style>
+:root{--paper:#faf9f6;--surface:#fff;--ink:#161513;--muted:#4c4842;--line:#ddd6cb;--accent:#9a3b26;--accent-ink:#8c3520;--serif:"Songti SC","Noto Serif SC",Georgia,serif;--sans:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+@media(prefers-color-scheme:dark){:root{--paper:#141311;--surface:#201e1a;--ink:#f2efe8;--muted:#c9c3b6;--line:#4a453a;--accent:#c04a34;--accent-ink:#e8a08c}}
+*{box-sizing:border-box}html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 56px 14px 16px;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.back{font-size:16px;font-weight:600}.brand{font-family:var(--serif);font-size:19px;font-weight:600}.brand small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.24em;color:var(--muted);font-weight:700}
+.burger{position:fixed;top:12px;right:12px;z-index:100;width:44px;height:44px;border:0;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.burger i{display:block;width:24px;height:2.5px;background:var(--ink);border-radius:2px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 64px}
+@media(max-width:640px){.wrap{padding-left:10px;padding-right:10px}}
+.kicker{font-size:14.5px;letter-spacing:.22em;font-weight:700;color:var(--accent-ink);text-transform:uppercase}
+h1{font-family:var(--serif);font-size:clamp(38px,9vw,58px);line-height:1.15;margin:10px 0 8px;font-weight:600}
+.local{font-size:19px;color:var(--muted);margin:0 0 18px}
+.badge{display:inline-block;border:1.5px solid var(--accent);color:var(--accent-ink);border-radius:999px;padding:4px 14px;font-size:16px;font-weight:700}
+.lead{font-size:18px;line-height:1.85;color:var(--muted);margin:20px 0 8px}
+.frame-sec{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:14px}
+.frame-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.frame-head h2{font-family:var(--serif);font-size:24px;margin:0;font-weight:600}
+.soon{flex:0 0 auto;font-size:14.5px;font-weight:700;color:var(--accent-ink);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.frame-sec p{font-size:17px;line-height:1.8;color:var(--muted);margin:10px 0 0}
+.cta{display:inline-block;margin-top:26px;background:var(--accent);color:#fff;border-radius:999px;padding:13px 26px;font-size:17px;font-weight:700}
+footer{border-top:1px solid var(--line);padding:24px 16px 40px;text-align:center;color:var(--muted);font-size:15px;line-height:1.8}
+.drawer{position:fixed;inset:0;z-index:95;background:rgba(14,12,10,.52);opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s}
+.drawer.open{opacity:1;visibility:visible}
+.drawer-panel{position:absolute;top:0;right:0;height:100dvh;width:min(420px,94vw);background:var(--paper);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;border-left:1px solid var(--line);padding:0 26px 44px;transform:translateX(104%);transition:transform .32s cubic-bezier(.32,.72,.24,1)}
+.drawer.open .drawer-panel{transform:none}
+@media(max-width:640px){.drawer-panel{width:100vw;border-left:none;padding:0 20px 40px}}
+.drawer-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:0 -26px 6px;padding:26px 26px 18px;background:var(--paper);border-bottom:1px solid var(--line)}
+.drawer-head h2{font-family:var(--serif);font-size:32px;margin:6px 0 4px;font-weight:600}
+.drawer-close{width:44px;height:44px;font-size:30px;line-height:1;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.lib-pinned{margin-top:14px}
+.lib-item{display:flex;align-items:center;gap:12px;padding:12px 10px;border-bottom:1px solid var(--line);border-radius:8px}
+.lib-item:hover{background:var(--surface)}
+.lib-item-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.lib-item-name{font-weight:700;font-size:18px;line-height:1.45}
+.lib-item-sub{font-size:16px;color:var(--muted);line-height:1.6}
+.lib-item.is-sub{margin-left:16px;padding:10px;border-left:2px solid var(--line);border-radius:0 8px 8px 0}
+.lib-item.is-sub .lib-item-name{font-size:17.5px}
+.lib-item.is-soon{opacity:.72}
+.lib-parent{display:flex;align-items:baseline;gap:10px;padding:14px 10px 4px}
+.lib-parent .lib-item-name{font-size:18px}
+.lib-sec{margin-top:24px}
+.lib-sec-h{display:flex;align-items:baseline;gap:10px;font-family:var(--serif);font-size:22px;font-weight:600;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.lib-sec-h small{font-family:var(--sans);font-size:14.5px;letter-spacing:.24em;color:var(--muted);font-weight:700}
+.lib-num{font-weight:700;color:var(--accent-ink)}
+@media(prefers-reduced-motion:reduce){.drawer,.drawer-panel{transition:none}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="back" href="index.html">← 手册库</a><div class="brand">旅行计划库<small>TRAVEL LIBRARY</small></div></header>
+<button class="burger" id="burger" aria-label="打开目的地菜单" aria-expanded="false"><i></i><i></i><i></i></button>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="目的地菜单"><div class="drawer-panel">
+<div class="drawer-head"><div><div class="kicker">World Travel Library</div><h2>世界旅行计划库</h2></div><button class="drawer-close" id="drawerClose" aria-label="关闭菜单">×</button></div>
+<div class="lib-pinned"><a class="lib-item is-pinned" href="turkey-egypt.html"><span class="lib-num">01</span><span class="lib-item-main"><span class="lib-item-name">土耳其 × 埃及 13 天</span><span class="lib-item-sub">İstanbul · القاهرة · الأقصر · الغردقة</span></span></a></div>
+<section class="lib-sec" aria-label="亚洲"><h3 class="lib-sec-h"><span>亚洲</span><small>ASIA</small></h3><div class="lib-list">
+<a class="lib-item" href="japan.html"><span class="lib-item-main"><span class="lib-item-name">日本 11 天</span><span class="lib-item-sub">東京 · 鎌倉 · 箱根 · 京都 · 大阪</span></span></a>
+<a class="lib-item" href="xinjiang.html"><span class="lib-item-main"><span class="lib-item-name">中国 · 新疆 13 天</span><span class="lib-item-sub">乌鲁木齐 · 伊犁 · 独库 · 喀什 · 帕米尔</span></span></a>
+<a class="lib-item" href="thailand.html"><span class="lib-item-main"><span class="lib-item-name">泰国 12 天</span><span class="lib-item-sub">กรุงเทพมหานคร · เชียงใหม่ · กระบี่</span></span></a>
+<a class="lib-item is-soon" href="korea.html"><span class="lib-item-main"><span class="lib-item-name">韩国 · 待上线</span><span class="lib-item-sub">한국</span></span></a>
+<a class="lib-item is-soon" href="vietnam.html"><span class="lib-item-main"><span class="lib-item-name">越南 · 待上线</span><span class="lib-item-sub">Việt Nam</span></span></a>
+<a class="lib-item is-soon" href="malaysia.html"><span class="lib-item-main"><span class="lib-item-name">马来西亚 · 待上线</span><span class="lib-item-sub">Malaysia</span></span></a>
+<a class="lib-item is-soon" href="singapore.html"><span class="lib-item-main"><span class="lib-item-name">新加坡 · 待上线</span><span class="lib-item-sub">Singapore</span></span></a>
+<a class="lib-item is-soon" href="indonesia.html"><span class="lib-item-main"><span class="lib-item-name">印度尼西亚 · 待上线</span><span class="lib-item-sub">Indonesia</span></span></a>
+<a class="lib-item is-soon" href="uae.html"><span class="lib-item-main"><span class="lib-item-name">阿联酋 · 待上线</span><span class="lib-item-sub">الإمارات العربية المتحدة</span></span></a>
+<a class="lib-item is-soon" href="georgia.html"><span class="lib-item-main"><span class="lib-item-name">格鲁吉亚 · 待上线</span><span class="lib-item-sub">საქართველო</span></span></a>
+<div class="lib-parent"><span class="lib-item-name">俄罗斯</span><span class="lib-item-sub">亚洲部分</span></div>
+<a class="lib-item is-sub is-soon" href="baikal.html"><span class="lib-item-main"><span class="lib-item-name">贝加尔湖 · 待上线</span><span class="lib-item-sub">Байкал · Иркутск · Ольхон</span></span></a>
+<a class="lib-item is-sub is-soon" href="altai.html"><span class="lib-item-main"><span class="lib-item-name">阿尔泰 · 待上线</span><span class="lib-item-sub">Алтай</span></span></a>
+<a class="lib-item is-sub is-soon" href="kamchatka.html"><span class="lib-item-main"><span class="lib-item-name">堪察加 · 待上线</span><span class="lib-item-sub">Камчатка</span></span></a>
+</div></section>
+<section class="lib-sec" aria-label="欧洲"><h3 class="lib-sec-h"><span>欧洲</span><small>EUROPE</small></h3><div class="lib-list">
+<a class="lib-item" href="france.html"><span class="lib-item-main"><span class="lib-item-name">法国 12 天</span><span class="lib-item-sub">Paris · Provence · Nice</span></span></a>
+<a class="lib-item" href="germany.html"><span class="lib-item-main"><span class="lib-item-name">德国 12 天</span><span class="lib-item-sub">Berlin · Köln · Stuttgart · München</span></span></a>
+<a class="lib-item is-soon" href="italy.html"><span class="lib-item-main"><span class="lib-item-name">意大利 · 待上线</span><span class="lib-item-sub">Italia</span></span></a>
+<a class="lib-item is-soon" href="spain.html"><span class="lib-item-main"><span class="lib-item-name">西班牙 · 待上线</span><span class="lib-item-sub">España</span></span></a>
+<a class="lib-item is-soon" href="portugal.html"><span class="lib-item-main"><span class="lib-item-name">葡萄牙 · 待上线</span><span class="lib-item-sub">Portugal</span></span></a>
+<a class="lib-item is-soon" href="greece.html"><span class="lib-item-main"><span class="lib-item-name">希腊 · 待上线</span><span class="lib-item-sub">Ελλάδα</span></span></a>
+<a class="lib-item is-soon" href="switzerland.html"><span class="lib-item-main"><span class="lib-item-name">瑞士 · 待上线</span><span class="lib-item-sub">Schweiz · Suisse</span></span></a>
+<a class="lib-item is-soon" href="uk.html"><span class="lib-item-main"><span class="lib-item-name">英国 · 待上线</span><span class="lib-item-sub">United Kingdom</span></span></a>
+<a class="lib-item is-soon" href="netherlands.html"><span class="lib-item-main"><span class="lib-item-name">荷兰 · 待上线</span><span class="lib-item-sub">Nederland</span></span></a>
+<a class="lib-item is-soon" href="iceland.html"><span class="lib-item-main"><span class="lib-item-name">冰岛 · 待上线</span><span class="lib-item-sub">Ísland</span></span></a>
+<a class="lib-item is-soon" href="norway.html"><span class="lib-item-main"><span class="lib-item-name">挪威 · 待上线</span><span class="lib-item-sub">Norge</span></span></a>
+<a class="lib-item is-soon" href="croatia.html"><span class="lib-item-main"><span class="lib-item-name">克罗地亚 · 待上线</span><span class="lib-item-sub">Hrvatska</span></span></a>
+<div class="lib-parent"><span class="lib-item-name">俄罗斯</span><span class="lib-item-sub">欧洲部分</span></div>
+<a class="lib-item is-sub" href="russia-classic.html"><span class="lib-item-main"><span class="lib-item-name">经典线 9 天</span><span class="lib-item-sub">Москва · Санкт-Петербург</span></span></a>
+<a class="lib-item is-sub is-soon" href="murmansk.html"><span class="lib-item-main"><span class="lib-item-name">摩尔曼斯克 · 待上线</span><span class="lib-item-sub">Мурманск · Териберка</span></span></a>
+<a class="lib-item is-sub is-soon" href="caucasus.html"><span class="lib-item-main"><span class="lib-item-name">高加索 · 待上线</span><span class="lib-item-sub">Кавказ</span></span></a>
+<a class="lib-item" href="belarus.html"><span class="lib-item-main"><span class="lib-item-name">白俄罗斯 8 天</span><span class="lib-item-sub">Мінск · Нясвіж · Брэст · Гродна</span></span></a>
+</div></section>
+<section class="lib-sec" aria-label="非洲"><h3 class="lib-sec-h"><span>非洲</span><small>AFRICA</small></h3><div class="lib-list">
+<a class="lib-item" href="kenya.html"><span class="lib-item-main"><span class="lib-item-name">肯尼亚 9 天</span><span class="lib-item-sub">Nairobi · Amboseli · Naivasha · Maasai Mara</span></span></a>
+<a class="lib-item is-soon" href="morocco.html"><span class="lib-item-main"><span class="lib-item-name">摩洛哥 · 待上线</span><span class="lib-item-sub">المغرب</span></span></a>
+<a class="lib-item is-soon" href="tanzania.html"><span class="lib-item-main"><span class="lib-item-name">坦桑尼亚 · 待上线</span><span class="lib-item-sub">Tanzania</span></span></a>
+<a class="lib-item is-soon" href="south-africa.html"><span class="lib-item-main"><span class="lib-item-name">南非 · 待上线</span><span class="lib-item-sub">South Africa</span></span></a>
+<a class="lib-item is-soon" href="seychelles.html"><span class="lib-item-main"><span class="lib-item-name">塞舌尔 · 待上线</span><span class="lib-item-sub">Seychelles</span></span></a>
+</div></section>
+<section class="lib-sec" aria-label="北美洲"><h3 class="lib-sec-h"><span>北美洲</span><small>NORTH AMERICA</small></h3><div class="lib-list">
+<a class="lib-item is-soon" href="usa.html"><span class="lib-item-main"><span class="lib-item-name">美国 · 待上线</span><span class="lib-item-sub">United States</span></span></a>
+<a class="lib-item is-soon" href="canada.html"><span class="lib-item-main"><span class="lib-item-name">加拿大 · 待上线</span><span class="lib-item-sub">Canada</span></span></a>
+<a class="lib-item is-soon" href="mexico.html"><span class="lib-item-main"><span class="lib-item-name">墨西哥 · 待上线</span><span class="lib-item-sub">México</span></span></a>
+</div></section>
+<section class="lib-sec" aria-label="南美洲"><h3 class="lib-sec-h"><span>南美洲</span><small>SOUTH AMERICA</small></h3><div class="lib-list">
+<a class="lib-item is-soon" href="peru.html"><span class="lib-item-main"><span class="lib-item-name">秘鲁 · 待上线</span><span class="lib-item-sub">Perú</span></span></a>
+<a class="lib-item is-soon" href="chile.html"><span class="lib-item-main"><span class="lib-item-name">智利 · 待上线</span><span class="lib-item-sub">Chile</span></span></a>
+<a class="lib-item is-soon" href="argentina.html"><span class="lib-item-main"><span class="lib-item-name">阿根廷 · 待上线</span><span class="lib-item-sub">Argentina</span></span></a>
+<a class="lib-item is-soon" href="brazil.html"><span class="lib-item-main"><span class="lib-item-name">巴西 · 待上线</span><span class="lib-item-sub">Brasil</span></span></a>
+</div></section>
+<section class="lib-sec" aria-label="大洋洲"><h3 class="lib-sec-h"><span>大洋洲</span><small>OCEANIA</small></h3><div class="lib-list">
+<a class="lib-item is-soon" href="australia.html"><span class="lib-item-main"><span class="lib-item-name">澳大利亚 · 待上线</span><span class="lib-item-sub">Australia</span></span></a>
+<a class="lib-item is-soon" href="new-zealand.html"><span class="lib-item-main"><span class="lib-item-name">新西兰 · 待上线</span><span class="lib-item-sub">Aotearoa · New Zealand</span></span></a>
+</div></section>
+</div></div>
+<main class="wrap">
+<div class="kicker">非洲 · AFRICA</div>
+<h1>坦桑尼亚</h1>
+<p class="local">Tanzania</p>
+<span class="badge">待上线</span>
+<p class="lead">这本手册还在制作中，下面是它的框架。行程、价格与政策核查完成后才会上线，框架页不提供未经核实的内容。</p>
+<section class="frame-sec"><div class="frame-head"><h2>逐日行程</h2><span class="soon">待制作</span></div><p>天数与路线顺序先做研究再定，不套模板；每天写明去哪、停留多久、景点之间怎么走。</p></section>
+<section class="frame-sec"><div class="frame-head"><h2>交通动线</h2><span class="soon">待制作</span></div><p>机场进出、城市间移动、景点接驳逐段写明，含耗时与换乘点。</p></section>
+<section class="frame-sec"><div class="frame-head"><h2>住宿</h2><span class="soon">待制作</span></div><p>按路段给具体酒店与订房入口，双床房与位置逐家核对。</p></section>
+<section class="frame-sec"><div class="frame-head"><h2>预算</h2><span class="soon">待制作</span></div><p>两档预算逐行列明，价格带核查日期，出发前可复核。</p></section>
+<section class="frame-sec"><div class="frame-head"><h2>预订清单</h2><span class="soon">待制作</span></div><p>需要提前订的票与时限列成清单，附官方入口。</p></section>
+<section class="frame-sec"><div class="frame-head"><h2>备选景点</h2><span class="soon">待制作</span></div><p>主线之外值得替换或加塞的去处，写清取舍与多花的成本。</p></section>
+<section class="frame-sec"><div class="frame-head"><h2>出行须知</h2><span class="soon">待制作</span></div><p>签证、支付、通讯、季节与安全，政策类信息以官方出处为准。</p></section>
+<section class="frame-sec"><div class="frame-head"><h2>来源核查</h2><span class="soon">待制作</span></div><p>票价、开放时间与政策附官方链接；真实案例注明来源与日期。</p></section>
+<a class="cta" href="index.html">先看已上线的手册</a>
+</main>
+<footer>旅行计划库 · Travel Guide<br>价格为参考区间，以官方渠道为准 · 本站记录访客 IP / 城市 / 页面，保留 90 天</footer>
+<script>
+const d=document.getElementById('drawer'),b=document.getElementById('burger');
+function closeDrawer(){d.classList.remove('open');b.setAttribute('aria-expanded','false');b.style.visibility='visible'}
+b.onclick=()=>{d.classList.add('open');b.setAttribute('aria-expanded','true');b.style.visibility='hidden'};
+document.getElementById('drawerClose').onclick=closeDrawer;
+d.addEventListener('click',e=>{if(e.target===d)closeDrawer()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>
