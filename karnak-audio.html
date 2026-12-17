@@ -457,4 +457,49 @@ cb.addEventListener('click',function(){var urls=btns.map(function(b){return 'ass
     }
   });
 })();
-</script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script></body></html>
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+<style>.enhbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.enhbar button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--bd,#888);background:transparent;color:inherit;font-size:15px}.enhbar button[aria-pressed="true"]{background:var(--ac,#b45309);color:#fff}.done-badge{color:var(--ac,#b45309);font-weight:700}</style>
+<script>
+(function(){
+var speeds=[0.75,1,1.25,1.5],speed=parseFloat(localStorage.getItem('audio-speed')||'1');if(speeds.indexOf(speed)<0)speed=1;
+var bar=document.createElement('div');bar.className='enhbar';bar.setAttribute('aria-label','播放增强');
+bar.innerHTML='<button type="button" id="enh-back">后退15秒</button><button type="button" id="enh-fwd">前进15秒</button><button type="button" id="enh-speed"></button><button type="button" id="enh-wake" aria-pressed="false">屏幕常亮</button><button type="button" id="enh-share">分享这一站</button>';
+var flow=document.querySelector('.flowbar');if(flow)flow.after(bar);else{var dl=document.querySelector('.dl');if(dl)dl.after(bar);}
+function curAudio(){var a=[].slice.call(document.querySelectorAll('.play audio'));return a.find(function(x){return !x.paused;})||a[a.length-1]||null;}
+function applySpeed(){document.querySelectorAll('.play audio').forEach(function(a){try{a.preservesPitch=true;a.webkitPreservesPitch=true;a.playbackRate=speed;}catch(e){}});document.getElementById('enh-speed').textContent='倍速 '+speed+'×';}
+document.getElementById('enh-speed').onclick=function(){speed=speeds[(speeds.indexOf(speed)+1)%speeds.length];localStorage.setItem('audio-speed',speed);applySpeed();};
+document.getElementById('enh-back').onclick=function(){var a=curAudio();if(a)a.currentTime=Math.max(0,a.currentTime-15);};
+document.getElementById('enh-fwd').onclick=function(){var a=curAudio();if(a&&a.duration)a.currentTime=Math.min(a.duration,a.currentTime+15);};
+var wake=null,wakeBtn=document.getElementById('enh-wake');
+async function setWake(on){try{if(on&&'wakeLock' in navigator){wake=await navigator.wakeLock.request('screen');wakeBtn.setAttribute('aria-pressed','true');wake.addEventListener('release',function(){wakeBtn.setAttribute('aria-pressed','false');wake=null;});}else if(wake){await wake.release();wake=null;wakeBtn.setAttribute('aria-pressed','false');}}catch(e){wakeBtn.textContent='屏幕常亮（不支持）';}}
+wakeBtn.onclick=function(){setWake(!wake);};
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&wakeBtn.getAttribute('aria-pressed')==='true'&&!wake)setWake(true);});
+document.getElementById('enh-share').onclick=async function(){var cur=document.querySelector('.stop.current')||document.querySelector('.stop');var title=cur?cur.querySelector('h2').textContent.trim():document.title;var url=location.href.split('#')[0]+(cur?'#'+cur.id:'');try{if(navigator.share)await navigator.share({title:title,text:title,url:url});else{await navigator.clipboard.writeText(url);this.textContent='链接已复制';setTimeout(()=>this.textContent='分享这一站',2000);}}catch(e){}};
+// resume to second + done marks
+function posKey(a){var stop=a.closest('.stop');return 'audio-pos-'+location.pathname+'-'+(stop?stop.id:'');}
+function markDone(){try{var done=JSON.parse(localStorage.getItem('audio-done-'+location.pathname)||'[]');done.forEach(function(id){var s=document.getElementById(id);if(s&&!s.querySelector('.done-badge')){var h=s.querySelector('h2');var b=document.createElement('span');b.className='done-badge';b.textContent=' ✓已听完';h.appendChild(b);}});}catch(e){}}
+markDone();
+setInterval(function(){
+ applySpeed();
+ var a=curAudio();
+ if(a&&a.duration&&isFinite(a.duration)){
+   try{localStorage.setItem(posKey(a),JSON.stringify({t:a.currentTime,d:a.duration}));}catch(e){}
+   if('mediaSession' in navigator){try{
+     navigator.mediaSession.setActionHandler('seekbackward',function(d){a.currentTime=Math.max(0,a.currentTime-((d&&d.seekOffset)||15));});
+     navigator.mediaSession.setActionHandler('seekforward',function(d){a.currentTime=Math.min(a.duration,a.currentTime+((d&&d.seekOffset)||15));});
+     navigator.mediaSession.setActionHandler('seekto',function(d){if(d.seekTime!=null)a.currentTime=d.seekTime;});
+     if(navigator.mediaSession.setPositionState)navigator.mediaSession.setPositionState({duration:a.duration,playbackRate:a.playbackRate,position:Math.min(a.currentTime,a.duration)});
+   }catch(e){}}
+ }
+},1000);
+document.addEventListener('loadedmetadata',function(e){var a=e.target;if(!a.closest||!a.closest('.play'))return;try{var saved=JSON.parse(localStorage.getItem(posKey(a))||'null');if(saved&&saved.t>5&&saved.t<a.duration-5)a.currentTime=saved.t;}catch(err){}applySpeed();},true);
+document.addEventListener('ended',function(e){var a=e.target;if(!a.closest||!a.closest('.play'))return;try{localStorage.removeItem(posKey(a));var id=a.closest('.stop').id;var done=JSON.parse(localStorage.getItem('audio-done-'+location.pathname)||'[]');if(done.indexOf(id)<0)done.push(id);localStorage.setItem('audio-done-'+location.pathname,JSON.stringify(done));markDone();}catch(err){}},true);
+// cache protection + usage
+var cs=document.getElementById('cache-status');
+async function cacheInfo(){if(!cs||!navigator.storage)return;try{var est=navigator.storage.estimate?await navigator.storage.estimate():{};var persisted=navigator.storage.persisted?await navigator.storage.persisted():false;var mb=est.usage?Math.round(est.usage/1048576):0;var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;var note='缓存占用约 '+mb+' MB · '+(persisted?'已受持久存储保护':(standalone?'已加主屏幕，豁免7天清理':'未受保护：建议先添加到主屏幕再缓存，免得7天未打开被系统清掉'));var p=document.getElementById('cache-protect');if(!p){p=document.createElement('p');p.id='cache-protect';cs.after(p);}p.textContent=note;}catch(e){}}
+cacheInfo();
+var cb=document.getElementById('cache-all');
+if(cb)cb.addEventListener('click',async function(){try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist();}catch(e){}setTimeout(cacheInfo,3000);});
+})();
+</script>
+</body></html>
