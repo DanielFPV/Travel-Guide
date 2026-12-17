@@ -1,4 +1,4 @@
-const CACHE='travel-guide-v48';
+const CACHE='travel-guide-v49';
 const IMG_CACHE='travel-guide-img-v1';
 const PAGES=['./','index.html','turkey-egypt.html','japan.html','xinjiang.html','thailand.html','france.html','russia-classic.html','belarus.html','kenya.html','germany.html','gem-audio.html','giza-audio.html','cave-church-audio.html','karnak-audio.html','luxor-temple-audio.html','hatshepsut-audio.html','topkapi-audio.html','dolmabahce-audio.html','audio-guides.html','photo-spots.html','anti-scam.html','manifest.webmanifest','korea.html','vietnam.html','malaysia.html','singapore.html','indonesia.html','uae.html','georgia.html','baikal.html','altai.html','kamchatka.html','italy.html','spain.html','portugal.html','greece.html','switzerland.html','uk.html','netherlands.html','iceland.html','norway.html','croatia.html','murmansk.html','caucasus.html','morocco.html','tanzania.html','south-africa.html','seychelles.html','usa.html','canada.html','mexico.html','peru.html','chile.html','argentina.html','brazil.html','australia.html','new-zealand.html'];
 /* 全站图片预缓存：首页卡片/首屏、讲解页每站图、路线图，共63张，打开任意页即后台自动缓存 */
@@ -10,7 +10,7 @@ const IMGS=[
 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Pyramid_of_Khafre_%2832358840395%29.jpg/960px-Pyramid_of_Khafre_%2832358840395%29.jpg',
 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/The_Sphinx_and_Pyramid_of_Khafre.jpg/960px-The_Sphinx_and_Pyramid_of_Khafre.jpg',
 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Sphinx_and_the_Great_Pyramid_of_Giza_panorama.jpg/960px-Sphinx_and_the_Great_Pyramid_of_Giza_panorama.jpg',
-'https://upload.wikimedia.org/wikipedia/commons/2/25/CairoMuqattamRockChurchEntrance.jpg',
+'https://www.egypttoursplus.com/wp-content/uploads/2025/07/Beautiful-unique-and-historical-cave-catholic-church-Saint-Simon-the-Tanner-as-tourist-landmark-in-Mokattam-Cairo.jpg',
 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/DSC01535-1-4_EE_2_-Deer_Samaan_El_kharaz_-_Mokattam_-_Sherif_Louis.jpg/960px-DSC01535-1-4_EE_2_-Deer_Samaan_El_kharaz_-_Mokattam_-_Sherif_Louis.jpg',
 'https://upload.wikimedia.org/wikipedia/commons/c/c8/CairoMuqattamRockChurchCarving.jpg',
 'https://upload.wikimedia.org/wikipedia/commons/e/e8/St._Simon_the_Tanner%27s_Hall.JPG',
