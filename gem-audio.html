@@ -649,10 +649,13 @@ function syncMediaSession(a,i,state){
   try{
     if("mediaSession" in navigator){
       if(typeof MediaMetadata!=="undefined"){
+        const _im=imgFor(title),_src=_im?_im[0]:'';
+        const _type=/\.png(\?|$)/i.test(_src)?'image/png':(/\.webp(\?|$)/i.test(_src)?'image/webp':'image/jpeg');
         navigator.mediaSession.metadata=new MediaMetadata({
           title:title,
           artist:"大埃及博物馆 · 中文语音讲解",
-          album:GEM_AUDIO[ver].label
+          album:GEM_AUDIO[ver].label,
+          artwork:_src?[{src:_src,sizes:'512x512',type:_type},{src:_src,sizes:'256x256',type:_type},{src:_src,sizes:'96x96',type:_type}]:[]
         });
       }
       navigator.mediaSession.playbackState=state;
