@@ -2473,6 +2473,89 @@ loop();
  (panel.querySelector('.tg-right')||panel).appendChild(ai);
 })();
 </script>
+<style>
+.ac-sec{margin:28px 0 8px}
+.ac-sec>h2{font-family:var(--serif);font-size:24px;margin:0 0 6px;color:var(--tx)}
+.ac-sub{color:var(--tx2);font-size:15px;line-height:1.8;margin:0 0 8px}
+.ac-style{margin:26px 0 0}
+.ac-style>h3{font-family:var(--serif);font-size:20px;margin:0 0 4px;color:var(--tx)}
+.ac-note{color:var(--tx2);font-size:14.5px;line-height:1.7;margin:0 0 14px}
+.ac-card{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:20px;min-height:205px;display:flex;flex-direction:column;box-shadow:var(--shadow);color:var(--tx)}
+.ac-day{color:var(--coral);font-weight:700;font-size:13px;letter-spacing:.08em}
+.ac-card h4{font-family:var(--serif);font-size:25px;margin:8px 0 6px}
+.ac-meta{color:var(--tx2);font-size:14.5px;line-height:1.7}
+.ac-sp{flex:1}
+.ac-row{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.ac-play{border:0;background:var(--coral);color:#fff;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.ac-ghost{border:1px solid var(--line2);background:transparent;color:var(--tx2);border-radius:999px;padding:10px 16px;font-size:14.5px;min-height:44px}
+.ac-dots{display:flex;gap:6px;justify-content:center;margin:14px 0 4px}
+.ac-dots i{width:7px;height:7px;border-radius:50%;background:var(--line2)}
+.ac-dots i.on{background:var(--coral);width:20px;border-radius:99px}
+.ac-nav{display:flex;justify-content:space-between;margin:8px 0 0}
+.ac-deck{position:relative;height:243px;margin:0 14px;touch-action:pan-y}
+.ac-deck .ac-card{position:absolute;inset:0;transition:transform .45s cubic-bezier(.2,.8,.25,1),opacity .45s;cursor:grab;user-select:none}
+.ac-deck .ac-card.ac-drag{transition:none;cursor:grabbing}
+.ac-snap{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 12% 16px;scrollbar-width:none}
+.ac-snap::-webkit-scrollbar{display:none}
+.ac-snap .ac-card{flex:0 0 76%;scroll-snap-align:center}
+.ac-flow{position:relative;height:253px;perspective:900px;overflow:hidden;touch-action:pan-y}
+.ac-flow .ac-card{position:absolute;left:50%;top:6px;width:min(76%,420px);margin-left:calc(min(76%,420px)/-2);transition:transform .5s cubic-bezier(.2,.8,.25,1),opacity .5s}
+@media(max-width:640px){.ac-flow .ac-card{width:74%;margin-left:-37%}.ac-card{padding:18px}}
+</style>
+<script>
+(function(){
+ var panel=document.querySelector('.panel'); if(!panel||document.getElementById('audioCards'))return;
+ var DATA=[
+ ["D2","大埃及博物馆","精华 / 一小时 / 两小时","已有讲解，作第一张",1],
+ ["D2","吉萨金字塔","约 12 站","高原动线与三塔"],
+ ["D3","萨拉丁城堡","约 8 站","城堡与穆罕默德·阿里清真寺"],
+ ["D3","科普特老城","约 8 站","悬空教堂一带"],
+ ["D4","洞穴教堂","约 6 站","穆卡塔姆山"],
+ ["D5","卡纳克神庙","约 14 站","柱厅与方尖碑"],
+ ["D5","卢克索神庙","约 10 站","夜游版"],
+ ["D6","帝王谷","约 12 站","墓室选择与看点"],
+ ["D6","哈特谢普苏特神庙","约 8 站","西岸"],
+ ["D10","托普卡帕宫","约 16 站","后宫与宝库动线"],
+ ["D11","多尔玛巴赫切宫","约 12 站","海峡边宫殿"],
+ ["D12","苏莱曼尼耶清真寺","约 8 站","建筑与天际线"]];
+ var sec=document.createElement('section');sec.className='ac-sec';sec.id='audioCards';
+ sec.innerHTML='<h2>全程中文语音讲解 · 12 张卡</h2>'
+ +'<p class="ac-sub">下面三款是同 12 张讲解卡的三种左右滑动样式，并列在这里选一款。第一张大埃及博物馆已有讲解，其余内容待制作，站数为预估。</p>'
+ +'<div class="ac-style"><h3>款式一 · 堆叠卡组</h3><p class="ac-note">左右拖动当前卡，下一张在后面露边。占地最小。</p><div class="ac-deck" id="acDeck"></div><div class="ac-dots" id="acDeckDots"></div><div class="ac-nav"><button type="button" data-ac="deck,-1">← 上一张</button><button type="button" data-ac="deck,1">下一张 →</button></div></div>'
+ +'<div class="ac-style"><h3>款式二 · 横向滑动</h3><p class="ac-note">原生左右滑，左右露出下一张边。操作最直觉。</p><div class="ac-snap" id="acSnap"></div><div class="ac-dots" id="acSnapDots"></div></div>'
+ +'<div class="ac-style"><h3>款式三 · 立体轮转</h3><p class="ac-note">当前卡居中，左右卡斜着露边，拖动或点按钮切换。视觉最强。</p><div class="ac-flow" id="acFlow"></div><div class="ac-dots" id="acFlowDots"></div><div class="ac-nav"><button type="button" data-ac="flow,-1">← 上一张</button><button type="button" data-ac="flow,1">下一张 →</button></div></div>';
+ panel.insertAdjacentElement('afterend',sec);
+ function cardHTML(d){var btn=d[4]?'<a class="ac-play" href="gem-audio.html">▶ 开始讲解</a>':'<button type="button" class="ac-play" disabled style="opacity:.55">▶ 待制作</button>';
+  return '<div class="ac-day">'+d[0]+' · 中文语音讲解</div><h4>'+d[1]+'</h4><div class="ac-meta">'+d[2]+'<br>'+d[3]+'</div><div class="ac-sp"></div><div class="ac-row">'+btn+'<button type="button" class="ac-ghost" disabled>缓存全部</button></div>';}
+ var state={deck:0,flow:0,snap:0};
+ function dots(id,n){document.getElementById(id).innerHTML=DATA.map(function(_,i){return '<i class="'+(i===n?'on':'')+'"></i>'}).join('')}
+ function build(id){var el=document.getElementById(id);DATA.forEach(function(d){var c=document.createElement('article');c.className='ac-card';c.innerHTML=cardHTML(d);el.appendChild(c)})}
+ build('acDeck');build('acSnap');build('acFlow');
+ function renderDeck(){Array.prototype.forEach.call(document.getElementById('acDeck').children,function(c,i){var o=i-state.deck;
+  if(o<0){c.style.transform='translateX(-115%) rotate(-5deg)';c.style.opacity=0;c.style.zIndex=0;c.style.pointerEvents='none'}
+  else if(o===0){c.style.transform='';c.style.opacity=1;c.style.zIndex=10;c.style.pointerEvents='auto'}
+  else if(o<=2){c.style.transform='translate('+(o*10)+'px,'+(o*8)+'px) scale('+(1-o*.035)+')';c.style.opacity=1-o*.25;c.style.zIndex=10-o;c.style.pointerEvents='none'}
+  else{c.style.opacity=0;c.style.zIndex=0;c.style.pointerEvents='none'}});dots('acDeckDots',state.deck)}
+ function renderFlow(){Array.prototype.forEach.call(document.getElementById('acFlow').children,function(c,i){var o=i-state.flow;
+  c.style.transform='translateX('+(o*62)+'%) rotateY('+(-o*28)+'deg) scale('+(o?0.9:1)+')';
+  c.style.opacity=Math.abs(o)>2?0:1-Math.abs(o)*.35;c.style.zIndex=20-Math.abs(o);
+  c.style.pointerEvents=o?'none':'auto'});dots('acFlowDots',state.flow)}
+ function step(k,d){state[k]=Math.max(0,Math.min(DATA.length-1,state[k]+d));if(k==='deck')renderDeck();else renderFlow()}
+ sec.addEventListener('click',function(e){var b=e.target.closest('[data-ac]');if(!b)return;var p=b.getAttribute('data-ac').split(',');step(p[0],+p[1])});
+ function drag(id,k){var el=document.getElementById(id),x0=null,card=null;
+  el.addEventListener('pointerdown',function(e){if(e.target.closest('a,button'))return;x0=e.clientX;card=el.children[state[k]];if(k==='deck')card.classList.add('ac-drag')});
+  el.addEventListener('pointermove',function(e){if(x0===null||k!=='deck')return;var dx=e.clientX-x0;card.style.transform='translateX('+dx+'px) rotate('+(dx/28)+'deg)'});
+  function end(e){if(x0===null)return;var dx=e.clientX-x0;x0=null;
+   if(k==='deck'){card.classList.remove('ac-drag');card.style.transform=''}
+   if(dx<-55)step(k,1);else if(dx>55)step(k,-1);else if(k==='deck')renderDeck();else renderFlow()}
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
+ drag('acDeck','deck');drag('acFlow','flow');
+ var snap=document.getElementById('acSnap');
+ snap.addEventListener('scroll',function(){var w=snap.children[0].offsetWidth+12;
+  state.snap=Math.max(0,Math.min(DATA.length-1,Math.round(snap.scrollLeft/w)));dots('acSnapDots',state.snap)},{passive:true});
+ renderDeck();renderFlow();dots('acSnapDots',0);
+})();
+</script>
 <script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver'in window))return;var els=document.querySelectorAll('.day,.note,.hrow');if(!els.length)return;els.forEach(function(e){e.classList.add('rv')});var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.05});els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},2500)})();</script>
 </body>
 </html>
