@@ -2500,24 +2500,24 @@ loop();
 (function(){
  var panel=document.querySelector('.panel'); if(!panel||document.getElementById('audioCards'))return;
  var DATA=[
- ["D2","大埃及博物馆","精华 / 一小时 / 两小时","已有讲解，作第一张",1],
- ["D2","吉萨金字塔","约 12 站","高原动线与三塔"],
- ["D3","萨拉丁城堡","约 8 站","城堡与穆罕默德·阿里清真寺"],
- ["D3","科普特老城","约 8 站","悬空教堂一带"],
- ["D4","洞穴教堂","约 6 站","穆卡塔姆山"],
- ["D5","卡纳克神庙","约 14 站","柱厅与方尖碑"],
- ["D5","卢克索神庙","约 10 站","夜游版"],
- ["D6","帝王谷","约 12 站","墓室选择与看点"],
- ["D6","哈特谢普苏特神庙","约 8 站","西岸"],
- ["D10","托普卡帕宫","约 16 站","后宫与宝库动线"],
- ["D11","多尔玛巴赫切宫","约 12 站","海峡边宫殿"],
- ["D12","苏莱曼尼耶清真寺","约 8 站","建筑与天际线"]];
+ ["D2","大埃及博物馆","精华 / 一小时 / 两小时","已有讲解，作第一张",1,"gem-audio.html","▶ 开始讲解"],
+ ["D2","吉萨金字塔","7 站","官方接驳车动线",1,"audio-guides.html#giza","查看站点顺序"],
+ ["D3","萨拉丁城堡","路线设计中","自定路线，暂不做"],
+ ["D3","科普特老城","路线设计中","自定路线，暂不做"],
+ ["D4","洞穴教堂","6 站","穆卡塔姆山",1,"audio-guides.html#cave","查看站点顺序"],
+ ["D5","卡纳克神庙","10 站","主轴 + 南侧环线",1,"audio-guides.html#karnak","查看站点顺序"],
+ ["D5","卢克索神庙","7 站","夜游版",1,"audio-guides.html#luxor","查看站点顺序"],
+ ["D6","帝王谷","路线设计中","自定路线，暂不做"],
+ ["D6","哈特谢普苏特神庙","8 站","西岸三层台地",1,"audio-guides.html#hatshepsut","查看站点顺序"],
+ ["D10","托普卡帕宫","10 站","后宫与宝库动线",1,"audio-guides.html#topkapi","查看站点顺序"],
+ ["D11","多尔玛巴赫切宫","8 站","海峡边宫殿",1,"audio-guides.html#dolmabahce","查看站点顺序"],
+ ["D12","苏莱曼尼耶清真寺","路线设计中","自定路线，暂不做"]];
  var sec=document.createElement('section');sec.className='ac-sec';sec.id='audioCards';
  sec.innerHTML='<h2>全程中文语音讲解 · 12 张卡</h2>'
- +'<p class="ac-sub">左右滑动切换讲解卡。第一张大埃及博物馆已有讲解，其余内容待制作，站数为预估。</p>'
+ +'<p class="ac-sub">左右滑动切换讲解卡。大埃及博物馆已有讲解；吉萨、洞穴教堂、卡纳克、卢克索、哈特谢普苏特、托普卡帕、多尔玛巴赫切已定站点顺序，讲解稿与音频逐站制作中；萨拉丁城堡、科普特老城、帝王谷、苏莱曼尼耶路线另行设计。</p>'
  +'<div class="ac-style"><div class="ac-flow" id="acFlow"></div><div class="ac-dots" id="acFlowDots"></div></div>';
  panel.insertAdjacentElement('afterend',sec);
- function cardHTML(d){var btn=d[4]?'<a class="ac-play" href="gem-audio.html">▶ 开始讲解</a>':'<button type="button" class="ac-play" disabled style="opacity:.55">▶ 待制作</button>';
+ function cardHTML(d){var btn=d[4]?'<a class="ac-play" href="'+d[5]+'">'+d[6]+'</a>':'<button type="button" class="ac-play" disabled style="opacity:.55">路线设计中</button>';
   return '<div class="ac-day">'+d[0]+' · 中文语音讲解</div><h4>'+d[1]+'</h4><div class="ac-meta">'+d[2]+'<br>'+d[3]+'</div><div class="ac-sp"></div><div class="ac-row">'+btn+'<button type="button" class="ac-ghost" disabled>缓存全部</button></div>';}
  var saved=0;try{saved=parseInt(localStorage.getItem('tg-audio-card')||'0',10)||0}catch(e){} var state={flow:Math.max(0,Math.min(DATA.length-1,saved))};
  function dots(id,n){document.getElementById(id).innerHTML=DATA.map(function(_,i){return '<i class="'+(i===n?'on':'')+'"></i>'}).join('')}
