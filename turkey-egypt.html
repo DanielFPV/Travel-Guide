@@ -2514,8 +2514,8 @@ loop();
  ["D12","苏莱曼尼耶清真寺","约 8 站","建筑与天际线"]];
  var sec=document.createElement('section');sec.className='ac-sec';sec.id='audioCards';
  sec.innerHTML='<h2>全程中文语音讲解 · 12 张卡</h2>'
- +'<p class="ac-sub">左右滑动或点按钮切换讲解卡。第一张大埃及博物馆已有讲解，其余内容待制作，站数为预估。</p>'
- +'<div class="ac-style"><div class="ac-flow" id="acFlow"></div><div class="ac-dots" id="acFlowDots"></div><div class="ac-nav"><button type="button" data-ac="flow,-1">← 上一张</button><button type="button" data-ac="flow,1">下一张 →</button></div></div>';
+ +'<p class="ac-sub">左右滑动切换讲解卡。第一张大埃及博物馆已有讲解，其余内容待制作，站数为预估。</p>'
+ +'<div class="ac-style"><div class="ac-flow" id="acFlow"></div><div class="ac-dots" id="acFlowDots"></div></div>';
  panel.insertAdjacentElement('afterend',sec);
  function cardHTML(d){var btn=d[4]?'<a class="ac-play" href="gem-audio.html">▶ 开始讲解</a>':'<button type="button" class="ac-play" disabled style="opacity:.55">▶ 待制作</button>';
   return '<div class="ac-day">'+d[0]+' · 中文语音讲解</div><h4>'+d[1]+'</h4><div class="ac-meta">'+d[2]+'<br>'+d[3]+'</div><div class="ac-sp"></div><div class="ac-row">'+btn+'<button type="button" class="ac-ghost" disabled>缓存全部</button></div>';}
