@@ -1,80 +1,369 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f6"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141311">
-<title>卡纳克神庙 · 中文语音讲解</title><meta name="description" content="卡纳克神庙中文语音讲解：共10站，按步行顺序逐站讲解，每站点「讲解」直接播放。">
+<title>卡纳克神庙 · 中文语音讲解</title><meta name="description" content="卡纳克神庙中文语音讲解：共10站，按步行顺序逐站讲解，每站点「播放这一站」直接播放；右侧唱片按钮可一键开关背景音乐（默认开，跟着站点自动切换）。">
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="旅行计划库">
 <style>
-:root{--bg:#faf9f6;--card:#fff;--tx:#161513;--tx2:#5c574f;--line:#e5e0d5;--coral:#b5502a;--gold:#a07c2c}
-@media(prefers-color-scheme:dark){:root{--bg:#141311;--card:#1e1c19;--tx:#f2efe8;--tx2:#b8b2a6;--line:#35322c;--coral:#e08a63;--gold:#d3ab55}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
-.wrap{max-width:920px;margin:0 auto;padding:28px 16px 64px}@media(max-width:640px){.wrap{padding:22px 10px 48px}}
-.eyebrow{letter-spacing:.24em;font-size:13px;color:var(--coral);font-weight:700}h1{font-family:Georgia,"Songti SC",serif;font-size:clamp(30px,6vw,46px);line-height:1.2;margin:8px 0}
-.rule{border-top:3px solid var(--gold);width:56px;margin:18px 0 22px}.sub,.note{color:var(--tx2)}
-nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}nav.toc a{color:var(--tx);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--card);font-size:14.5px}
-section{margin:44px 0 0;scroll-margin-top:20px}.day{color:var(--coral);font-weight:700;font-size:13px;letter-spacing:.08em}
-h2{font-family:Georgia,"Songti SC",serif;font-size:30px;margin:6px 0 8px}
-.stop{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 14px}
-.stop .no{color:var(--coral);font-size:13px;font-weight:700;letter-spacing:.06em}.stop h3{font-family:Georgia,"Songti SC",serif;font-size:21px;margin:6px 0 8px}
-.stop p{margin:6px 0}.next{color:var(--tx2)}.pending{color:var(--gold);font-size:14px;font-weight:700}
-.back{display:inline-block;margin-top:36px;color:var(--coral);font-weight:700;text-decoration:none}
-.stop{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}.stop figure{margin:0;overflow:hidden;border-radius:12px}.stop figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;background:var(--line)}.stop figcaption{font-size:13px;color:var(--tx2);margin-top:8px;line-height:1.5}.credits{color:var(--tx2);font-size:13px;margin-top:28px}@media(max-width:640px){.stop{grid-template-columns:minmax(0,1fr);gap:16px}.stop figure{order:-1}.stop figure img{aspect-ratio:16/10}}.playbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 22px;border-radius:999px;border:0;background:var(--coral);color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin:10px 0 4px}.playbtn[disabled]{opacity:.6}.stop.playing{outline:2px solid var(--coral)}details.transcript{margin-top:10px}details.transcript summary{cursor:pointer;color:var(--coral);font-weight:700}.cachebtn{min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--coral);background:transparent;color:var(--coral);font-weight:700;cursor:pointer;margin:8px 0}</style></head><body><main class="wrap">
-<div class="eyebrow">AI AUDIO GUIDE</div>
-<div class="day">D5 · 中文语音讲解</div><h1>卡纳克神庙 · 中文语音讲解</h1><div class="rule"></div><p class="note">单入口西侧进。以下顺序为本讲解推荐，非景区官方路线：先走东西主轴，再走南侧环线，环线可跳过，露天博物馆回程最后看。</p><p class="note">共 10 站，按步行顺序排列；走到哪站看哪站。站点顺序已定，每站点「讲解」直接播放。</p><button class="cachebtn" id="cacheAll">缓存全部讲解（离线播放）</button><article class="stop"><div><div class="no">第1站 / 共10站</div><h3>羊头斯芬克斯大道</h3><p><b>站位：</b>入口外大道起点，面朝第一塔门站定。</p><p><b>看点：</b>两排羊头斯芬克斯、朝向神庙的仪式大道</p><p class="next"><b>下一站指引：</b>下一站：第一塔门</p><p class="pending"><button class="playbtn" data-key="karnak-01" data-dur="2分41秒" data-title="羊头斯芬克斯大道">▶ 讲解 · 2分41秒</button><details class="transcript"><summary>讲解稿</summary><p>您现在站在卡纳克神庙入口外的大道起点，请先面朝前方高大的第一塔门站定，不要急着往里走。左右两边排开的，就是著名的羊头斯芬克斯。它们有狮子的身体，却长着公羊的头，弯曲的羊角贴在脸侧，神情比人面斯芬克斯更温和，也更神秘。公羊是阿蒙神的重要象征，狮身则代表力量，所以这排雕像既是在守护神庙，也像一支安静列队、迎接神灵的仪仗队。仔细看，有些斯芬克斯的前爪之间还立着一个小小的人像，那是国王的形象，仿佛国王正站在神的庇护之下。
+html{color-scheme:light dark}
+:root{--bg:#faf9f6;--card:#ffffff;--tx:#161513;--tx2:#4c4842;--line:#e4ded2;--gold:#9a3b26;--gold2:#7e2f1e;--serif:"Songti SC","STSong","Noto Serif SC",serif}
+@media(prefers-color-scheme:dark){:root{--bg:#131210;--card:#1d1a17;--tx:#f2efe8;--tx2:#c9c3b6;--line:#2e2b26;--gold:#d98a6d;--gold2:#eba98d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding:28px 20px 56px}
+a.back{color:var(--tx2);text-decoration:none;font-size:15px;letter-spacing:.08em}
+.eyebrow{font-size:13px;letter-spacing:.34em;color:var(--gold);margin:30px 0 10px;text-transform:uppercase}
+h1{font-family:var(--serif);font-size:33px;font-weight:600;letter-spacing:.02em;margin:0 0 12px;line-height:1.3}
+.sub{color:var(--tx2);font-size:16px;margin:0 0 26px;max-width:42em}
+.rule{border:0;border-top:1px solid var(--gold);margin:0 0 26px;opacity:.55}
+h2.sec{font-family:var(--serif);font-size:20.5px;font-weight:600;margin:0 0 4px}
+.switch{display:flex;gap:0;margin:0 0 8px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--card)}
+.switch button{flex:1;min-width:0;padding:13px 6px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--tx2);font-size:16.5px;cursor:pointer;line-height:1.45}
+.switch button:last-child{border-right:0}
+.switch button small{font-size:14px;color:var(--tx2)}
+.switch button.on{background:var(--tx);color:var(--bg);font-weight:600}
+.switch button.on small{color:var(--bg);opacity:.75}
+.stop{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px 22px 18px;margin:0 0 14px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:stretch}
+.stop.noimg{grid-template-columns:minmax(0,1fr)}
+.stop h2{font-family:var(--serif);font-size:20px;font-weight:600;margin:0 0 8px;line-height:1.45}
+.dur{color:var(--gold);font-size:15px;font-weight:400;font-family:-apple-system,sans-serif;margin-left:6px;white-space:nowrap}
+.line{font-size:16px;color:var(--tx2);margin:5px 0}
+.line b{color:var(--tx);font-weight:600}
+.play{margin-top:16px}
+.play button{background:transparent;color:var(--gold2);border:1px solid var(--gold);border-radius:999px;padding:0 26px;min-height:50px;font-size:16.5px;letter-spacing:.06em;cursor:pointer}
+.play button:active{background:var(--gold);color:#fff}
+.play button:disabled{opacity:.55}
+audio{width:100%;margin-top:4px}
+.playstate{display:flex;align-items:center;gap:8px;color:var(--gold2);font-size:15.5px;font-weight:600;letter-spacing:.04em;margin:0 0 8px}
+.playstate .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none}
+.playstate.playing .dot{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.78)}}
+details{margin-top:14px;font-size:16px;border-top:1px solid var(--line);padding-top:10px}
+summary{color:var(--tx2);cursor:pointer;font-size:15.5px;letter-spacing:.06em}
+.tb p{margin:10px 0}
+.route{margin:0 0 30px}
+.route summary{font-family:var(--serif);font-size:20.5px;font-weight:600;color:var(--tx);letter-spacing:.02em}
+.route svg{width:100%;height:auto;display:block;margin-top:14px;border:1px solid var(--line);border-radius:4px}
+.route p{font-size:15px;color:var(--tx2);margin:10px 0 0}
+.route .f-tx{fill:var(--tx)}.route .f-tx2{fill:var(--tx2)}.route .f-gold{fill:var(--gold)}.route .f-gold2{fill:var(--gold2)}.route .f-card{fill:var(--card)}.route .s-gold{stroke:var(--gold)}.route .s-line{stroke:var(--line)}.route .s-line2{stroke:var(--gold);opacity:.55}
+.route p a{color:var(--gold2)}
+.stop figure{margin:0;display:flex;flex-direction:column;align-self:start;overflow:hidden;border-radius:12px}
+.stop figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px;display:block;background:var(--line)}
+.stop figcaption{font-size:13px;color:var(--tx2);margin-top:8px;line-height:1.5}
+.stop figcaption a{color:var(--tx2)}
+@media(max-width:640px){.wrap{padding:22px 16px 48px}h1{font-size:28px}.stop{grid-template-columns:minmax(0,1fr);gap:16px;padding:18px}.stop figure{order:-1;min-height:0}.stop figure img{flex:none;min-height:0;aspect-ratio:16/10}}
+.dl{scroll-margin-top:18px;border-top:1px solid var(--gold);border-bottom:1px solid var(--line);padding:20px 0 22px;margin:0 0 30px}
+.dl h2{font-family:var(--serif);font-size:20.5px;font-weight:600;margin:0 0 6px}
+.dl p{font-size:15.5px;color:var(--tx2);margin:0 0 16px;max-width:42em}
+.dl .row{display:flex;gap:10px;flex-wrap:wrap}
+.dl button{flex:1;min-width:104px;padding:13px 8px;border:1px solid var(--gold);border-radius:4px;background:transparent;color:var(--gold2);font-size:16.5px;cursor:pointer;line-height:1.5}
+.dl button small{color:var(--tx2);font-size:14px}
+.dl button:active{background:var(--gold);color:#fff}
+.dl button:disabled{opacity:.5}
+#cache-status{font-size:15.5px;color:var(--gold2);margin:14px 0 0;min-height:1.4em}
+.stop.current{border-color:var(--gold);box-shadow:inset 3px 0 0 var(--gold)}
+.nextbtn{margin-top:14px;width:100%;min-height:54px;border:0;border-radius:4px;background:var(--tx);color:var(--bg);font-size:17px;font-weight:600;letter-spacing:.04em;cursor:pointer}
+.flowbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 0;margin:0 0 20px;border-bottom:1px solid var(--line);font-size:16px}
+.flowbar label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:44px}
+.flowbar input{width:20px;height:20px;accent-color:var(--gold)}
+#resume-btn{min-height:46px;border:1px solid var(--gold);background:transparent;color:var(--gold2);border-radius:999px;padding:8px 18px;font-size:16px;font-weight:600;cursor:pointer}
+.stop{scroll-margin-top:84px}
+.nowbar{position:fixed;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:8px;max-width:min(92vw,540px);min-height:48px;padding:10px 20px;border:1px solid var(--gold);border-radius:999px;background:var(--tx);color:var(--bg);font-size:16px;font-weight:600;letter-spacing:.03em;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.28);white-space:nowrap}
+.nowbar[hidden]{display:none}
+.nowbar.top{top:calc(env(safe-area-inset-top,0px) + 12px)}
+.nowbar.bottom{bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}
+.nowbar .arrow{color:var(--gold);font-size:17px;line-height:1;flex:none}
+.nowbar .label{overflow:hidden;text-overflow:ellipsis}
+.nowbar:active{opacity:.85}
+.foot{color:var(--tx2);font-size:14.5px;margin-top:30px;line-height:1.9;border-top:1px solid var(--line);padding-top:16px}
+.foot a{color:var(--gold2)}
+#bgm-toggle{position:fixed;right:calc(env(safe-area-inset-right,0px) + 14px);top:50%;transform:translateY(-50%);z-index:65;width:58px;height:58px;border-radius:50%;border:1px solid var(--gold);background:rgba(247,242,231,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:0;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.34),0 0 0 4px rgba(247,242,231,.45);-webkit-tap-highlight-color:transparent}
+@media(prefers-color-scheme:dark){#bgm-toggle{background:rgba(23,20,16,.72);box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 0 4px rgba(23,20,16,.45)}}
+#bgm-toggle .disc{position:absolute;inset:2px;border-radius:50%;background:radial-gradient(circle at center,var(--gold) 0 18%,#2b2620 19% 24%,#171410 25% 38%,#33291d 39% 42%,#171410 43% 58%,#33291d 59% 62%,#171410 63% 100%);display:flex;align-items:center;justify-content:center}
+#bgm-toggle .note{color:#fff7e6;font-size:23.5px;line-height:1;text-shadow:0 1px 3px rgba(0,0,0,.65);transform:translateY(-1px)}
+#bgm-toggle .bgm-label{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--tx);white-space:nowrap;background:rgba(247,242,231,.85);padding:1px 7px 1px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.22)}
+@media(prefers-color-scheme:dark){#bgm-toggle .bgm-label{background:rgba(23,20,16,.85)}}
+#bgm-toggle .disc{opacity:.55;filter:grayscale(.65)}
+#bgm-toggle.on .disc{opacity:1;filter:none;animation:bgm-spin 5s linear infinite}
+#bgm-toggle:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@keyframes bgm-spin{to{transform:rotate(360deg)}}
+@media(max-width:640px){#bgm-toggle{width:52px;height:52px;right:calc(env(safe-area-inset-right,0px) + 10px)}}
+@media(min-width:641px) and (max-width:1024px){#bgm-toggle{width:50px;height:50px;right:calc(env(safe-area-inset-right,0px) + 4px)}#bgm-toggle .note{font-size:20.5px}}
+@media(prefers-reduced-motion:reduce){#bgm-toggle.on .disc{animation:none}}
+a{color:inherit}a:visited{color:inherit}
+/* 按钮对比度+防横滑：底/字成对变量，深浅两模式同规则 */
+:root{--btn-bg:#161513;--btn-fg:#faf9f6;--btn-bg-h:#9a3b26;--btn-fg-h:#ffffff}
+@media(prefers-color-scheme:dark){:root{--btn-bg:#f2efe8;--btn-fg:#161513;--btn-bg-h:#a8431f;--btn-fg-h:#ffffff}}
+body.light{--btn-bg:#f2efe8;--btn-fg:#161513;--btn-bg-h:#a8431f;--btn-fg-h:#ffffff}
+a.btn-dark,a.btn-dark:visited,button.primary,button.primary:visited,.tg-ai a,.tg-ai a:visited,.tierpick button.cur,.seg button[aria-pressed="true"],.toast{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+a.btn-dark:hover,a.btn-dark:active,button.primary:hover,button.primary:active,.tg-ai a:hover,.tg-ai a:active,.tierpick button.cur:hover,.seg button[aria-pressed="true"]:hover{background:var(--btn-bg-h);color:var(--btn-fg-h);border-color:var(--btn-bg-h)}
+.pill[aria-current="true"],.pill[aria-current="true"]:hover{background:var(--btn-bg-h);color:var(--btn-fg-h);border-color:var(--btn-bg-h)}
+.audio-card .btn,.audio-card .btn:visited{background:#ffffff;color:#161513}
+.audio-card .btn:hover,.audio-card .btn:active{background:var(--btn-bg-h);color:#ffffff}
+.chip[aria-pressed="true"],.chip:hover{background:#ffffff;color:#161513;border-color:#ffffff}
+.play button:active,.dl button:active{background:var(--btn-bg-h);color:#ffffff}
+html,body{overflow-x:clip;max-width:100%}
+*,*::before,*::after{box-sizing:border-box}
+img,video,iframe,table,pre{max-width:100%}
+table{overflow-wrap:anywhere}
+.pills,.tabs,.chips,.route,.stickynav,.sticky-nav{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+h1,h2,h3,p,.set-summary,.panel,.card,.day,.note{overflow-wrap:break-word}
+
+/* 讲解页新版UI：与Travel Guide一致 */.wrap{max-width:920px}.eyebrow{letter-spacing:.24em;font-weight:700}h1{font-size:clamp(34px,5vw,51px);line-height:1.15}.rule{border-top:3px solid var(--gold);width:56px;margin:0 0 26px;opacity:1}.switch{border-radius:999px;padding:4px;gap:4px}.switch button{border:0;border-radius:999px;min-height:48px}.switch button.on{background:var(--tx);color:var(--bg)}.stop{border-radius:16px;box-shadow:0 1px 2px rgba(22,21,19,.05),0 16px 40px -24px rgba(22,21,19,.25);transition:transform .38s cubic-bezier(.22,1,.36,1),box-shadow .38s}.stop figure img{border-radius:12px}.play button{background:var(--tx);color:var(--bg);border-color:var(--tx);font-weight:700}.dl{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:22px}.dl button{border-radius:999px;background:var(--tx);color:var(--bg);border-color:var(--tx);font-weight:700}.dl button small{color:inherit;opacity:.75}.nextbtn{border-radius:999px}.route svg{border-radius:16px}#bgm-toggle{background:rgba(250,249,246,.8);box-shadow:0 10px 28px rgba(0,0,0,.28)}@media(hover:hover){.stop:hover{transform:translateY(-4px);box-shadow:0 24px 48px -20px rgba(22,21,19,.32)}.play button:hover,.dl button:hover{background:var(--gold);color:#fff}}
+/* 全站统一跟随系统深浅色（纯CSS，不依赖JS） */
+:root{color-scheme:light dark}
+@media(prefers-color-scheme:dark){
+ html{color-scheme:dark}
+ :root,body{--bg:#141311;--bg2:#1c1a17;--paper:#141311;--surface:#201e1a;--card:#201e1a;--card2:#26231e;--line:#35312a;--line2:#4a453a;--tx:#f2efe8;--ink:#f2efe8;--tx2:#c9c3b6;--ink2:#c9c3b6;--tx3:#a89f8f;--muted:#a89f8f;--gold:#e08a68;--gold2:#eda582;--accent:#e08a68;--accent-ink:#eda582;--teal:#7fc4bb;--coral:#e08a68;--btn-bg:#f2efe8;--btn-fg:#161513;--btn-bg-h:#a8431f;--btn-fg-h:#ffffff;--shadow:0 1px 2px rgba(0,0,0,.3),0 16px 40px -24px rgba(0,0,0,.7)}
+ body{background:var(--bg);color:var(--tx,var(--ink))}
+ input,select,textarea{color-scheme:dark}
+}
+@media(prefers-color-scheme:light){html{color-scheme:light}}
+
+.lib-menu-btn{position:absolute;top:18px;right:18px;z-index:10020;width:46px;height:46px;padding:0;border:none;border-radius:0;background:transparent;box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;transition:opacity .18s ease,visibility .18s ease}
+.lib-menu-btn span{display:block;width:18px;height:2px;background:var(--tx);border-radius:2px;transition:transform .2s,opacity .2s}
+.lib-menu-btn:hover span{background:var(--gold)}
+.lib-menu-btn[aria-expanded="true"]{opacity:0;visibility:hidden;pointer-events:none}
+.lib-menu-btn:focus-visible,.lib-close:focus-visible,a.lib-item:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.lib-backdrop{position:fixed;inset:0;z-index:10018;background:rgba(24,19,12,.45);backdrop-filter:blur(2px);cursor:pointer}
+.lib-drawer{position:fixed;top:0;right:0;z-index:10019;width:min(420px,94vw);height:100dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;cursor:auto;user-select:text;background:var(--bg);color:var(--tx);border-left:1px solid var(--line2);box-shadow:-24px 0 60px -24px rgba(60,45,20,.45);padding:26px 24px 40px;transform:translateX(105%);transition:transform .28s ease}
+.lib-drawer.open{transform:translateX(0)}
+.lib-drawer-head{position:sticky;top:-26px;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:-26px -24px 18px;padding:26px 24px 18px;background:var(--bg);border-bottom:1px solid var(--line)}
+.lib-kicker{font-size:13px;letter-spacing:.28em;color:var(--tx3);font-weight:700}
+.lib-drawer-head h2{font-family:var(--serif);font-size:30px;line-height:1.25;margin:6px 0 6px;font-weight:600}
+.lib-drawer-head p{margin:0;font-size:15px;color:var(--tx2);line-height:1.7}
+.lib-close{flex:0 0 auto;width:40px;height:40px;padding:0;border:none;border-radius:0;font-size:25.5px;line-height:1;background:transparent;box-shadow:none;color:var(--tx);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lib-close:hover{color:var(--gold)}
+.lib-pinned{margin-bottom:8px}
+.lib-sec{margin-top:24px}
+.lib-sec-h{display:flex;align-items:baseline;gap:10px;font-family:var(--serif);font-size:22px;font-weight:600;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.lib-sec-h small{font-family:var(--sans);font-size:14.5px;letter-spacing:.24em;color:var(--tx3);font-weight:700}
+.lib-list{display:flex;flex-direction:column}
+.lib-item{display:flex;align-items:center;gap:12px;padding:11px 10px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--tx);border-radius:6px}
+a.lib-item{cursor:pointer}
+a.lib-item:hover{background:var(--card)}
+a.lib-item:hover .lib-item-name{color:var(--gold)}
+.lib-item.is-soon{opacity:.58;cursor:default}
+.lib-item.is-sub{margin-left:18px;padding:9px 10px;border-left:2px solid var(--line2);border-radius:0 6px 6px 0}
+.lib-item.is-sub .lib-item-name{font-size:16px}
+.lib-item.is-pinned{border:1px solid var(--gold);background:var(--card);padding:14px 14px}
+.lib-num{font-size:13px;letter-spacing:.14em;color:var(--gold);font-weight:800}
+.lib-item-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.lib-item-name{font-weight:700;font-size:16.5px;line-height:1.45}
+.lib-item-sub{font-size:14.5px;color:var(--tx2);line-height:1.6}
+.lib-badge{flex:0 0 auto;font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--tx3);background:var(--card2)}
+.lib-badge.live{color:var(--gold);border-color:var(--gold);background:var(--card)}
+.lib-parent{display:flex;flex-direction:column;padding:13px 10px 5px}.lib-parent .lib-item-name{font-size:16.5px}.lib-item-sub{word-break:keep-all;overflow-wrap:break-word}
+.lib-foot{margin-top:28px;font-size:14.5px;color:var(--tx3);line-height:1.8;border-left:2px solid var(--line2);padding-left:12px}
+body.lib-open{overflow:hidden}
+@media (max-width:640px){.lib-menu-btn{top:12px;right:12px;width:44px;height:44px}.lib-drawer{width:100vw;border-left:none;padding:22px 18px 36px}.lib-drawer-head{top:-22px;margin:-22px -18px 18px;padding:22px 18px 16px}}
+@media (prefers-reduced-motion:reduce){.lib-drawer,.lib-menu-btn,.lib-menu-btn span{transition:none}}
+@media print{.lib-menu-btn,.lib-backdrop,.lib-drawer{display:none !important}}
+/* 二级页菜单统一跟随系统深浅色 */
+.lib-drawer,.lib-drawer-head{background:#faf9f6!important;color:#161513!important}
+.lib-drawer .lib-item,.lib-drawer .lib-close,.lib-drawer .lib-item-name{color:#161513!important}
+.lib-drawer .lib-item-sub,.lib-drawer .lib-drawer-head p{color:#4c4842!important}
+.lib-menu-btn span{background:#161513!important}
+.tg-topbar{background:#faf9f6!important;color:#161513!important;border-bottom-color:#e4ded2!important}
+@media(prefers-color-scheme:dark){
+.lib-drawer,.lib-drawer-head{background:#141311!important;color:#f2efe8!important;border-left-color:#4a453a!important}
+.lib-drawer .lib-item,.lib-drawer .lib-close,.lib-drawer .lib-item-name{color:#f2efe8!important}
+.lib-drawer .lib-item-sub,.lib-drawer .lib-drawer-head p{color:#c9c3b6!important}
+.lib-drawer .lib-item:hover,.lib-drawer .lib-item.is-pinned{background:#201e1a!important}
+.lib-menu-btn span{background:#f2efe8!important}
+.tg-topbar{background:#141311!important;color:#f2efe8!important;border-bottom-color:#35312a!important}
+}
+
+/* 手机防横溢 */@media(max-width:640px){html,body{overflow-x:clip;max-width:100%}.lib-drawer,.drawer-panel{width:100%;max-width:100vw;box-sizing:border-box}img,video,iframe{max-width:100%}}
+/* 手机左右不切边 */@media(max-width:640px){html,body{width:100%;max-width:100%;overflow-x:clip}.wrap{width:100%;max-width:100%;box-sizing:border-box;padding-left:10px;padding-right:10px}.stickynav{margin:0;padding:0;max-width:100%;box-sizing:border-box}.route,.tabs{max-width:100%;box-sizing:border-box;padding-left:2px;padding-right:2px;scroll-padding-inline:2px}.route .node,.tab{flex:0 0 auto}.day,.panel,.card,.pane{max-width:100%;box-sizing:border-box}img,video,iframe,table{max-width:100%}}
+/* 待上线条目 */.lib-item.is-soon{opacity:.72}
+.stop .no{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.06em}.stop h3{font-family:var(--serif);font-size:21px;font-weight:600;margin:6px 0 8px;line-height:1.45}.stop h3 .dur{font-size:15px}
+.day{color:var(--gold);font-weight:700;font-size:13px;letter-spacing:.08em;margin-top:18px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 8px}nav.toc a{color:var(--tx);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--card);font-size:14.5px}
+.credits{color:var(--tx2);font-size:13px;margin-top:28px}.back{display:inline-block;margin-top:20px;color:var(--gold2);font-weight:700;text-decoration:none}
+details.transcript summary{color:var(--tx2)}details.transcript p{margin:10px 0}
+</style></head><body><div class="tg-topbar"><a class="tg-back" href="index.html">← 旅行计划库</a><span class="tg-brand">Travel Guide</span></div><button type="button" id="libMenuBtn" class="lib-menu-btn" aria-label="打开世界旅行计划库菜单" aria-expanded="false" aria-controls="libDrawer"><span></span><span></span><span></span></button>
+<div id="libBackdrop" class="lib-backdrop" hidden></div>
+<aside id="libDrawer" class="lib-drawer" role="dialog" aria-modal="true" aria-labelledby="libDrawerTitle" hidden>
+  <div class="lib-drawer-head">
+    <div><div class="lib-kicker">WORLD TRAVEL LIBRARY</div><h2 id="libDrawerTitle">世界旅行计划库</h2></div>
+    <button type="button" id="libCloseBtn" class="lib-close" aria-label="关闭菜单">×</button>
+  </div>
+  <div class="lib-pinned">
+    <a class="lib-item is-pinned" href="turkey-egypt.html"><span class="lib-num">01</span><span class="lib-item-main"><span class="lib-item-name">土耳其 × 埃及 13 天</span><span class="lib-item-sub">İstanbul · القاهرة · الأقصر · الغردقة</span></span></a>
+  </div>
+  <section class="lib-sec" aria-label="亚洲"><h3 class="lib-sec-h"><span>亚洲</span><small>ASIA</small></h3><div class="lib-list">
+<a class="lib-item" href="japan.html"><span class="lib-item-main"><span class="lib-item-name">日本 11 天</span><span class="lib-item-sub">東京 · 鎌倉 · 箱根 · 京都 · 大阪</span></span></a>
+<a class="lib-item" href="xinjiang.html"><span class="lib-item-main"><span class="lib-item-name">中国 · 新疆 13 天</span><span class="lib-item-sub">乌鲁木齐 · 伊犁 · 独库 · 喀什 · 帕米尔</span></span></a>
+<a class="lib-item" href="thailand.html"><span class="lib-item-main"><span class="lib-item-name">泰国 12 天</span><span class="lib-item-sub">กรุงเทพมหานคร · เชียงใหม่ · กระบี่</span></span></a>
+<a class="lib-item is-soon" href="korea.html"><span class="lib-item-main"><span class="lib-item-name">韩国 · 待上线</span><span class="lib-item-sub">한국</span></span></a>
+<a class="lib-item is-soon" href="vietnam.html"><span class="lib-item-main"><span class="lib-item-name">越南 · 待上线</span><span class="lib-item-sub">Việt Nam</span></span></a>
+<a class="lib-item is-soon" href="malaysia.html"><span class="lib-item-main"><span class="lib-item-name">马来西亚 · 待上线</span><span class="lib-item-sub">Malaysia</span></span></a>
+<a class="lib-item is-soon" href="singapore.html"><span class="lib-item-main"><span class="lib-item-name">新加坡 · 待上线</span><span class="lib-item-sub">Singapore</span></span></a>
+<a class="lib-item is-soon" href="indonesia.html"><span class="lib-item-main"><span class="lib-item-name">印度尼西亚 · 待上线</span><span class="lib-item-sub">Indonesia</span></span></a>
+<a class="lib-item is-soon" href="uae.html"><span class="lib-item-main"><span class="lib-item-name">阿联酋 · 待上线</span><span class="lib-item-sub">الإمارات العربية المتحدة</span></span></a>
+<a class="lib-item is-soon" href="georgia.html"><span class="lib-item-main"><span class="lib-item-name">格鲁吉亚 · 待上线</span><span class="lib-item-sub">საქართველო</span></span></a>
+<div class="lib-parent"><span class="lib-item-name">俄罗斯</span><span class="lib-item-sub">亚洲部分</span></div>
+<a class="lib-item is-sub is-soon" href="baikal.html"><span class="lib-item-main"><span class="lib-item-name">贝加尔湖 · 待上线</span><span class="lib-item-sub">Байкал · Иркутск · Ольхон</span></span></a>
+<a class="lib-item is-sub is-soon" href="altai.html"><span class="lib-item-main"><span class="lib-item-name">阿尔泰 · 待上线</span><span class="lib-item-sub">Алтай</span></span></a>
+<a class="lib-item is-sub is-soon" href="kamchatka.html"><span class="lib-item-main"><span class="lib-item-name">堪察加 · 待上线</span><span class="lib-item-sub">Камчатка</span></span></a>
+</div></section>
+<section class="lib-sec" aria-label="欧洲"><h3 class="lib-sec-h"><span>欧洲</span><small>EUROPE</small></h3><div class="lib-list">
+<a class="lib-item" href="france.html"><span class="lib-item-main"><span class="lib-item-name">法国 12 天</span><span class="lib-item-sub">Paris · Provence · Nice</span></span></a>
+<a class="lib-item" href="germany.html"><span class="lib-item-main"><span class="lib-item-name">德国 12 天</span><span class="lib-item-sub">Berlin · Köln · Stuttgart · München</span></span></a>
+<a class="lib-item is-soon" href="italy.html"><span class="lib-item-main"><span class="lib-item-name">意大利 · 待上线</span><span class="lib-item-sub">Italia</span></span></a>
+<a class="lib-item is-soon" href="spain.html"><span class="lib-item-main"><span class="lib-item-name">西班牙 · 待上线</span><span class="lib-item-sub">España</span></span></a>
+<a class="lib-item is-soon" href="portugal.html"><span class="lib-item-main"><span class="lib-item-name">葡萄牙 · 待上线</span><span class="lib-item-sub">Portugal</span></span></a>
+<a class="lib-item is-soon" href="greece.html"><span class="lib-item-main"><span class="lib-item-name">希腊 · 待上线</span><span class="lib-item-sub">Ελλάδα</span></span></a>
+<a class="lib-item is-soon" href="switzerland.html"><span class="lib-item-main"><span class="lib-item-name">瑞士 · 待上线</span><span class="lib-item-sub">Schweiz · Suisse</span></span></a>
+<a class="lib-item is-soon" href="uk.html"><span class="lib-item-main"><span class="lib-item-name">英国 · 待上线</span><span class="lib-item-sub">United Kingdom</span></span></a>
+<a class="lib-item is-soon" href="netherlands.html"><span class="lib-item-main"><span class="lib-item-name">荷兰 · 待上线</span><span class="lib-item-sub">Nederland</span></span></a>
+<a class="lib-item is-soon" href="iceland.html"><span class="lib-item-main"><span class="lib-item-name">冰岛 · 待上线</span><span class="lib-item-sub">Ísland</span></span></a>
+<a class="lib-item is-soon" href="norway.html"><span class="lib-item-main"><span class="lib-item-name">挪威 · 待上线</span><span class="lib-item-sub">Norge</span></span></a>
+<a class="lib-item is-soon" href="croatia.html"><span class="lib-item-main"><span class="lib-item-name">克罗地亚 · 待上线</span><span class="lib-item-sub">Hrvatska</span></span></a>
+<div class="lib-parent"><span class="lib-item-name">俄罗斯</span><span class="lib-item-sub">欧洲部分</span></div>
+<a class="lib-item is-sub" href="russia-classic.html"><span class="lib-item-main"><span class="lib-item-name">经典线 9 天</span><span class="lib-item-sub">Москва · Санкт-Петербург</span></span></a>
+<a class="lib-item is-sub is-soon" href="murmansk.html"><span class="lib-item-main"><span class="lib-item-name">摩尔曼斯克 · 待上线</span><span class="lib-item-sub">Мурманск · Териберка</span></span></a>
+<a class="lib-item is-sub is-soon" href="caucasus.html"><span class="lib-item-main"><span class="lib-item-name">高加索 · 待上线</span><span class="lib-item-sub">Кавказ</span></span></a>
+<a class="lib-item" href="belarus.html"><span class="lib-item-main"><span class="lib-item-name">白俄罗斯 8 天</span><span class="lib-item-sub">Мінск · Нясвіж · Брэст · Гродна</span></span></a>
+</div></section>
+<section class="lib-sec" aria-label="非洲"><h3 class="lib-sec-h"><span>非洲</span><small>AFRICA</small></h3><div class="lib-list">
+<a class="lib-item" href="kenya.html"><span class="lib-item-main"><span class="lib-item-name">肯尼亚 9 天</span><span class="lib-item-sub">Nairobi · Amboseli · Naivasha · Maasai Mara</span></span></a>
+<a class="lib-item is-soon" href="morocco.html"><span class="lib-item-main"><span class="lib-item-name">摩洛哥 · 待上线</span><span class="lib-item-sub">المغرب</span></span></a>
+<a class="lib-item is-soon" href="tanzania.html"><span class="lib-item-main"><span class="lib-item-name">坦桑尼亚 · 待上线</span><span class="lib-item-sub">Tanzania</span></span></a>
+<a class="lib-item is-soon" href="south-africa.html"><span class="lib-item-main"><span class="lib-item-name">南非 · 待上线</span><span class="lib-item-sub">South Africa</span></span></a>
+<a class="lib-item is-soon" href="seychelles.html"><span class="lib-item-main"><span class="lib-item-name">塞舌尔 · 待上线</span><span class="lib-item-sub">Seychelles</span></span></a>
+</div></section>
+<section class="lib-sec" aria-label="北美洲"><h3 class="lib-sec-h"><span>北美洲</span><small>NORTH AMERICA</small></h3><div class="lib-list">
+<a class="lib-item is-soon" href="usa.html"><span class="lib-item-main"><span class="lib-item-name">美国 · 待上线</span><span class="lib-item-sub">United States</span></span></a>
+<a class="lib-item is-soon" href="canada.html"><span class="lib-item-main"><span class="lib-item-name">加拿大 · 待上线</span><span class="lib-item-sub">Canada</span></span></a>
+<a class="lib-item is-soon" href="mexico.html"><span class="lib-item-main"><span class="lib-item-name">墨西哥 · 待上线</span><span class="lib-item-sub">México</span></span></a>
+</div></section>
+<section class="lib-sec" aria-label="南美洲"><h3 class="lib-sec-h"><span>南美洲</span><small>SOUTH AMERICA</small></h3><div class="lib-list">
+<a class="lib-item is-soon" href="peru.html"><span class="lib-item-main"><span class="lib-item-name">秘鲁 · 待上线</span><span class="lib-item-sub">Perú</span></span></a>
+<a class="lib-item is-soon" href="chile.html"><span class="lib-item-main"><span class="lib-item-name">智利 · 待上线</span><span class="lib-item-sub">Chile</span></span></a>
+<a class="lib-item is-soon" href="argentina.html"><span class="lib-item-main"><span class="lib-item-name">阿根廷 · 待上线</span><span class="lib-item-sub">Argentina</span></span></a>
+<a class="lib-item is-soon" href="brazil.html"><span class="lib-item-main"><span class="lib-item-name">巴西 · 待上线</span><span class="lib-item-sub">Brasil</span></span></a>
+</div></section>
+<section class="lib-sec" aria-label="大洋洲"><h3 class="lib-sec-h"><span>大洋洲</span><small>OCEANIA</small></h3><div class="lib-list">
+<a class="lib-item is-soon" href="australia.html"><span class="lib-item-main"><span class="lib-item-name">澳大利亚 · 待上线</span><span class="lib-item-sub">Australia</span></span></a>
+<a class="lib-item is-soon" href="new-zealand.html"><span class="lib-item-main"><span class="lib-item-name">新西兰 · 待上线</span><span class="lib-item-sub">Aotearoa · New Zealand</span></span></a>
+</div></section>
+  </aside><div class="wrap">
+<a class="back" href="turkey-egypt.html">← 返回土耳其 × 埃及手册</a><p class="eyebrow">AI AUDIO GUIDE</p>
+<div class="day">D5 · 中文语音讲解</div><h1>卡纳克神庙 · 中文语音讲解</h1><div class="rule"></div><p class="note">单入口西侧进。以下顺序为本讲解推荐，非景区官方路线：先走东西主轴，再走南侧环线，环线可跳过，露天博物馆回程最后看。</p><p class="note">共 10 站，按步行顺序排列；走到哪站看哪站。站点顺序已定，每站点「播放这一站」直接播放；右侧唱片按钮可一键开关背景音乐（默认开，跟着站点自动切换）。</p><section class="dl" id="offline" aria-label="缓存全部讲解"><h2>缓存全部讲解（没信号也能听）</h2><p>有网时点一次，把本页 10 站讲解和 10 首背景音乐存进本机，之后断网也能逐站播放。建议在 Wi-Fi 下操作，缓存时保持页面打开；出发前一晚再点一次确认完整。</p><div class="row"><button type="button" id="cache-all">缓存全部讲解<br><small>10 站 + 10 首音乐</small></button></div><p id="cache-status" role="status"></p></section><div class="flowbar"><label><input type="checkbox" id="auto-next" checked> 播完自动放下一站</label><button type="button" id="resume-btn" hidden></button><span style="color:var(--tx2);font-size:15px">走到哪站点哪站；播完会出现「下一站」大按钮。无室内定位，靠你手动点站。</span></div><article class="stop" id="stop-0"><div><div class="no">第1站 / 共10站</div><h3>羊头斯芬克斯大道</h3><p><b>站位：</b>入口外大道起点，面朝第一塔门站定。</p><p><b>看点：</b>两排羊头斯芬克斯、朝向神庙的仪式大道</p><p class="next"><b>下一站指引：</b>下一站：第一塔门</p><div class="play"><div class="playstate" hidden><span class="dot"></span><span class="ptext"></span></div><button type="button" class="playbtn" data-key="karnak-01" data-dur="2分41秒" data-title="羊头斯芬克斯大道">▶ 播放这一站</button></div><div class="nextslot"></div><details class="transcript"><summary>讲解词全文（点开）</summary><p>您现在站在卡纳克神庙入口外的大道起点，请先面朝前方高大的第一塔门站定，不要急着往里走。左右两边排开的，就是著名的羊头斯芬克斯。它们有狮子的身体，却长着公羊的头，弯曲的羊角贴在脸侧，神情比人面斯芬克斯更温和，也更神秘。公羊是阿蒙神的重要象征，狮身则代表力量，所以这排雕像既是在守护神庙，也像一支安静列队、迎接神灵的仪仗队。仔细看，有些斯芬克斯的前爪之间还立着一个小小的人像，那是国王的形象，仿佛国王正站在神的庇护之下。
 这条大道并不是只通到门口就结束了。它从卡纳克一路向南，连接三公里之外的卢克索神庙，整条斯芬克斯大道长约二点七公里。古代底比斯最重要的奥佩特节期间，祭司们会抬着阿蒙神的圣船，沿着这条路前往卢克索神庙，沿途有音乐、旗帜和围观的人群。今天我们走的只是北端的一小段，但已经能感受到那种仪式感：道路笔直，雕像成对，视线被一点点引向神庙深处。
 再提醒您注意方向：我们今天走的是东西向主轴，从尼罗河一侧的入口一路向神庙深处推进；卡纳克其实还有一条南北向轴线，向南通往穆特女神的神庙区。也就是说，这片建筑群不是一座孤立的大殿，而是一整座神的城市，有神庙、湖泊、仓库、祭司住所和围墙。站在大道起点先把这个尺度想清楚，后面每一站就不会只剩下拍照打卡，而能看出它们在整座城市里的位置。
-卡纳克也不是一位国王一次建成的。它是供奉太阳神阿蒙拉的庞大建筑群，历代法老不断扩建、增添塔门、庭院、柱厅和方尖碑，前后延续了大约两千年。接下来我们走的路线，就是沿着主轴从外向内，空间会越来越庄严，普通人当年能进入的范围也会越来越小。现在请沿大道慢慢向前，留意两侧羊头朝向整齐划一的感觉。下一站，我们来到第一塔门，站在它脚下感受卡纳克的第一道门面。</p></details></p></div><figure><img decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Karnak_Tempel_Dromos_14.JPG/960px-Karnak_Tempel_Dromos_14.JPG" alt="羊头斯芬克斯大道" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}else{this.closest('figure').remove()}"><figcaption>羊头斯芬克斯大道</figcaption></figure></article>
-<article class="stop"><div><div class="no">第2站 / 共10站</div><h3>第一塔门</h3><p><b>站位：</b>穿过塔门前先仰看两侧高墙，再进入庭院。</p><p><b>看点：</b>塔门尺度、墙面凹槽曾插旗杆、未完成的泥砖坡道遗迹</p><p class="next"><b>下一站指引：</b>下一站：大庭院</p><p class="pending"><button class="playbtn" data-key="karnak-02" data-dur="2分43秒" data-title="第一塔门">▶ 讲解 · 2分43秒</button><details class="transcript"><summary>讲解稿</summary><p>您现在来到第一塔门前，请先在门洞外停一停，抬头看两侧高墙。它宽约一百一十三米，高约四十三米，差不多有十几层楼高，是卡纳克最醒目的门面。塔门由两座向内倾斜的梯形高塔夹着中央大门组成，墙面微微收分，所以站在下面会觉得它既厚重，又有向上生长的力量。古埃及人常把这样的双塔比作地平线两边的山丘，太阳从中间升起；当清晨的光线还有一个细节值得留意：塔门表面今天看起来平整素净，并不是古埃及人喜欢极简，而是工程没有做完。按惯例，塔门外墙本应刻满国王击溃敌人、向神献俘的巨大浮雕，用来向所有来访者宣示王权。后来王朝更替，埃及又经历外族统治，这面墙就一直留白到今天。十九世纪之前，卡纳克大半埋在沙土和村庄之下，是考古学家一代代清理，才让塔门重新站回地面。
+卡纳克也不是一位国王一次建成的。它是供奉太阳神阿蒙拉的庞大建筑群，历代法老不断扩建、增添塔门、庭院、柱厅和方尖碑，前后延续了大约两千年。接下来我们走的路线，就是沿着主轴从外向内，空间会越来越庄严，普通人当年能进入的范围也会越来越小。现在请沿大道慢慢向前，留意两侧羊头朝向整齐划一的感觉。下一站，我们来到第一塔门，站在它脚下感受卡纳克的第一道门面。</p></details></div><figure><img decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Karnak_Tempel_Dromos_14.JPG/960px-Karnak_Tempel_Dromos_14.JPG" alt="羊头斯芬克斯大道" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}else{this.closest('figure').remove()}"><figcaption>羊头斯芬克斯大道</figcaption></figure></article>
+<article class="stop" id="stop-1"><div><div class="no">第2站 / 共10站</div><h3>第一塔门</h3><p><b>站位：</b>穿过塔门前先仰看两侧高墙，再进入庭院。</p><p><b>看点：</b>塔门尺度、墙面凹槽曾插旗杆、未完成的泥砖坡道遗迹</p><p class="next"><b>下一站指引：</b>下一站：大庭院</p><div class="play"><div class="playstate" hidden><span class="dot"></span><span class="ptext"></span></div><button type="button" class="playbtn" data-key="karnak-02" data-dur="2分43秒" data-title="第一塔门">▶ 播放这一站</button></div><div class="nextslot"></div><details class="transcript"><summary>讲解词全文（点开）</summary><p>您现在来到第一塔门前，请先在门洞外停一停，抬头看两侧高墙。它宽约一百一十三米，高约四十三米，差不多有十几层楼高，是卡纳克最醒目的门面。塔门由两座向内倾斜的梯形高塔夹着中央大门组成，墙面微微收分，所以站在下面会觉得它既厚重，又有向上生长的力量。古埃及人常把这样的双塔比作地平线两边的山丘，太阳从中间升起；当清晨的光线还有一个细节值得留意：塔门表面今天看起来平整素净，并不是古埃及人喜欢极简，而是工程没有做完。按惯例，塔门外墙本应刻满国王击溃敌人、向神献俘的巨大浮雕，用来向所有来访者宣示王权。后来王朝更替，埃及又经历外族统治，这面墙就一直留白到今天。十九世纪之前，卡纳克大半埋在沙土和村庄之下，是考古学家一代代清理，才让塔门重新站回地面。
 穿过门洞时，神庙入口就像迎接日出的地方。
 请再看墙面上几道竖直的凹槽。那里原本插着高高的木制旗杆，杆顶悬挂彩色旗帜或飘带。节庆时，塔门前旗帜招展，远远就能告诉尼罗河上和城里的人们：这里是神的居所。木头早已消失，只剩凹槽，像建筑留下的标点。第一塔门主要建于第三十王朝奈克塔内布一世时期，距今约两千四百年，在卡纳克漫长的历史里反而属于晚期作品。它的墙面没有完成大面积浮雕，因此显得格外素净。塔门附近还能看到泥砖坡道的遗迹，那是古代工匠运送和垒砌巨石时留下的施工痕迹，提醒我们这些看似永恒的石头，也是一块一块被人力推上去的。
-穿过门洞时，请留意光线变化：外面明亮刺眼，门洞里短暂阴凉，进入后庭院又一下打开。这种收放正是神庙空间的节奏。现在请穿过第一塔门，进入开阔的大庭院。下一站，我们站在庭院中轴线上，看看国王巨像和一座座小神龛。</p></details></p></div><figure><img decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Karnak_Tempel_26.jpg/960px-Karnak_Tempel_26.jpg" alt="第一塔门" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}else{this.closest('figure').remove()}"><figcaption>第一塔门</figcaption></figure></article>
-<article class="stop"><div><div class="no">第3站 / 共10站</div><h3>大庭院</h3><p><b>站位：</b>进入庭院后站在中轴线上环顾。</p><p><b>看点：</b>塞提二世小神龛、拉美西斯二世巨像、柱廊残迹</p><p class="next"><b>下一站指引：</b>下一站：多柱大厅</p><p class="pending"><button class="playbtn" data-key="karnak-03" data-dur="2分34秒" data-title="大庭院">▶ 讲解 · 2分34秒</button><details class="transcript"><summary>讲解稿</summary><p>穿过第一塔门，您现在进入大庭院，请站在中轴线附近，先环顾一周。这里长约一百米、宽约八十米，是卡纳克最大的庭院之一。和刚才狭窄的门洞相比，空间突然打开，天空、阳光和远处的柱厅一起涌进来。古代节庆时，圣船队伍会在这里集结、停留，官员和祭司列队等候；对普通民众来说，神庙越往里越神秘，能走到这里已经接近神圣核心的外围。
+穿过门洞时，请留意光线变化：外面明亮刺眼，门洞里短暂阴凉，进入后庭院又一下打开。这种收放正是神庙空间的节奏。现在请穿过第一塔门，进入开阔的大庭院。下一站，我们站在庭院中轴线上，看看国王巨像和一座座小神龛。</p></details></div><figure><img decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Karnak_Tempel_26.jpg/960px-Karnak_Tempel_26.jpg" alt="第一塔门" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}else{this.closest('figure').remove()}"><figcaption>第一塔门</figcaption></figure></article>
+<article class="stop" id="stop-2"><div><div class="no">第3站 / 共10站</div><h3>大庭院</h3><p><b>站位：</b>进入庭院后站在中轴线上环顾。</p><p><b>看点：</b>塞提二世小神龛、拉美西斯二世巨像、柱廊残迹</p><p class="next"><b>下一站指引：</b>下一站：多柱大厅</p><div class="play"><div class="playstate" hidden><span class="dot"></span><span class="ptext"></span></div><button type="button" class="playbtn" data-key="karnak-03" data-dur="2分34秒" data-title="大庭院">▶ 播放这一站</button></div><div class="nextslot"></div><details class="transcript"><summary>讲解词全文（点开）</summary><p>穿过第一塔门，您现在进入大庭院，请站在中轴线附近，先环顾一周。这里长约一百米、宽约八十米，是卡纳克最大的庭院之一。和刚才狭窄的门洞相比，空间突然打开，天空、阳光和远处的柱厅一起涌进来。古代节庆时，圣船队伍会在这里集结、停留，官员和祭司列队等候；对普通民众来说，神庙越往里越神秘，能走到这里已经接近神圣核心的外围。
 先看庭院一侧塞提二世的小神龛群。它们是三座并排的小型石龛，分别供奉底比斯三神，也就是阿蒙、他的妻子穆特，以及他们的儿子孔苏。节庆时，神的圣船可以在这里短暂停放，所以小神龛相当于仪式途中的休息站。再看通往多柱大厅方向的拉美西斯二世巨像。这位统治埃及六十多年的国王以站姿出现，脚边还有小小的人像，通常被认为是他的王后或女儿。巨像和小像的比例差很夸张，但这正是古埃及艺术的语言：谁最重要，谁就画得最大。
 庭院中央还残留着柱廊的痕迹，其中一根高柱孤零零地立着，它原属一座由多根柱子支撑的亭式建筑。想象一下，完整时这里并不是空荡荡的广场，而有柱廊、雕像、旗杆和来往的仪式队伍，热闹得多。庭院侧面还有一座容易被忽略的门，叫布巴斯提特门，由第二十二王朝的舍顺克一世修建，墙上刻着他远征归来、把征服城镇名单献给阿蒙神的场面。一座庭院里同时出现塞提二世、拉美西斯二世、舍顺克一世和更晚的柱廊，说明卡纳克的每一代主人都不甘心只做看客，总要在前人的建筑旁留下自己的名字。看卡纳克，本质上就是在读一部叠了两千年的留言簿。
-请不要只盯着正前方，也看看两侧墙面和残柱，它们记录了不同王朝不断加建的层次。看完庭院，请沿中轴继续向前。下一站是整个卡纳克最震撼的空间，多柱大厅。</p></details></p></div><figure><img decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Karnak_Tempel_Vorhof_05.jpg/960px-Karnak_Tempel_Vorhof_05.jpg" alt="大庭院" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}else{this.closest('figure').remove()}"><figcaption>大庭院</figcaption></figure></article>
-<article class="stop"><div><div class="no">第4站 / 共10站</div><h3>多柱大厅</h3><p><b>站位：</b>走进柱厅中央，抬头看柱头与天窗位置。</p><p><b>看点：</b>134根巨柱、中央高柱、柱身浮雕与残存彩绘</p><p class="next"><b>下一站指引：</b>下一站：哈特谢普苏特方尖碑</p><p class="pending"><button class="playbtn" data-key="karnak-04" data-dur="2分32秒" data-title="多柱大厅">▶ 讲解 · 2分32秒</button><details class="transcript"><summary>讲解稿</summary><p>您现在走进多柱大厅，请先在中央通道停下，慢慢抬头。这里有一百三十四根巨柱，排成十六列，支撑起原本覆盖整个大厅的石质屋顶。大厅面积约五千平方米，相当于大半个足球场。中央十二根柱子最高，约二十三米，柱头像盛开的纸莎草花；两侧柱子稍矮，柱头像含苞待放的花蕾。这样的高差不是为了好看而已，中央高、两侧低，中间就能留出一排高侧窗，让光线从上方斜射进来。古代屋顶完整时，厅内并不会像今天这样明亮，而是半明半暗，柱子像一片石化森林，神圣又压迫。
+请不要只盯着正前方，也看看两侧墙面和残柱，它们记录了不同王朝不断加建的层次。看完庭院，请沿中轴继续向前。下一站是整个卡纳克最震撼的空间，多柱大厅。</p></details></div><figure><img decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Karnak_Tempel_Vorhof_05.jpg/960px-Karnak_Tempel_Vorhof_05.jpg" alt="大庭院" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}else{this.closest('figure').remove()}"><figcaption>大庭院</figcaption></figure></article>
+<article class="stop" id="stop-3"><div><div class="no">第4站 / 共10站</div><h3>多柱大厅</h3><p><b>站位：</b>走进柱厅中央，抬头看柱头与天窗位置。</p><p><b>看点：</b>134根巨柱、中央高柱、柱身浮雕与残存彩绘</p><p class="next"><b>下一站指引：</b>下一站：哈特谢普苏特方尖碑</p><div class="play"><div class="playstate" hidden><span class="dot"></span><span class="ptext"></span></div><button type="button" class="playbtn" data-key="karnak-04" data-dur="2分32秒" data-title="多柱大厅">▶ 播放这一站</button></div><div class="nextslot"></div><details class="transcript"><summary>讲解词全文（点开）</summary><p>您现在走进多柱大厅，请先在中央通道停下，慢慢抬头。这里有一百三十四根巨柱，排成十六列，支撑起原本覆盖整个大厅的石质屋顶。大厅面积约五千平方米，相当于大半个足球场。中央十二根柱子最高，约二十三米，柱头像盛开的纸莎草花；两侧柱子稍矮，柱头像含苞待放的花蕾。这样的高差不是为了好看而已，中央高、两侧低，中间就能留出一排高侧窗，让光线从上方斜射进来。古代屋顶完整时，厅内并不会像今天这样明亮，而是半明半暗，柱子像一片石化森林，神圣又压迫。
 这座大厅主要由第十九王朝的塞提一世和他的儿子拉美西斯二世建成，距今约三千三百年。走近一根柱子看看，柱身刻满浮雕：国王向神献供、神把生命符号递给国王，还有成串的象形文字。有些地方还能看到残存的彩绘，提醒我们今天的砂岩黄褐色并不是它最初的样子，古代这里曾经色彩鲜明，柱头、墙面和天花板都有蓝色、红色和金色。中央柱子直径三米多，几个人手拉手才能勉强围住一圈。
 如果您抬头看天花板的残存部分，还能找到星星图案的痕迹。古埃及人把神庙屋顶做成天空，把地面比作尼罗河两岸的土地，柱子则是从沼泽里生长的纸莎草。换句话说，这座大厅不只是建筑，它在室内复制了整个世界：脚下是大地，头顶是星空，中间的通道是太阳和圣船经过的路线。理解了这一点，再看柱身的浮雕，就会明白为什么国王献供的场面要重复刻上几百遍。
-请沿中央通道慢慢走，不要只拍全景，也停下来看一幅浮雕的细节：人物的眼睛、头饰和手中的供品都被刻得很认真。走出大厅后，空间会再次收紧。下一站是哈特谢普苏特方尖碑，我们去看女王留下的这根高大石碑。</p></details></p></div><figure><img decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Columns_of_the_Temple_of_Karnak_civilization_of_the_Pharaohs.jpg/960px-Columns_of_the_Temple_of_Karnak_civilization_of_the_Pharaohs.jpg" alt="多柱大厅" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}else{this.closest('figure').remove()}"><figcaption>多柱大厅</figcaption></figure></article>
-<article class="stop"><div><div class="no">第5站 / 共10站</div><h3>哈特谢普苏特方尖碑</h3><p><b>站位：</b>在方尖碑下站定，绕一圈看碑身铭文。</p><p><b>看点：</b>现存最高方尖碑之一、碑身象形文字、倒塌的另一根</p><p class="next"><b>下一站指引：</b>下一站：阿蒙圣所</p><p class="pending"><button class="playbtn" data-key="karnak-05" data-dur="2分26秒" data-title="哈特谢普苏特方尖碑">▶ 讲解 · 2分26秒</button><details class="transcript"><summary>讲解稿</summary><p>您现在站在哈特谢普苏特方尖碑下，请先绕着它慢慢走一圈，再抬头看向尖顶。这根方尖碑高约二十九米半，重达三百多吨，由一整块来自阿斯旺的花岗岩雕成，是现存古代方尖碑中最高的一批。它由第十八王朝的女王哈特谢普苏特下令竖立，距今约三千五百年。女王以法老身份统治埃及，她需要用最醒目的建筑证明自己的王权来自神的认可，于是把这样一根石针插进卡纳克的天空。
+请沿中央通道慢慢走，不要只拍全景，也停下来看一幅浮雕的细节：人物的眼睛、头饰和手中的供品都被刻得很认真。走出大厅后，空间会再次收紧。下一站是哈特谢普苏特方尖碑，我们去看女王留下的这根高大石碑。</p></details></div><figure><img decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Columns_of_the_Temple_of_Karnak_civilization_of_the_Pharaohs.jpg/960px-Columns_of_the_Temple_of_Karnak_civilization_of_the_Pharaohs.jpg" alt="多柱大厅" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}else{this.closest('figure').remove()}"><figcaption>多柱大厅</figcaption></figure></article>
+<article class="stop" id="stop-4"><div><div class="no">第5站 / 共10站</div><h3>哈特谢普苏特方尖碑</h3><p><b>站位：</b>在方尖碑下站定，绕一圈看碑身铭文。</p><p><b>看点：</b>现存最高方尖碑之一、碑身象形文字、倒塌的另一根</p><p class="next"><b>下一站指引：</b>下一站：阿蒙圣所</p><div class="play"><div class="playstate" hidden><span class="dot"></span><span class="ptext"></span></div><button type="button" class="playbtn" data-key="karnak-05" data-dur="2分26秒" data-title="哈特谢普苏特方尖碑">▶ 播放这一站</button></div><div class="nextslot"></div><details class="transcript"><summary>讲解词全文（点开）</summary><p>您现在站在哈特谢普苏特方尖碑下，请先绕着它慢慢走一圈，再抬头看向尖顶。这根方尖碑高约二十九米半，重达三百多吨，由一整块来自阿斯旺的花岗岩雕成，是现存古代方尖碑中最高的一批。它由第十八王朝的女王哈特谢普苏特下令竖立，距今约三千五百年。女王以法老身份统治埃及，她需要用最醒目的建筑证明自己的王权来自神的认可，于是把这样一根石针插进卡纳克的天空。
 碑身四面刻满象形文字，内容多是赞美阿蒙神，也记录女王献上这对方尖碑的心意。碑顶原本包覆着金银合金，在阳光下会闪闪发光，远远就能看见，像一束凝固的阳光。想一想它的旅程：工匠先在采石场把整块花岗岩分离出来，再用尼罗河上的大型驳船运到底比斯，最后靠坡道、绳索和大量人力把它竖直立起。任何一步出错，整块石头都可能断裂。
 搬运这样一根方尖碑，还要算准尼罗河的水位。洪水季节河面升高，沉重的驳船才能顺利航行；水位太低，船就可能搁浅。阿斯旺采石场里至今还躺着一根没有完工的方尖碑，身上留着裂纹，让我们能直观看到工匠怎样用硬石球一点点敲凿花岗岩。哈特谢普苏特这一根能完整立到今天，本身就是古代工程和运气共同完成的结果。
-它原本有一对，另一根已经倒塌，断成几截，残块就躺在附近。后来哈特谢普苏特的继承者图特摩斯三世曾试图抹去她的痕迹，在方尖碑周围砌墙遮挡，没想到这堵墙反而保护了碑身铭文，让今天的我们还能读到女王的名字。请在碑下多停一会儿，感受人和石头的比例。接下来请沿主轴继续深入。下一站是阿蒙圣所，那里是整座神庙最核心的地方。</p></details></p></div><figure><img decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Karnak_temple_12.jpg/960px-Karnak_temple_12.jpg" alt="哈特谢普苏特方尖碑" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}else{this.closest('figure').remove()}"><figcaption>哈特谢普苏特方尖碑</figcaption></figure></article>
-<article class="stop"><div><div class="no">第6站 / 共10站</div><h3>阿蒙圣所</h3><p><b>站位：</b>沿主轴走到圣所前，站在门洞外向内看。</p><p><b>看点：</b>神庙最核心的圣所、层层塔门收窄的空间感</p><p class="next"><b>下一站指引：</b>下一站：图特摩斯三世节庆厅</p><p class="pending"><button class="playbtn" data-key="karnak-06" data-dur="2分28秒" data-title="阿蒙圣所">▶ 讲解 · 2分28秒</button><details class="transcript"><summary>讲解稿</summary><p>沿着主轴走到这里，您现在站在阿蒙圣所前，请在门洞外停下，向内看去。从第一塔门一路走来，您应该已经感觉到空间的变化：庭院开阔，柱厅高大，越往里走，门洞越窄，光线越暗，地面也仿佛在一点点升高。这不是偶然，而是古埃及神庙有意设计的秩序。最外层可以有仪式和人群，越接近神，越安静、越隐秘，只有国王和高级祭司才能进入最深处。
+它原本有一对，另一根已经倒塌，断成几截，残块就躺在附近。后来哈特谢普苏特的继承者图特摩斯三世曾试图抹去她的痕迹，在方尖碑周围砌墙遮挡，没想到这堵墙反而保护了碑身铭文，让今天的我们还能读到女王的名字。请在碑下多停一会儿，感受人和石头的比例。接下来请沿主轴继续深入。下一站是阿蒙圣所，那里是整座神庙最核心的地方。</p></details></div><figure><img decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Karnak_temple_12.jpg/960px-Karnak_temple_12.jpg" alt="哈特谢普苏特方尖碑" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}else{this.closest('figure').remove()}"><figcaption>哈特谢普苏特方尖碑</figcaption></figure></article>
+<article class="stop" id="stop-5"><div><div class="no">第6站 / 共10站</div><h3>阿蒙圣所</h3><p><b>站位：</b>沿主轴走到圣所前，站在门洞外向内看。</p><p><b>看点：</b>神庙最核心的圣所、层层塔门收窄的空间感</p><p class="next"><b>下一站指引：</b>下一站：图特摩斯三世节庆厅</p><div class="play"><div class="playstate" hidden><span class="dot"></span><span class="ptext"></span></div><button type="button" class="playbtn" data-key="karnak-06" data-dur="2分28秒" data-title="阿蒙圣所">▶ 播放这一站</button></div><div class="nextslot"></div><details class="transcript"><summary>讲解词全文（点开）</summary><p>沿着主轴走到这里，您现在站在阿蒙圣所前，请在门洞外停下，向内看去。从第一塔门一路走来，您应该已经感觉到空间的变化：庭院开阔，柱厅高大，越往里走，门洞越窄，光线越暗，地面也仿佛在一点点升高。这不是偶然，而是古埃及神庙有意设计的秩序。最外层可以有仪式和人群，越接近神，越安静、越隐秘，只有国王和高级祭司才能进入最深处。
 圣所里供奉的并不是一尊任人参观的巨大神像，而是阿蒙神的圣船和神像平时停放的地方。节庆时，祭司把圣船抬出来巡游，民众只能远远看到船身和旗帜；平时，神像被安放在幽暗的石室中，由祭司每天清洗、更衣、献上食物和香料，像照顾一位真实居住在这里的主人。您现在看到的红色花岗岩圣龛，是亚历山大大帝的弟弟腓力时期重建的，距今约两千三百年，它替代了更早的圣所，说明即使王朝更替，卡纳克的核心位置也没有改变。
 阿蒙这个名字本身就有隐藏的意思。古埃及人相信，神的真身不可直视，神像只是神灵暂时停留的载体，所以圣所越隐秘，神圣感越强。每天清晨，祭司要在吟唱中打开圣龛的门，为神像洁净、熏香、献上早餐，再把门重新封好。普通信徒一生也见不到神像，只能在节庆时向圣船提问，祭司根据圣船的晃动方向，替神给出是或否的回答。
-请留意门框和墙面上的浮雕，国王总是以谦卑的姿态站在神面前献供。站在这里回头看，刚才走过的塔门、庭院和柱厅在一条直线上层层展开，您会明白整座神庙其实是一条通向神的通道。看完圣所，请继续向东走。下一站是图特摩斯三世节庆厅，那里有完全不同的柱式和一片刻在石头上的植物园。</p></details></p></div><figure><img decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Karnak_temple_complex_9.JPG/960px-Karnak_temple_complex_9.JPG" alt="阿蒙神庙区" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}else{this.closest('figure').remove()}"><figcaption>阿蒙神庙区</figcaption></figure></article>
-<article class="stop"><div><div class="no">第7站 / 共10站</div><h3>图特摩斯三世节庆厅</h3><p><b>站位：</b>主轴东端节庆厅内，留意柱式与浮雕。</p><p><b>看点：</b>帐篷杆式柱子、植物浮雕、节庆用途</p><p class="next"><b>下一站指引：</b>下一站：圣湖与圣甲虫</p><p class="pending"><button class="playbtn" data-key="karnak-07" data-dur="2分32秒" data-title="图特摩斯三世节庆厅">▶ 讲解 · 2分32秒</button><details class="transcript"><summary>讲解稿</summary><p>您现在来到主轴东端的图特摩斯三世节庆厅，请走进厅内，留意这里的柱子形状。它和多柱大厅很不一样：柱身不像纸莎草，而像一根根帐篷杆，柱头也比较简洁，仿佛把节庆时临时搭起的帐篷，永久地变成了石头建筑。这座厅由第十八王朝的图特摩斯三世建造，距今约三千五百年。图特摩斯三世是古埃及著名的军事国王，多次远征叙利亚一带，把埃及的版图推向鼎盛；但在这里，他展示的不只是武力，还有节庆和王权更新的仪式。
+请留意门框和墙面上的浮雕，国王总是以谦卑的姿态站在神面前献供。站在这里回头看，刚才走过的塔门、庭院和柱厅在一条直线上层层展开，您会明白整座神庙其实是一条通向神的通道。看完圣所，请继续向东走。下一站是图特摩斯三世节庆厅，那里有完全不同的柱式和一片刻在石头上的植物园。</p></details></div><figure><img decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Karnak_temple_complex_9.JPG/960px-Karnak_temple_complex_9.JPG" alt="阿蒙神庙区" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}else{this.closest('figure').remove()}"><figcaption>阿蒙神庙区</figcaption></figure></article>
+<article class="stop" id="stop-6"><div><div class="no">第7站 / 共10站</div><h3>图特摩斯三世节庆厅</h3><p><b>站位：</b>主轴东端节庆厅内，留意柱式与浮雕。</p><p><b>看点：</b>帐篷杆式柱子、植物浮雕、节庆用途</p><p class="next"><b>下一站指引：</b>下一站：圣湖与圣甲虫</p><div class="play"><div class="playstate" hidden><span class="dot"></span><span class="ptext"></span></div><button type="button" class="playbtn" data-key="karnak-07" data-dur="2分32秒" data-title="图特摩斯三世节庆厅">▶ 播放这一站</button></div><div class="nextslot"></div><details class="transcript"><summary>讲解词全文（点开）</summary><p>您现在来到主轴东端的图特摩斯三世节庆厅，请走进厅内，留意这里的柱子形状。它和多柱大厅很不一样：柱身不像纸莎草，而像一根根帐篷杆，柱头也比较简洁，仿佛把节庆时临时搭起的帐篷，永久地变成了石头建筑。这座厅由第十八王朝的图特摩斯三世建造，距今约三千五百年。图特摩斯三世是古埃及著名的军事国王，多次远征叙利亚一带，把埃及的版图推向鼎盛；但在这里，他展示的不只是武力，还有节庆和王权更新的仪式。
 节庆厅与国王的塞德节有关。塞德节通常在国王统治三十年左右举行，象征国王重获青春和力量，继续统治上下埃及。厅内空间开阔，适合举行仪式和宴会。请再去找一找厅旁小房间里的植物浮雕，那里刻着图特摩斯三世从叙利亚带回的植物和动物，有不常见的花草、鸟类和牲畜，细致得像一本石头图鉴。古埃及人把异域的自然万物刻进神庙，等于向阿蒙神汇报：国王走得越远，带回的供品越丰富。
 节庆厅的屋顶由石板铺成，中央一列柱子更高，让光线能从高处漏进来，效果和多柱大厅的高侧窗异曲同工。您不妨站在厅中央转一圈：这里没有多柱大厅那种压迫感，反而更像一座为宴会和仪式准备的大帐篷。图特摩斯三世把帐篷做成石头，或许正是想告诉后人，这场节庆不会结束，国王的青春和王权会像石柱一样长久。
-这里还有一间著名的国王名单厅，墙上原本刻着历代先王的形象，图特摩斯三世向祖先献供，以证明自己的正统。原作后来被带到巴黎卢浮宫，今天墙上看到的是复制品。站在这里，请把卡纳克理解成一座不断生长的城市，而不是一栋单独的建筑。接下来请转入南侧环线。下一站是圣湖与圣甲虫，我们去湖边看看祭司净身的地方和那只著名的圣甲虫。</p></details></p></div><figure><img decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Statue_of_Thutmose_III_at_the_Akh-menu_in_Karnak.jpg/960px-Statue_of_Thutmose_III_at_the_Akh-menu_in_Karnak.jpg" alt="节庆厅内图特摩斯三世像" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}else{this.closest('figure').remove()}"><figcaption>节庆厅内图特摩斯三世像</figcaption></figure></article>
-<article class="stop"><div><div class="no">第8站 / 共10站</div><h3>圣湖与圣甲虫</h3><p><b>站位：</b>转入南侧环线，站在圣湖边，再找圣甲虫雕像。</p><p><b>看点：</b>祭司净身的圣湖、绕圣甲虫许愿的现代习俗</p><p class="next"><b>下一站指引：</b>下一站：孔苏神庙</p><p class="pending"><button class="playbtn" data-key="karnak-08" data-dur="2分34秒" data-title="圣湖与圣甲虫">▶ 讲解 · 2分34秒</button><details class="transcript"><summary>讲解稿</summary><p>您现在转入南侧环线，来到圣湖边，请先站在湖岸边看一看这片水面。圣湖长约一百二十米、宽约七十七米，是卡纳克建筑群里难得的开阔水面。它不是装饰性的池塘，而是神庙日常运转的一部分。祭司进入圣所侍奉阿蒙神之前，要在这里沐浴净身；神庙的仪式用水、圣船的象征性航行，也都和这片湖有关。湖水由地下水补给，在干燥的底比斯，一片常年不干的水面本身就带着生命的意味。古代湖边还有供祭司居住和存放物品的建筑，今天大多只剩基础。
+这里还有一间著名的国王名单厅，墙上原本刻着历代先王的形象，图特摩斯三世向祖先献供，以证明自己的正统。原作后来被带到巴黎卢浮宫，今天墙上看到的是复制品。站在这里，请把卡纳克理解成一座不断生长的城市，而不是一栋单独的建筑。接下来请转入南侧环线。下一站是圣湖与圣甲虫，我们去湖边看看祭司净身的地方和那只著名的圣甲虫。</p></details></div><figure><img decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Statue_of_Thutmose_III_at_the_Akh-menu_in_Karnak.jpg/960px-Statue_of_Thutmose_III_at_the_Akh-menu_in_Karnak.jpg" alt="节庆厅内图特摩斯三世像" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}else{this.closest('figure').remove()}"><figcaption>节庆厅内图特摩斯三世像</figcaption></figure></article>
+<article class="stop" id="stop-7"><div><div class="no">第8站 / 共10站</div><h3>圣湖与圣甲虫</h3><p><b>站位：</b>转入南侧环线，站在圣湖边，再找圣甲虫雕像。</p><p><b>看点：</b>祭司净身的圣湖、绕圣甲虫许愿的现代习俗</p><p class="next"><b>下一站指引：</b>下一站：孔苏神庙</p><div class="play"><div class="playstate" hidden><span class="dot"></span><span class="ptext"></span></div><button type="button" class="playbtn" data-key="karnak-08" data-dur="2分34秒" data-title="圣湖与圣甲虫">▶ 播放这一站</button></div><div class="nextslot"></div><details class="transcript"><summary>讲解词全文（点开）</summary><p>您现在转入南侧环线，来到圣湖边，请先站在湖岸边看一看这片水面。圣湖长约一百二十米、宽约七十七米，是卡纳克建筑群里难得的开阔水面。它不是装饰性的池塘，而是神庙日常运转的一部分。祭司进入圣所侍奉阿蒙神之前，要在这里沐浴净身；神庙的仪式用水、圣船的象征性航行，也都和这片湖有关。湖水由地下水补给，在干燥的底比斯，一片常年不干的水面本身就带着生命的意味。古代湖边还有供祭司居住和存放物品的建筑，今天大多只剩基础。
 在圣湖附近，请找一找那只著名的圣甲虫雕像。它由花岗岩雕成，体型比真甲虫大得多，原本属于阿蒙霍特普三世的祭庙，后来被移到这里。圣甲虫在古埃及象征太阳升起和重生，因为甲虫推着粪球滚动，让古人联想到太阳每天被推过天空。到了现代，导游之间流传着绕圣甲虫走几圈许愿的说法，有人求好运，有人求姻缘，圈数也说法不一。请注意，这属于现代旅游习俗，并不是古代祭司留下的仪式；如果您想体验，慢慢走、不要攀爬和触摸雕像，就是对文物最好的尊重。
 圣湖周围原本还有祭司的住所、储藏室和作坊。神庙在古代同时是一座大型机构，拥有土地、牲畜、工匠和仓库，祭司既是宗教人员，也要管理账目和物资。每天清晨，湖边会有人取水、洗涤、准备供品，香料和烤面包的味道飘过水面。把这些日常想象补上，卡纳克就不再是冰冷的石头遗址，而是一座曾经真实运转、烟火气十足的神庙城市。
-站在湖边回望，塔门、柱厅和方尖碑从树影和水面之间露出来，卡纳克显得没有刚才那么咄咄逼人。休息片刻后，请沿南侧环线继续走。下一站是孔苏神庙，一座规模小得多、却保存得相当完整的小神庙，正好帮我们把神庙的结构看清楚。</p></details></p></div><figure><img decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Lago_sagrado_de_Karnak%2C_Egipto._Marzo_de_2008.jpg/960px-Lago_sagrado_de_Karnak%2C_Egipto._Marzo_de_2008.jpg" alt="卡纳克圣湖" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}else{this.closest('figure').remove()}"><figcaption>卡纳克圣湖</figcaption></figure></article>
-<article class="stop"><div><div class="no">第9站 / 共10站</div><h3>孔苏神庙</h3><p><b>站位：</b>南侧环线末端进入孔苏神庙小院。</p><p><b>看点：</b>保存较完整的拉美西斯三世时期小神庙，托勒密时期加建门楼、庭院柱廊</p><p class="next"><b>下一站指引：</b>下一站：露天博物馆回程</p><p class="pending"><button class="playbtn" data-key="karnak-09" data-dur="2分24秒" data-title="孔苏神庙">▶ 讲解 · 2分24秒</button><details class="transcript"><summary>讲解稿</summary><p>您现在来到南侧环线末端的孔苏神庙，请走进它的小院，先感受一下尺度。和刚才动辄几十米高的塔门、柱厅相比，这里亲切得多。孔苏是月亮之神，也是底比斯三神中的儿子，父亲是阿蒙，母亲是穆特。卡纳克主神庙供奉阿蒙，旁边再为儿子建一座完整的神庙，就像一个神圣家庭住在同一片街区里。奥佩特节期间，孔苏的圣船也会随父母一起巡游。
+站在湖边回望，塔门、柱厅和方尖碑从树影和水面之间露出来，卡纳克显得没有刚才那么咄咄逼人。休息片刻后，请沿南侧环线继续走。下一站是孔苏神庙，一座规模小得多、却保存得相当完整的小神庙，正好帮我们把神庙的结构看清楚。</p></details></div><figure><img decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Lago_sagrado_de_Karnak%2C_Egipto._Marzo_de_2008.jpg/960px-Lago_sagrado_de_Karnak%2C_Egipto._Marzo_de_2008.jpg" alt="卡纳克圣湖" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}else{this.closest('figure').remove()}"><figcaption>卡纳克圣湖</figcaption></figure></article>
+<article class="stop" id="stop-8"><div><div class="no">第9站 / 共10站</div><h3>孔苏神庙</h3><p><b>站位：</b>南侧环线末端进入孔苏神庙小院。</p><p><b>看点：</b>保存较完整的拉美西斯三世时期小神庙，托勒密时期加建门楼、庭院柱廊</p><p class="next"><b>下一站指引：</b>下一站：露天博物馆回程</p><div class="play"><div class="playstate" hidden><span class="dot"></span><span class="ptext"></span></div><button type="button" class="playbtn" data-key="karnak-09" data-dur="2分24秒" data-title="孔苏神庙">▶ 播放这一站</button></div><div class="nextslot"></div><details class="transcript"><summary>讲解词全文（点开）</summary><p>您现在来到南侧环线末端的孔苏神庙，请走进它的小院，先感受一下尺度。和刚才动辄几十米高的塔门、柱厅相比，这里亲切得多。孔苏是月亮之神，也是底比斯三神中的儿子，父亲是阿蒙，母亲是穆特。卡纳克主神庙供奉阿蒙，旁边再为儿子建一座完整的神庙，就像一个神圣家庭住在同一片街区里。奥佩特节期间，孔苏的圣船也会随父母一起巡游。
 这座神庙的主体建于新王国晚期拉美西斯三世时期，距今约三千二百年，后来历代国王和祭司继续装饰，外侧的门楼则有托勒密时期的痕迹。它麻雀虽小，五脏俱全：前面有塔门，中间有带柱廊的庭院，后面有柱厅和圣所，正好是一座古埃及神庙的完整缩影。刚才在主神庙里被规模震撼得来不及细看的结构，在这里可以一间一间慢慢对照。庭院柱廊和墙面上的浮雕保存得不错，国王、祭司和神灵的形象清晰可见，其中还能看到大祭司赫里霍尔的形象，他在王朝衰落时实际掌握了底比斯的权力。
 孔苏还有一个身份，是能治病的神。底比斯流传着一块著名的石碑故事，说远方公主身患怪病，最终是孔苏神的神像被请去，才把邪灵赶走。这个故事写成的年代比神庙本身晚得多，却说明孔苏的名声在后世越来越大。月亮神主宰夜晚和时间的流转，人们把康复和重生寄托在他身上，也就不难理解了。
-请在庭院里多停一会儿，看看柱头、门框和墙角的细节，也听听这里比主轴安静多少。许多游客匆匆走过孔苏神庙，其实它最适合用来理解神庙怎样运转。看完之后，请沿原路往入口方向返回。下一站是露天博物馆回程，那里陈列着从废墟里重新拼起来的小神龛。</p></details></p></div><figure><img decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Karnak_Khonsu_Temple_R01.jpg/960px-Karnak_Khonsu_Temple_R01.jpg" alt="孔苏神庙塔门" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}else{this.closest('figure').remove()}"><figcaption>孔苏神庙塔门</figcaption></figure></article>
-<article class="stop"><div><div class="no">第10站 / 共10站</div><h3>露天博物馆回程</h3><p><b>站位：</b>回程在入口内侧北边看露天博物馆，最后出园。</p><p><b>看点：</b>重组的小神龛与建筑构件、白色小礼拜堂</p><p class="next"><b>下一站指引：</b>本景点最后一站，参观后按行程前往下一处。</p><p class="pending"><button class="playbtn" data-key="karnak-10" data-dur="2分29秒" data-title="露天博物馆回程">▶ 讲解 · 2分29秒</button><details class="transcript"><summary>讲解稿</summary><p>回程路上，您现在来到入口内侧北边的露天博物馆，请放慢脚步，最后看一看这些重新组装起来的建筑。这里陈列的不是完整的神庙，而是一座座小神龛、礼拜堂和建筑构件。它们曾经被拆散，石块被后来的国王拿去填充塔门内部，直到近代考古学家把石块一块块找出来，像拼图一样重新拼回原样。最值得看的是白色小礼拜堂，它由中王国塞努斯雷特一世建造，距今约四千年，用雪花石膏建成，柱身和墙面上的浮雕精细优雅，是卡纳克最古老的建筑之一。
+请在庭院里多停一会儿，看看柱头、门框和墙角的细节，也听听这里比主轴安静多少。许多游客匆匆走过孔苏神庙，其实它最适合用来理解神庙怎样运转。看完之后，请沿原路往入口方向返回。下一站是露天博物馆回程，那里陈列着从废墟里重新拼起来的小神龛。</p></details></div><figure><img decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Karnak_Khonsu_Temple_R01.jpg/960px-Karnak_Khonsu_Temple_R01.jpg" alt="孔苏神庙塔门" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}else{this.closest('figure').remove()}"><figcaption>孔苏神庙塔门</figcaption></figure></article>
+<article class="stop" id="stop-9"><div><div class="no">第10站 / 共10站</div><h3>露天博物馆回程</h3><p><b>站位：</b>回程在入口内侧北边看露天博物馆，最后出园。</p><p><b>看点：</b>重组的小神龛与建筑构件、白色小礼拜堂</p><p class="next"><b>下一站指引：</b>本景点最后一站，参观后按行程前往下一处。</p><div class="play"><div class="playstate" hidden><span class="dot"></span><span class="ptext"></span></div><button type="button" class="playbtn" data-key="karnak-10" data-dur="2分29秒" data-title="露天博物馆回程">▶ 播放这一站</button></div><div class="nextslot"></div><details class="transcript"><summary>讲解词全文（点开）</summary><p>回程路上，您现在来到入口内侧北边的露天博物馆，请放慢脚步，最后看一看这些重新组装起来的建筑。这里陈列的不是完整的神庙，而是一座座小神龛、礼拜堂和建筑构件。它们曾经被拆散，石块被后来的国王拿去填充塔门内部，直到近代考古学家把石块一块块找出来，像拼图一样重新拼回原样。最值得看的是白色小礼拜堂，它由中王国塞努斯雷特一世建造，距今约四千年，用雪花石膏建成，柱身和墙面上的浮雕精细优雅，是卡纳克最古老的建筑之一。
 旁边还有哈特谢普苏特的红色礼拜堂等构件，石材颜色和风格各不相同。站在这里，您会发现卡纳克的历史不是一条直线，而是一层压着一层：新王国的大厅旁，藏着中王国的石块；女王的名字被抹去，又被后人重新读出。每一块石头都可能被用过两次，甚至三次。露天博物馆的意义，就是把这些被时间打散的碎片摊开给我们看，让我们理解考古学家怎样从废墟里恢复历史。
 白色小礼拜堂的浮雕尤其值得细看，上面刻着塞努斯雷特一世的塞德节场面，还列出了埃及各州的名字，像一份刻在石头上的行政地图。它后来被拆散，石块被塞进第三塔门的内部填充，直到考古学家打开塔门，才把它们一块块取出来编号、修复、重组。今天您看到的完整小堂，其实是古代工匠和现代考古学家隔着四千年共同完成的作品。
-到这里，卡纳克的十站就走完了。从羊头斯芬克斯大道开始，我们穿过第一塔门和大庭院，走进一百三十四根巨柱的多柱大厅，看了女王的方尖碑和阿蒙圣所，又绕到圣湖和孔苏神庙，最后在露天博物馆收尾。出园前请确认随身物品，带好水和帽子，卢克索的阳光很强。这是本景点最后一站，参观后请按行程前往下一处。</p></details></p></div><figure><img decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/KarnakOpenAirChapels.jpg/960px-KarnakOpenAirChapels.jpg" alt="露天博物馆小神殿群" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}else{this.closest('figure').remove()}"><figcaption>露天博物馆小神殿群</figcaption></figure></article>
-<nav class="toc"><a href="giza-audio.html">吉萨金字塔</a><a href="cave-church-audio.html">洞穴教堂</a><a href="karnak-audio.html">卡纳克神庙</a><a href="luxor-temple-audio.html">卢克索神庙</a><a href="hatshepsut-audio.html">哈特谢普苏特神庙</a><a href="topkapi-audio.html">托普卡帕宫</a><a href="dolmabahce-audio.html">多尔玛巴赫切宫</a><a href="gem-audio.html">大埃及博物馆</a></nav>
-<p class="credits">图片主要来自 Wikimedia Commons（各图许可与作者见其文件页），个别来自景区/相关机构公开页面；图注只写景物名。</p><a class="back" href="turkey-egypt.html">← 回土耳其×埃及手册</a>
-</main><script>
-(function(){var audio=new Audio(),cur=null,btns=[].slice.call(document.querySelectorAll('.playbtn'));
-function load(key){return new Promise(function(res,rej){if(window.__AUDIO&&window.__AUDIO[key])return res();var s=document.createElement('script');s.src='assets/audio-data/'+key+'.js?v=1';s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
-function reset(){btns.forEach(function(b){b.textContent='▶ 讲解 · '+b.dataset.dur;b.closest('.stop').classList.remove('playing');});}
-btns.forEach(function(b){b.addEventListener('click',function(){var key=b.dataset.key;
- if(cur===key&&!audio.paused){audio.pause();b.textContent='▶ 继续讲解';return;}
- if(cur===key&&audio.paused&&audio.src){audio.play();b.textContent='⏸ 暂停';return;}
- reset();b.disabled=true;b.textContent='加载中…';
- load(key).then(function(){var bin=atob(window.__AUDIO[key]),arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
-  audio.src=URL.createObjectURL(new Blob([arr],{type:'audio/mpeg'}));cur=key;b.disabled=false;b.textContent='⏸ 暂停';b.closest('.stop').classList.add('playing');audio.play();
-  if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:b.dataset.title,artist:document.title});}
- }).catch(function(){b.disabled=false;b.textContent='加载失败，点此重试';});});});
-audio.addEventListener('ended',function(){reset();cur=null;});
-var cb=document.getElementById('cacheAll');if(cb)cb.addEventListener('click',function(){var keys=btns.map(function(b){return b.dataset.key;}),done=0;cb.disabled=true;
- Promise.all(keys.map(function(k){return fetch('assets/audio-data/'+k+'.js?v=1').then(function(r){if(!r.ok)throw 0;done++;cb.textContent='缓存中 '+done+'/'+keys.length;});}))
- .then(function(){cb.textContent='已缓存全部讲解，可离线播放';}).catch(function(){cb.disabled=false;cb.textContent='缓存未完成，点此重试';});});
+到这里，卡纳克的十站就走完了。从羊头斯芬克斯大道开始，我们穿过第一塔门和大庭院，走进一百三十四根巨柱的多柱大厅，看了女王的方尖碑和阿蒙圣所，又绕到圣湖和孔苏神庙，最后在露天博物馆收尾。出园前请确认随身物品，带好水和帽子，卢克索的阳光很强。这是本景点最后一站，参观后请按行程前往下一处。</p></details></div><figure><img decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/KarnakOpenAirChapels.jpg/960px-KarnakOpenAirChapels.jpg" alt="露天博物馆小神殿群" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}else{this.closest('figure').remove()}"><figcaption>露天博物馆小神殿群</figcaption></figure></article>
+<button type="button" id="bgm-toggle" aria-pressed="true" aria-label="关闭背景音乐" title="背景音乐（默认开）"><span class="disc" aria-hidden="true"><span class="note">♪</span></span><span class="bgm-label">音乐</span></button><button type="button" id="now-playing" class="nowbar top" hidden aria-label="回到正在播放的站点"><span class="arrow" aria-hidden="true">↑</span><span class="label"></span></button><nav class="toc"><a href="giza-audio.html">吉萨金字塔</a><a href="cave-church-audio.html">洞穴教堂</a><a href="karnak-audio.html">卡纳克神庙</a><a href="luxor-temple-audio.html">卢克索神庙</a><a href="hatshepsut-audio.html">哈特谢普苏特神庙</a><a href="topkapi-audio.html">托普卡帕宫</a><a href="dolmabahce-audio.html">多尔玛巴赫切宫</a><a href="gem-audio.html">大埃及博物馆</a></nav>
+<p class="credits">图片主要来自 Wikimedia Commons（各图许可与作者见其文件页），个别来自景区/相关机构公开页面；图注只写景物名。</p><p class="foot">背景音乐（右侧唱片按钮开关，默认开）：Kevin MacLeod（incompetech.com）作品，CC BY 4.0 授权。本页曲目：Rites, Meditation Impromptu 01, Ancient Winds, East of Tunesia, Mystery Bazaar, Enchanted Valley, Ascending the Vale, Village Consort, Heroic Age, Darkling。音乐为节选压缩并压低音量，循环播放；曲目从大埃及博物馆讲解的配乐库中打乱重新分配，本页内不重复。</p><a class="back" href="turkey-egypt.html">← 回土耳其×埃及手册</a>
+</div><script>
+(function(){
+var PLACE="卡纳克神庙",BGM=["rites", "meditation-impromptu-01", "ancient-winds", "east-of-tunesia", "mystery-bazaar", "enchanted-valley", "ascending-the-vale", "village-consort", "heroic-age", "darkling"];
+var btns=[].slice.call(document.querySelectorAll('.playbtn')),audio=new Audio();audio.preload='auto';
+var cur=-1,curKey=null,loading=false,blobCache={};
+var bgmOn=true,bgmSlug=null,bgmToken=0,bgmCur=0,bgmCache={};
+var bgmEls=[0,1].map(function(){var a=new Audio();a.loop=true;a.preload='auto';a.volume=0;return a;});
+function loadData(url,globalName){return new Promise(function(res,rej){var sc=document.createElement('script');sc.src=url;sc.onload=function(){try{var bin=atob(window[globalName]);window[globalName]='';var arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);res(URL.createObjectURL(new Blob([arr],{type:'audio/mpeg'})));}catch(e){rej(e);}};sc.onerror=rej;document.head.appendChild(sc);});}
+function loadAudio(i){var key=btns[i].dataset.key;if(blobCache[key])return Promise.resolve(blobCache[key]);return new Promise(function(res,rej){function make(){try{var bin=atob(window.__AUDIO[key]),arr=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)arr[j]=bin.charCodeAt(j);blobCache[key]=URL.createObjectURL(new Blob([arr],{type:'audio/mpeg'}));res(blobCache[key]);}catch(e){rej(e);}}if(window.__AUDIO&&window.__AUDIO[key])return make();var sc=document.createElement('script');sc.src='assets/audio-data/'+key+'.js?v=1';sc.onload=make;sc.onerror=rej;document.head.appendChild(sc);});}
+function loadBgm(slug){if(bgmCache[slug])return Promise.resolve(bgmCache[slug]);return loadData('https://danielfpv.github.io/istanbul-egypt-travel-guide/assets/gem-bgm-data/'+slug+'.js?v=2','__GEM_BGM_B64__').then(function(u){bgmCache[slug]=u;return u;});}
+function bgmFade(el,to,ms,done){var from=el.volume,t0=Date.now();if(el._ft)clearInterval(el._ft);var step=function(){var k=ms?Math.min(1,(Date.now()-t0)/ms):1;el.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(el._ft);el._ft=0;if(done)done();}};el._ft=setInterval(step,50);step();}
+function bgmPrime(slug){if(!bgmOn)return;var url=slug&&bgmCache[slug];bgmEls.forEach(function(el){if(!el.paused)return;if(!el.src&&url)el.src=url;if(!el.src)return;try{el.muted=true;var p=el.play();if(p)p.then(function(){el.pause();el.muted=false;}).catch(function(){el.muted=false;});}catch(e){el.muted=false;}});if(slug&&!url)loadBgm(slug).catch(function(){});}
+function bgmPlayFor(i){if(!bgmOn)return;var slug=BGM[i];if(!slug)return;if(slug===bgmSlug&&!bgmEls[bgmCur].paused)return;var token=++bgmToken;loadBgm(slug).then(function(url){if(token!==bgmToken||!bgmOn)return;var old=bgmEls[bgmCur],next=bgmEls[1-bgmCur];if(next.src!==url){next.src=url;bgmSlug=slug;next.currentTime=0;}next.muted=false;next.volume=0;return next.play().then(function(){if(token!==bgmToken||!bgmOn){next.pause();return;}bgmCur=1-bgmCur;bgmSlug=slug;bgmFade(next,1,1400);if(old!==next&&!old.paused){bgmFade(old,0,1400,function(){old.pause();});setTimeout(function(){if(old!==bgmEls[bgmCur])old.pause();},1800);}var ns=BGM[i+1];if(ns&&ns!==slug)loadBgm(ns).catch(function(){});});}).catch(function(){});}
+function bgmPause(){bgmToken++;bgmEls.forEach(function(el){if(el._ft){clearInterval(el._ft);el._ft=0;}try{el.pause();}catch(e){}});}
+var bgmBtn=document.getElementById('bgm-toggle');
+function bgmSync(){bgmBtn.classList.toggle('on',bgmOn);bgmBtn.setAttribute('aria-pressed',String(bgmOn));bgmBtn.setAttribute('aria-label',bgmOn?'关闭背景音乐':'开启背景音乐');}
+bgmBtn.addEventListener('click',function(){bgmOn=!bgmOn;bgmSync();if(!bgmOn){bgmPause();return;}var slug=cur>=0?BGM[cur]:BGM[0];bgmPrime(slug);if(cur>=0&&!audio.paused&&!audio.ended)bgmPlayFor(cur);});bgmSync();
+function card(i){return document.getElementById('stop-'+i);}
+function setState(i,text,playing){btns.forEach(function(b,j){var c=card(j),st=c.querySelector('.playstate');if(j===i){c.classList.add('current');st.hidden=false;st.classList.toggle('playing',!!playing);st.querySelector('.ptext').textContent=text;b.textContent=playing?'⏸ 暂停这一站':'▶ 继续这一站';}else{c.classList.remove('current');st.hidden=true;b.textContent='▶ 播放这一站';}});updateNow();}
+function save(i){try{localStorage.setItem('audio-'+location.pathname,JSON.stringify({i:i,t:Date.now()}));}catch(e){}}
+function media(i){if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:btns[i].dataset.title,artist:PLACE+' · 中文语音讲解',album:PLACE});navigator.mediaSession.playbackState=audio.paused?'paused':'playing';navigator.mediaSession.setActionHandler('play',function(){audio.play();});navigator.mediaSession.setActionHandler('pause',function(){audio.pause();});navigator.mediaSession.setActionHandler('nexttrack',cur<btns.length-1?function(){playStop(cur+1,true);}:null);navigator.mediaSession.setActionHandler('previoustrack',cur>0?function(){playStop(cur-1,true);}:null);}catch(e){}}}
+function playStop(i,scroll){if(loading)return;bgmPrime(BGM[i]);if(i===cur&&audio.src){if(audio.paused)audio.play();else audio.pause();return;}loading=true;var b=btns[i];b.disabled=true;b.textContent='加载中…';loadAudio(i).then(function(url){loading=false;b.disabled=false;cur=i;curKey=b.dataset.key;audio.src=url;save(i);media(i);audio.play();if(scroll)card(i).scrollIntoView({behavior:'smooth',block:'start'});}).catch(function(){loading=false;b.disabled=false;b.textContent='加载失败，点此重试';});}
+btns.forEach(function(b,i){b.addEventListener('click',function(){playStop(i,false);});});
+audio.addEventListener('playing',function(){if(cur>=0){setState(cur,'正在播放 · '+btns[cur].dataset.title,true);media(cur);bgmPlayFor(cur);}});
+audio.addEventListener('pause',function(){if(cur>=0&&!audio.ended){setState(cur,'已暂停 · '+btns[cur].dataset.title,false);media(cur);bgmPause();}});
+audio.addEventListener('ended',function(){bgmPause();if(cur<0)return;var i=cur;setState(i,'本站播完',false);btns[i].textContent='▶ 再听这一站';var slot=card(i).querySelector('.nextslot');slot.innerHTML='';if(i<btns.length-1){var nb=document.createElement('button');nb.type='button';nb.className='nextbtn';nb.textContent='下一站：'+btns[i+1].dataset.title+' →';nb.addEventListener('click',function(){playStop(i+1,true);});slot.appendChild(nb);if(document.getElementById('auto-next').checked){setTimeout(function(){if(cur===i&&audio.ended)playStop(i+1,true);},600);}}updateNow();});
+var nowBtn=document.getElementById('now-playing');
+function updateNow(){if(cur<0){nowBtn.hidden=true;return;}var r=card(cur).getBoundingClientRect(),visible=r.top<innerHeight&&r.bottom>0;nowBtn.hidden=visible;nowBtn.className='nowbar '+(r.top>=innerHeight?'bottom':'top');nowBtn.querySelector('.arrow').textContent=r.top>=innerHeight?'↓':'↑';nowBtn.querySelector('.label').textContent=(audio.paused?'已暂停：':'正在播放：')+btns[cur].dataset.title;}
+addEventListener('scroll',updateNow,{passive:true});addEventListener('resize',updateNow);
+nowBtn.addEventListener('click',function(){if(cur>=0)card(cur).scrollIntoView({behavior:'smooth',block:'start'});});
+// resume
+try{var saved=JSON.parse(localStorage.getItem('audio-'+location.pathname)||'null');if(saved&&btns[saved.i]){var rb=document.getElementById('resume-btn');rb.hidden=false;rb.textContent='继续上次：第'+(saved.i+1)+'站 '+btns[saved.i].dataset.title;rb.addEventListener('click',function(){playStop(saved.i,true);});}}catch(e){}
+// cache all narration + bgm
+var cb=document.getElementById('cache-all'),cs=document.getElementById('cache-status');
+cb.addEventListener('click',function(){var urls=btns.map(function(b){return 'assets/audio-data/'+b.dataset.key+'.js?v=1';}).concat(BGM.map(function(slug){return 'https://danielfpv.github.io/istanbul-egypt-travel-guide/assets/gem-bgm-data/'+slug+'.js?v=2';}));var done=0,fail=0;cb.disabled=true;cs.textContent='缓存中 0/'+urls.length;
+ function one(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(){done++;cs.textContent='缓存中 '+done+'/'+urls.length;}).catch(function(){fail++;done++;cs.textContent='缓存中 '+done+'/'+urls.length;});}
+ var chain=Promise.resolve();urls.forEach(function(u){chain=chain.then(function(){return one(u);});});
+ chain.then(function(){cb.disabled=false;cs.textContent=fail?('缓存未完成：'+fail+' 个失败，点此重试'):'已缓存全部讲解和背景音乐，可离线播放';cb.innerHTML=fail?'缓存未完成，点此重试':'已缓存全部讲解<br><small>可离线播放</small>';});});
+})();
+</script><script>
+(function(){
+  var btn=document.getElementById('libMenuBtn'),drawer=document.getElementById('libDrawer'),backdrop=document.getElementById('libBackdrop'),closeBtn=document.getElementById('libCloseBtn');
+  if(!btn||!drawer||!backdrop||!closeBtn)return;
+  var lastFocus=null,isOpen=false,closeTimer=null;
+  function openMenu(){
+    if(isOpen)return;isOpen=true;if(closeTimer){clearTimeout(closeTimer);closeTimer=null;}
+    lastFocus=document.activeElement;
+    backdrop.hidden=false;drawer.hidden=false;
+    requestAnimationFrame(function(){drawer.classList.add('open');});
+    btn.setAttribute('aria-expanded','true');
+    document.body.classList.add('lib-open');
+    closeBtn.focus();
+  }
+  function closeMenu(){
+    if(!isOpen)return;isOpen=false;
+    drawer.classList.remove('open');
+    btn.setAttribute('aria-expanded','false');
+    document.body.classList.remove('lib-open');
+    closeTimer=setTimeout(function(){if(!isOpen){drawer.hidden=true;backdrop.hidden=true;}},280);
+    if(lastFocus&&lastFocus.focus&&lastFocus!==document.body)lastFocus.focus();else btn.focus();
+  }
+  btn.addEventListener('click',function(){isOpen?closeMenu():openMenu();});
+  closeBtn.addEventListener('click',closeMenu);
+  backdrop.addEventListener('click',closeMenu);
+  drawer.addEventListener('click',function(e){if(e.target.closest('a.lib-item'))closeMenu();});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&isOpen)closeMenu();
+    if(e.key==='Tab'&&isOpen){
+      var f=drawer.querySelectorAll('a[href],button:not([disabled])');
+      if(!f.length)return;
+      var first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
+  });
 })();
 </script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script></body></html>
