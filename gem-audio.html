@@ -372,7 +372,7 @@ body.lib-open{overflow:hidden}
 <p>可<a href="https://danielfpv.github.io/istanbul-egypt-travel-guide/assets/gem-route-map.svg" download>下载路线图</a>存到手机，馆内没信号也能看。</p></details>
 <section class="dl" id="offline" aria-label="缓存全部讲解">
 <h2>缓存全部讲解（馆内没信号也能听）</h2>
-<p>有网时点一次，把精华版、一小时版、两小时版全部 69 站音频和 31 首背景音乐（总共约 160 MB）存进本机。之后断网也能从桌面图标进首页、点「下载讲解」进本页、逐站播放。建议在 Wi-Fi 下操作，缓存时保持页面打开；出发前一晚在酒店 Wi-Fi 再点一次确认完整（手机系统偶尔会清理缓存）。</p>
+<p>有网时点一次，把精华版、一小时版、两小时版全部 69 站音频和 31 首背景音乐（总共约 160 MB）存进本机。之后断网也能从桌面图标进首页、点「下载讲解」进本页、逐站播放。背景音乐全站共用同一批 31 首，与其他讲解页共用一份缓存，缓存过的会自动跳过、不重复下载。建议在 Wi-Fi 下操作，缓存时保持页面打开；出发前一晚在酒店 Wi-Fi 再点一次确认完整（只补缺失项，手机系统偶尔会清理缓存）。</p>
 <div class="row"><button type="button" id="cache-all">缓存全部讲解<br><small>69 站 + 31 首音乐 · 约 160 MB</small></button></div>
 <p id="cache-status" role="status"></p>
 </section>
@@ -776,7 +776,6 @@ async function cachedAudioKeys(){
   try{
     const names=await caches.keys();
     for(const name of names){
-      if(!name.startsWith("travel-audio-"))continue;
       const c=await caches.open(name);
       for(const req of await c.keys()){
         const base=new URL(req.url).pathname.split("/").pop().replace(/\.js$/,"");
@@ -821,7 +820,7 @@ async function cacheAllAudio(btn){
     const keys=allAudioKeys(),slugs=allBgmSlugs();
     const cached=await cachedAudioKeys();
     const missing=[...keys.filter(k=>!cached.has(k)).map(k=>({key:k,url:"https://danielfpv.github.io/istanbul-egypt-travel-guide/assets/gem-audio-data/"+k+".js?v=3"})),
-                   ...slugs.filter(k=>!cached.has(k)).map(k=>({key:k,url:"https://danielfpv.github.io/istanbul-egypt-travel-guide/assets/gem-bgm-data/"+k+".js"}))];
+                   ...slugs.filter(k=>!cached.has(k)).map(k=>({key:k,url:"https://danielfpv.github.io/istanbul-egypt-travel-guide/assets/gem-bgm-data/"+k+".js?v=2"}))];
     const total=keys.length+slugs.length;
     let done=0,failed=0;
     if(missing.length===0){
