@@ -2519,14 +2519,14 @@ loop();
  panel.insertAdjacentElement('afterend',sec);
  function cardHTML(d){var btn=d[4]?'<a class="ac-play" href="gem-audio.html">▶ 开始讲解</a>':'<button type="button" class="ac-play" disabled style="opacity:.55">▶ 待制作</button>';
   return '<div class="ac-day">'+d[0]+' · 中文语音讲解</div><h4>'+d[1]+'</h4><div class="ac-meta">'+d[2]+'<br>'+d[3]+'</div><div class="ac-sp"></div><div class="ac-row">'+btn+'<button type="button" class="ac-ghost" disabled>缓存全部</button></div>';}
- var state={flow:0};
+ var saved=0;try{saved=parseInt(localStorage.getItem('tg-audio-card')||'0',10)||0}catch(e){} var state={flow:Math.max(0,Math.min(DATA.length-1,saved))};
  function dots(id,n){document.getElementById(id).innerHTML=DATA.map(function(_,i){return '<i class="'+(i===n?'on':'')+'"></i>'}).join('')}
  function build(id){var el=document.getElementById(id);DATA.forEach(function(d){var c=document.createElement('article');c.className='ac-card';c.innerHTML=cardHTML(d);el.appendChild(c)})}
  build('acFlow');
  function renderFlow(){Array.prototype.forEach.call(document.getElementById('acFlow').children,function(c,i){var o=i-state.flow;
   c.style.transform='translateX('+(o*62)+'%) rotateY('+(-o*28)+'deg) scale('+(o?0.9:1)+')';
   c.style.opacity=Math.abs(o)>2?0:1-Math.abs(o)*.35;c.style.zIndex=20-Math.abs(o);
-  c.style.pointerEvents=o?'none':'auto'});dots('acFlowDots',state.flow)}
+  c.style.pointerEvents=o?'none':'auto'});dots('acFlowDots',state.flow);try{localStorage.setItem('tg-audio-card',String(state.flow))}catch(e){}}
  function step(k,d){state[k]=Math.max(0,Math.min(DATA.length-1,state[k]+d));renderFlow()}
  sec.addEventListener('click',function(e){var b=e.target.closest('[data-ac]');if(!b)return;var p=b.getAttribute('data-ac').split(',');step(p[0],+p[1])});
  function drag(id,k){var el=document.getElementById(id),x0=null,card=null;
