@@ -346,14 +346,14 @@ function playStop(i,scroll){
  bgmPrime(BGM[i]);
  var existing=card(i).querySelector('.play audio');
  if(existing){document.querySelectorAll('.play audio').forEach(function(a){if(a!==existing)a.pause();});audio=existing;cur=i;curKey=btns[i].dataset.key;save(i);if(existing.ended)existing.currentTime=0;existing.play();if(scroll)card(i).scrollIntoView({behavior:'smooth',block:'start'});return;}
- if(loading)return;loading=true;var b=btns[i];b.disabled=true;b.textContent='加载中…';
+ if(loading)return;loading=true;var b=btns[i];b.disabled=true;b.textContent='加载中…';var primed=document.createElement('audio');primed.controls=true;primed.preload='auto';try{primed.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';var pp=primed.play();if(pp)pp.then(function(){if(!primed._swapped)primed.pause();}).catch(function(){});}catch(e){}
  loadAudio(i).then(function(url){
   loading=false;
   document.querySelectorAll('.play audio').forEach(function(a){a.pause();});
   var st=card(i).querySelector('.playstate');st.hidden=false;st.querySelector('.ptext').textContent='正在播放 · '+btns[i].dataset.title;
-  var a=document.createElement('audio');a.controls=true;a.preload='auto';a.src=url;a.setAttribute('aria-label',btns[i].dataset.title+' 语音讲解');
+  var a=primed;a._swapped=true;a.src=url;a.setAttribute('aria-label',btns[i].dataset.title+' 语音讲解');
   b.replaceWith(a);audio=a;cur=i;curKey=b.dataset.key;bindAudio(a,i);save(i);media(i);a.load();
-  requestAnimationFrame(function(){a.play();});
+  requestAnimationFrame(function(){var pr=a.play();if(pr)pr.catch(function(){var h=function(){a.removeEventListener('canplay',h);var p2=a.play();if(p2)p2.catch(function(){});};a.addEventListener('canplay',h);if(a.readyState>=3)h();});});
   if(scroll)card(i).scrollIntoView({behavior:'smooth',block:'start'});
  }).catch(function(){loading=false;b.disabled=false;b.textContent='▶ 重试播放';var st=card(i).querySelector('.playstate');st.hidden=false;st.querySelector('.ptext').textContent='播放失败，请点播放器重试';});
 }

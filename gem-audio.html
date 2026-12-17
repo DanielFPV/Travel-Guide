@@ -712,6 +712,7 @@ document.addEventListener("click",async e=>{
   const b=e.target.closest("[data-play]");if(!b)return;
   const i=Number(b.getAttribute("data-play"));bgmPrime((BGM_MAP[ver]||[])[i]); // 手势内预热音乐元素，解锁锁屏双播
   b.disabled=true;b.textContent="加载中…";
+  const primed=document.createElement("audio");primed.controls=true;primed.preload="auto";try{primed.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";const pp=primed.play();if(pp)pp.then(()=>{if(!primed._swapped)primed.pause();}).catch(()=>{});}catch(e){}
   try{
     const url=await loadAudio(i);
     document.querySelectorAll("audio:not(.bgm-audio)").forEach(a=>a.pause());
@@ -719,7 +720,7 @@ document.addEventListener("click",async e=>{
     const state=document.createElement("p");state.className="playstate";
     state.innerHTML='<span class="dot" aria-hidden="true"></span><span class="ptext"></span>';
     state.querySelector(".ptext").textContent="正在播放 · "+GEM_AUDIO[ver].items[i][0];
-    const a=document.createElement("audio");a.controls=true;a.preload="auto";a.src=url;
+    const a=primed;a._swapped=true;a.src=url;
     a.setAttribute("aria-label",GEM_AUDIO[ver].items[i][0]+" 语音讲解");
     wrap.append(state,a);b.replaceWith(wrap);
     activeAudio=a;activeIdx=i;activeVer=ver;
@@ -730,7 +731,7 @@ document.addEventListener("click",async e=>{
     syncMediaSession(a,i,"playing");
     a.load();
     await new Promise(r=>requestAnimationFrame(r));
-    await a.play();
+    try{await a.play();}catch(e){await new Promise(r=>{const h=()=>{a.removeEventListener("canplay",h);r();};a.addEventListener("canplay",h);if(a.readyState>=3)h();});await a.play();}
     setPlayState(a,"正在播放 · "+GEM_AUDIO[ver].items[i][0],true);
     syncMediaSession(a,i,"playing");
   }catch(err){
