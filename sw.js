@@ -1,4 +1,4 @@
-const CACHE='travel-guide-v63';
+const CACHE='travel-guide-v64';
 const AUDIO_CACHE='travel-audio-v1'; /* 讲解+背景音乐持久共用缓存：31首音乐全站只存一份，SW升版不清除 */
 const IMG_CACHE='travel-guide-img-v1';
 const PAGES=['./','index.html','turkey-egypt.html','japan.html','xinjiang.html','thailand.html','france.html','russia-classic.html','belarus.html','kenya.html','germany.html','gem-audio.html','giza-audio.html','cave-church-audio.html','karnak-audio.html','luxor-temple-audio.html','hatshepsut-audio.html','topkapi-audio.html','dolmabahce-audio.html','audio-guides.html','photo-spots.html','anti-scam.html','manifest.webmanifest','korea.html','vietnam.html','malaysia.html','singapore.html','indonesia.html','uae.html','georgia.html','baikal.html','altai.html','kamchatka.html','italy.html','spain.html','portugal.html','greece.html','switzerland.html','uk.html','netherlands.html','iceland.html','norway.html','croatia.html','murmansk.html','caucasus.html','morocco.html','tanzania.html','south-africa.html','seychelles.html','usa.html','canada.html','mexico.html','peru.html','chile.html','argentina.html','brazil.html','australia.html','new-zealand.html'];
@@ -45,13 +45,13 @@ const IMGS=[
 'https://commons.wikimedia.org/wiki/Special:FilePath/Bab-%C4%B1%20H%C3%BCmayun%20%281%29.jpg?width=960',
 'https://commons.wikimedia.org/wiki/Special:FilePath/Gate%20of%20Salutation%20-%20Topkap%C4%B1%20Palace%2C%20Cankurtaran%2C%20Fatih%2C%20%C4%B0stanbul%2C%20Turkey%20-%20October%2010%2C%202025.jpg?width=960',
 'https://commons.wikimedia.org/wiki/Special:FilePath/Sultan%27s_Throne,_Imperial_Hall,_Topkap%C4%B1_Palace_Harem.jpg?width=960',
-'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Exterior_of_the_Imperial_Council_%28Topkap%C4%B1_Palace%29-.jpg/960px-Exterior_of_the_Imperial_Council_%28Topkap%C4%B1_Palace%29-.jpg',
-'https://commons.wikimedia.org/wiki/Special:FilePath/Palace_kitchens_Topkapi_2007_004.jpg?width=960',
-'https://commons.wikimedia.org/wiki/Special:FilePath/Istanbul.Topkapi036.jpg?width=960',
+'https://commons.wikimedia.org/wiki/Special:FilePath/Imperial%20Council%20Room%20-%20Topkap%C4%B1%20Palace%2C%20Cankurtaran%2C%20Fatih%2C%20%C4%B0stanbul%2C%20Turkey%20-%20October%2010%2C%202025%2001.jpg?width=960',
+'https://commons.wikimedia.org/wiki/Special:FilePath/Kitchens%20of%20Topkap%C4%B1%20Palace.jpg?width=960',
+'https://commons.wikimedia.org/wiki/Special:FilePath/Audience%20Chamber%20of%20Topkap%C4%B1%20Palace%2C%20Istanbul%2C%202024.jpg?width=960',
 'https://commons.wikimedia.org/wiki/Special:FilePath/Topkap%C4%B1_Dagger.jpg?width=960',
-'https://commons.wikimedia.org/wiki/Special:FilePath/Chamber_of_the_Holy_Mantle_-_Hirka-i_Sa%C3%A2det_Dairesi.jpg?width=960',
-'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Baghdad_Kiosk_Topkapi_Palace_DSCF2356.jpg/960px-Baghdad_Kiosk_Topkapi_Palace_DSCF2356.jpg',
-'https://commons.wikimedia.org/wiki/Special:FilePath/Hagia_Irene,_built_in_the_4th_century_at_the_place_where_the_old_church_of_the_bishop_of_Byzantium_stood_before_the_refoundation_of_Constantine_the_Great,_destroyed_by_fire_in_532_AD_and_then_rebuilt,_Istanbul_(39758849555).jpg?width=960',
+'https://commons.wikimedia.org/wiki/Special:FilePath/Topkap%C4%B1%2023%20BG.jpg?width=960',
+'https://commons.wikimedia.org/wiki/Special:FilePath/Palacio%20de%20Topkap%C4%B1%2C%20Estambul%2C%20Turqu%C3%ADa%2C%202024-09-30%2C%20DD%2065.jpg?width=960',
+'https://commons.wikimedia.org/wiki/Special:FilePath/Hagia%20Irene%20-%20Topkap%C4%B1%20Palace%2C%20Cankurtaran%2C%20Fatih%2C%20%C4%B0stanbul%2C%20Turkey%20-%20October%2010%2C%202025%2002.jpg?width=960',
 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Palacio_de_Dolmabah%C3%A7e%2C_Estambul%2C_Turqu%C3%ADa%2C_2024-09-28%2C_DD_107.jpg/960px-Palacio_de_Dolmabah%C3%A7e%2C_Estambul%2C_Turqu%C3%ADa%2C_2024-09-28%2C_DD_107.jpg',
 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Atrium_of_the_Crystal_Staircase%2C_Dolmabah%C3%A7e_Palace%2C_Istanbul.jpg/960px-Atrium_of_the_Crystal_Staircase%2C_Dolmabah%C3%A7e_Palace%2C_Istanbul.jpg',
 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/20260208_Interior_of_Dolmabah%C3%A7e_Palace_02_%2819048%29.jpg/960px-20260208_Interior_of_Dolmabah%C3%A7e_Palace_02_%2819048%29.jpg',
