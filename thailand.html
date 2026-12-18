@@ -1175,7 +1175,7 @@ function renderDays(){
       const costH=cost?`<p class="it-cost"><b>费用</b> · ${esc(cost)}</p>`:"";
       let tips="";
       if(it.tip)tips+=`<div class="tip ${it.tipC||""}">${esc(it.tip)}</div>`;
-      const dyH=it.dy?`<div class="tip douyin">${esc(it.dy)}<span class="dy-meta">神之一手编辑 · ${esc(it.dyt||"2026-12-18")}</span></div>`:"";
+      const dyH=it.dy?`<div class="tip douyin">${esc(it.dy)}<span class="dy-meta">褚嬴编辑 · ${esc(it.dyt||"2026-12-18")}</span></div>`:"";
       if(it.dyn){const dyn=it.dyn(c);if(dyn)tips+=`<div class="tip warn">${esc(dyn)}</div>`;}
       let links=[];
       try{links=(typeof it.links==="function"?it.links(c):(it.links||[]))}catch(e){links=[]}
@@ -1273,7 +1273,7 @@ function renderExtras(){
       <p class="ex-line"><b>要换掉：</b>${esc(e.swap)}</p>
       <p class="ex-line"><b>为什么值得：</b>${esc(e.why)}</p>
       <p class="ex-line"><b>时间 / 钱 / 风险：</b>${esc(e.cost)}</p>
-      ${lh?`<div class="links">${lh}</div>`:""}${e.dy?`<div class="tip douyin">${esc(e.dy)}<span class="dy-meta">神之一手编辑 · ${esc(e.dyt||"2026-12-18")}</span></div>`:""}
+      ${lh?`<div class="links">${lh}</div>`:""}${e.dy?`<div class="tip douyin">${esc(e.dy)}<span class="dy-meta">褚嬴编辑 · ${esc(e.dyt||"2026-12-18")}</span></div>`:""}
     </article>`;
   });
   box.innerHTML=html;
