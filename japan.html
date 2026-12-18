@@ -408,7 +408,7 @@ body.lib-open{overflow:hidden}
 @media (max-width:640px){.lib-menu-btn{top:12px;right:12px;width:44px;height:44px}.lib-drawer{width:100vw;border-left:none;padding:22px 18px 36px}.lib-drawer-head{top:-22px;margin:-22px -18px 18px;padding:22px 18px 16px}}
 @media (prefers-reduced-motion:reduce){.lib-drawer,.lib-menu-btn,.lib-menu-btn span{transition:none}}
 @media print{.lib-menu-btn,.lib-backdrop,.lib-drawer{display:none !important}}
-.tip.douyin{background:transparent;border:3px solid #ffb300;border-radius:6px;white-space:pre-line;margin:12px 0 0}@media (prefers-color-scheme:dark){.tip.douyin{background:transparent;border-color:#ffd60a}}</style>
+.dy-meta{display:block;text-align:right;font-size:11.5px;font-weight:300;letter-spacing:.02em;opacity:.62;margin-top:6px;line-height:1.4}.tip.douyin{background:transparent;border:3px solid #ffb300;border-radius:6px;white-space:pre-line;margin:12px 0 0}@media (prefers-color-scheme:dark){.tip.douyin{background:transparent;border-color:#ffd60a}}</style>
 <style id="glowfx-css">
 /* Mousemove Particles — Canvas Glow Trail & Custom Cursor.
    After the CodePen by Zarko Rvovic (nocni_sovac), pen MWwBqJV.
@@ -997,7 +997,7 @@ const DAYS=[
    tip:"大仏胎内可入内参观（另付小额费用），入口在背面；江ノ電長谷駅到高徳院步行约 7 分钟，沿途小店卖大仏焼き，适合当伴手礼。",tipC:"gold",
    cost:"门票 ¥300；胎内参观 ¥50",
    links:()=>[L("高徳院官方","info",()=>"https://www.kotoku-in.jp/")]},
-  {t:"17:30",name:"回東京 · 整理行李寄往京都",dy:"@Grace在东京（抖音作品正文，2026-10-25）：不是每一家 7-Eleven 都可以寄存行李，别把便利店当寄存点。\n观众评论（2026-10-25）：东横 INN 退房后寄存曾报价 11,000 JPY，属劝退价；酒店寄存通常可以，但要折返取行李。\n@薛家壹姐（抖音作品标题，2026-10-19）：羽田 T2 寄存柜 700 JPY（约 ¥33）装下 2 个箱子加背包——大柜先到先得，赶飞机别把寄存当保底。",badge:"必办",badgeC:"b-must",loc:{l:"浅草 / 上野酒店",q:"Asakusa Ueno Tokyo"},
+  {t:"17:30",name:"回東京 · 整理行李寄往京都",dy:"@Grace在东京（抖音作品正文，2026-10-25）：不是每一家 7-Eleven 都可以寄存行李，别把便利店当寄存点。\n观众评论（2026-10-25）：东横 INN 退房后寄存曾报价 11,000 JPY，属劝退价；酒店寄存通常可以，但要折返取行李。\n@薛家壹姐（抖音作品标题，2026-10-19）：羽田 T2 寄存柜 700 JPY（约 ¥33）装下 2 个箱子加背包——大柜先到先得，赶飞机别把寄存当保底。",dyt:"2026-12-18 上午",badge:"必办",badgeC:"b-must",loc:{l:"浅草 / 上野酒店",q:"Asakusa Ueno Tokyo"},
    desc:"傍晚回東京，明天去箱根只带小包：大行李用宅急便从酒店寄到京都酒店（次日或隔日达），前台就能办。今晚确认箱根住宿的晚餐时间和接送巴士。",
    cost:"宅急便大箱约 ¥2,000–2,500 / 件（2026-12-13 核验）",
    dyn:hotelDyn("tyo"),
@@ -1055,7 +1055,7 @@ const DAYS=[
    desc:"京都駅 10 楼拉麺小路集合各地名店，饭点先取号再逛伊勢丹；不想排队就站内买駅弁去酒店吃。吃完寄存小包或先去酒店放行李，确认宅急便寄到的大箱已送达、房型是 Twin 双床；下午伏見稲荷要留体力，午餐别吃太撑、补水带小毛巾。",
    tip:"拉麺小路在京都駅ビル 10 楼，饭点排队先取号再逛伊勢丹；行李寄存柜在駅内多处，满柜时去 B1 手荷物預かり所。",tipC:"gold",
    cost:"人均 ¥1,200–2,000"},
-  {t:"14:00",name:"入住京都 · 河原町 / 京都駅片区",dy:"@娜塔莎带你看日本（抖音作品正文，2026-10-31）：阪急京都雅洛列车仅周末和假日运行，按普通票价乘坐。\n@娜塔莎带你看日本（抖音创作者评论，2026-10-31）：梅田到河原町自由席 410 JPY。",badge:"必订",badgeC:"b-must",loc:{l:"河原町 / 京都駅",q:"Kawaramachi Kyoto Station"},
+  {t:"14:00",name:"入住京都 · 河原町 / 京都駅片区",dy:"@娜塔莎带你看日本（抖音作品正文，2026-10-31）：阪急京都雅洛列车仅周末和假日运行，按普通票价乘坐。\n@娜塔莎带你看日本（抖音创作者评论，2026-10-31）：梅田到河原町自由席 410 JPY。",dyt:"2026-12-17 下午",badge:"必订",badgeC:"b-must",loc:{l:"河原町 / 京都駅",q:"Kawaramachi Kyoto Station"},
    desc:"住 4 晚不换：河原町 / 祇園一带晚上好逛，京都駅一带交通最强。选一家住到底，行李不用再动。确认明天嵐山的出发时间和巴士/电车路线。",
    tip:"京都巴士一日券已停售（2024 年起），现在用地下鉄・バス 1 日券；市中心短途打车不贵，3–4 人拼车常比巴士快且不挤。",tipC:"gold",
    cost:"见住宿方案",
@@ -1181,7 +1181,7 @@ const DAYS=[
    tip:"二条城二の丸御殿的鶯張り地板会发出鸟鸣声防刺客，殿内不拍照；庭园和天守台视野好。整城只在 12/29–31 休城；二の丸御殿另在 1/7/8/12 月的周二、12/26–28、1/1–3 休殿（遇节假日顺延次日），本丸御殿每月第 3 个周一及次日等休殿且须预约，出发前查官网。",tipC:"gold",
    cost:"¥1,300（2026-12-13 核验）",
    links:()=>[L("二条城官方","ticket",()=>"https://nijo-jocastle.city.kyoto.lg.jp/")]},
-  {t:"12:00",name:"京都 → 大阪 · 入住難波 / 梅田",dy:"@娜塔莎带你看日本（抖音作品正文，2026-09-22）：大阪地铁单程 190 JPY 起，工作日一日券 820 JPY、周末假日 620 JPY（售票机画面）；坐 3 次以上再买一日券，近铁和 JR 西九条不含在内。\n观众评论（@海棠小姐。视频，2026-12-12）：ICOCA 押金 500 JPY（约 ¥24），两条观众评论互证；退卡与余额处理以车站规则为准。",badge:"必订",badgeC:"b-must",loc:{l:"難波 / 梅田",q:"Namba Umeda Osaka"},
+  {t:"12:00",name:"京都 → 大阪 · 入住難波 / 梅田",dy:"@娜塔莎带你看日本（抖音作品正文，2026-09-22）：大阪地铁单程 190 JPY 起，工作日一日券 820 JPY、周末假日 620 JPY（售票机画面）；坐 3 次以上再买一日券，近铁和 JR 西九条不含在内。\n观众评论（@海棠小姐。视频，2026-12-12）：ICOCA 押金 500 JPY（约 ¥24），两条观众评论互证；退卡与余额处理以车站规则为准。",dyt:"2026-12-18 上午",badge:"必订",badgeC:"b-must",loc:{l:"難波 / 梅田",q:"Namba Umeda Osaka"},
    desc:"JR 新快速约 28 分钟到大阪駅，或阪急到梅田 / 難波。住難波去関西国際空港南海電車直达，住梅田交通枢纽最强。行李放下先吃午餐：大阪烧或串カツ。",
    tip:"京都到大阪 JR 新快速约 29 分钟最便宜，阪急到梅田/河原町直通适合住河原町的人；大行李别在早高峰挤通勤车，错峰或用宅急便。",tipC:"gold",
    cost:"JR 京都→大阪 ¥580",
@@ -1305,7 +1305,7 @@ const EXTRAS=[
  {g:"京都",name:"大原三千院",en:"Ohara Sanzen-in",loc:{l:"三千院",q:"Sanzen-in Ohara Kyoto"},stars:4,fit:"整日替换",slot:"D9 替换奈良",swap:"放弃奈良；巴士 1 小时进山",why:"苔庭和往生极乐院，京都最安静的角落之一，秋叶极美",cost:"门票 ¥700，整天",links:()=>[L("三千院官方","info",()=>"https://www.sanzenin.or.jp/")]},
  {g:"京都",name:"姫路城",en:"Himeji Castle",loc:{l:"姫路城",q:"Himeji Castle"},stars:5,fit:"整日替换",slot:"D10 替换大阪城",swap:"新幹線京都→姬路约 45 分钟，放弃二条城",why:"日本第一名城，白鹭城原装天守，远胜大阪城的复建",cost:"门票 ¥1,000，车费往返约 ¥9,000，整天",links:()=>[L("姫路城官方","ticket",()=>"https://www.city.himeji.lg.jp/castle/")]},
  {g:"京都",name:"琵琶湖 · 近江八幡",en:"Lake Biwa Omihachiman",loc:{l:"近江八幡",q:"Omihachiman Shiga"},stars:3,fit:"整日替换",slot:"D9 替换奈良",swap:"放弃奈良；JR 35 分钟",why:"水乡古镇、八幡堀游船、近江牛，游客很少",cost:"整天，人均 ¥4,000 起",links:()=>[L("近江八幡观光","info",()=>"https://www.omi8.com/")]},
- {g:"大阪",name:"ユニバーサル・スタジオ・ジャパン USJ",dy:"@soufflé（抖音作品正文，2026-12-15）：无快速通时每项排队至少约 60 分钟；买快速通并首批入园，拿到任天堂园区入场时段。",en:"Universal Studios Japan",loc:{l:"ユニバーサル・スタジオ・ジャパン",q:"Universal Studios Japan Osaka"},stars:4,fit:"整日替换",slot:"延住 1 晚才排",swap:"需要多住一晚；门票动态价，快速通另买",why:"任天堂世界和哈利波特，亲子与粉丝向",cost:"门票 ¥8,600 起，整天",links:()=>[L("USJ 官方","ticket",()=>"https://www.usj.co.jp/")]},
+ {g:"大阪",name:"ユニバーサル・スタジオ・ジャパン USJ",dy:"@soufflé（抖音作品正文，2026-12-15）：无快速通时每项排队至少约 60 分钟；买快速通并首批入园，拿到任天堂园区入场时段。",dyt:"2026-12-17 下午",en:"Universal Studios Japan",loc:{l:"ユニバーサル・スタジオ・ジャパン",q:"Universal Studios Japan Osaka"},stars:4,fit:"整日替换",slot:"延住 1 晚才排",swap:"需要多住一晚；门票动态价，快速通另买",why:"任天堂世界和哈利波特，亲子与粉丝向",cost:"门票 ¥8,600 起，整天",links:()=>[L("USJ 官方","ticket",()=>"https://www.usj.co.jp/")]},
  {g:"大阪",name:"神戸 · 北野異人館 + 神戸牛",en:"Kobe Kitano",loc:{l:"北野異人館街",q:"Kitano Ijinkan Kobe"},stars:4,fit:"整日替换",slot:"D10 替换大阪城",swap:"JR 大阪→三宫 25 分钟，放弃大阪城",why:"开港异人馆街、南京町、神戸牛铁板烧，港口城市气质",cost:"整天，神戸牛人均 ¥8,000 起",links:()=>[L("神戸观光官方","info",()=>"https://www.feel-kobe.jp/")]},
  {g:"大阪",name:"奈良 / 京都延住慢逛",en:"Stay longer",loc:{l:"京都",q:"Kyoto"},stars:4,fit:"天气备选",slot:"D10 上午",swap:"放弃二条城，睡到自然醒",why:"11 天节奏不松，留半天空白比多打卡一个景点更值",cost:"免费",links:()=>[L("京都市观光协会","info",()=>"https://www.kyokanko.or.jp/")]},
  {g:"東京",name:"迎賓館赤坂離宮",en:"Akasaka Palace",loc:{l:"迎賓館赤坂離宮",q:"Akasaka Palace Tokyo"},stars:4,fit:"顺路加",slot:"D3 下午替换原宿购物",swap:"少逛表参道 1 小时",why:"日本唯一新巴洛克宫殿，国宝建筑，本馆参观要预约",cost:"门票约 ¥1,500，1.5 小时",risk:"迎宾活动日临时闭馆，查官网"},
@@ -1574,7 +1574,7 @@ function renderDays(){
       const costH=cost?`<p class="it-cost"><b>费用</b> · ${esc(cost)}</p>`:"";
       let tips="";
       if(it.tip)tips+=`<div class="tip ${it.tipC||""}">${esc(it.tip)}</div>`;
-      const dyH=it.dy?`<div class="tip douyin">${esc(it.dy)}</div>`:"";
+      const dyH=it.dy?`<div class="tip douyin">${esc(it.dy)}<span class="dy-meta">神之一手编辑 · ${esc(it.dyt||"2026-12-18")}</span></div>`:"";
       if(it.dyn){const dyn=it.dyn(c);if(dyn)tips+=`<div class="tip warn">${esc(dyn)}</div>`;}
       let links=[];
       try{links=(typeof it.links==="function"?it.links(c):(it.links||[]))}catch(e){links=[]}
@@ -1672,7 +1672,7 @@ function renderExtras(){
       <p class="ex-line"><b>要换掉：</b>${esc(e.swap)}</p>
       <p class="ex-line"><b>为什么值得：</b>${esc(e.why)}</p>
       <p class="ex-line"><b>时间 / 钱 / 风险：</b>${esc(e.cost)}</p>
-      ${lh?`<div class="links">${lh}</div>`:""}${e.dy?`<div class="tip douyin">${esc(e.dy)}</div>`:""}
+      ${lh?`<div class="links">${lh}</div>`:""}${e.dy?`<div class="tip douyin">${esc(e.dy)}<span class="dy-meta">神之一手编辑 · ${esc(e.dyt||"2026-12-18")}</span></div>`:""}
     </article>`;
   });
   box.innerHTML=html;
