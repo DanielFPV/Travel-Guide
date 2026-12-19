@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="把一趟旅行，提前走一遍" width="100%">
-
 # Travel Guide · 世界旅行计划库
 
 **给自由行的人看的通用旅行手册：路线、交通、吃住、避坑，出发前一页看完。**
@@ -14,11 +12,6 @@
 
 </div>
 
-
-<p align="center">
-<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Hagia_Sophia_%2848985978757%29.jpg/960px-Hagia_Sophia_%2848985978757%29.jpg" alt="圣索菲亚大教堂" width="49%">
-<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/KyotoFushimiInariLarge.jpg/1280px-KyotoFushimiInariLarge.jpg" alt="京都伏见稻荷" width="49%">
-</p>
 
 ## 为什么做这个
 
