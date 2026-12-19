@@ -1,7 +1,5 @@
 <div align="center">
 
-![Travel Guide · 世界旅行计划库](assets/banner.svg)
-
 ### [打开在线手册](https://danielfpv.github.io/Travel-Guide/)
 
 **九本手册 · 九十九天**　路线 · 交通 · 吃住 · 避坑
