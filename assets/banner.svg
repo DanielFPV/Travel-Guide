@@ -1,16 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="#7d94a6"/><stop offset=".45" stop-color="#4a3b2c"/><stop offset="1" stop-color="#241a12"/>
-</linearGradient></defs>
-<rect width="1200" height="520" fill="url(#bg)"/>
-<polygon points="620,520 900,210 1180,520" fill="#8a6b48" opacity=".85"/>
-<polygon points="430,520 650,300 870,520" fill="#6f5439" opacity=".9"/>
-<polygon points="900,210 1180,520 900,520" fill="#5d4630" opacity=".8"/>
-<text x="64" y="86" font-family="sans-serif" font-size="24" letter-spacing="6" fill="#e8c39a">CURATED TRAVEL MANUALS</text>
-<text x="60" y="168" font-family="serif" font-size="76" font-weight="700" fill="#ffffff">把一趟旅行，</text>
-<text x="60" y="252" font-family="serif" font-size="76" font-weight="700" fill="#ffffff">提前走一遍。</text>
-<text x="64" y="308" font-family="sans-serif" font-size="27" fill="#f3e7d7">逐日行程、交通、住宿与预算，一本走完。</text>
-<rect x="60" y="348" width="560" height="118" rx="22" fill="#1d140d" opacity=".82"/>
-<text x="92" y="392" font-family="sans-serif" font-size="20" letter-spacing="4" fill="#e8c39a">AUDIO GUIDE</text>
-<text x="92" y="432" font-family="sans-serif" font-size="30" font-weight="700" fill="#ffffff">大埃及博物馆中文语音讲解 · 69 站</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460">
+<rect width="1200" height="460" fill="#faf9f6"/>
+<text x="600" y="92" text-anchor="middle" font-family="sans-serif" font-size="24" letter-spacing="8" fill="#9a3b26">CURATED TRAVEL MANUALS</text>
+<rect x="560" y="122" width="80" height="3" fill="#9a3b26"/>
+<text x="600" y="228" text-anchor="middle" font-family="serif" font-size="82" font-weight="700" fill="#161513">世界旅行计划库</text>
+<text x="600" y="302" text-anchor="middle" font-family="serif" font-size="36" fill="#44403c">把一趟旅行，提前走一遍。</text>
+<text x="600" y="372" text-anchor="middle" font-family="sans-serif" font-size="25" fill="#78716c">九本手册 · 九十九天　路线 · 交通 · 吃住 · 避坑</text>
 </svg>

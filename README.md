@@ -1,17 +1,12 @@
 <div align="center">
 
-# Travel Guide · 世界旅行计划库
+![Travel Guide · 世界旅行计划库](assets/banner.svg)
 
-**给自由行的人看的通用旅行手册：路线、交通、吃住、避坑，出发前一页看完。**
+### [打开在线手册](https://danielfpv.github.io/Travel-Guide/)
 
-![手册](https://img.shields.io/badge/%E6%89%8B%E5%86%8C-9_%E6%9C%AC-2563eb?style=for-the-badge)
-![天数](https://img.shields.io/badge/%E8%A1%8C%E7%A8%8B-99_%E5%A4%A9-16a34a?style=for-the-badge)
-![平台](https://img.shields.io/badge/GitHub_Pages-%E5%9C%A8%E7%BA%BF%E9%A2%84%E8%A7%88-b45309?style=for-the-badge)
-
-### [▶ 打开在线手册](https://danielfpv.github.io/Travel-Guide/)
+**九本手册 · 九十九天**　路线 · 交通 · 吃住 · 避坑
 
 </div>
-
 
 ## 为什么做这个
 
