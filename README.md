@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="世界旅行计划库" width="100%">
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/960px-All_Gizah_Pyramids.jpg" alt="吉萨金字塔" width="100%">
 
 # Travel Guide · 世界旅行计划库
 
@@ -13,6 +13,12 @@
 ### [▶ 打开在线手册](https://danielfpv.github.io/Travel-Guide/)
 
 </div>
+
+
+<p align="center">
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Hagia_Sophia_%2848985978757%29.jpg/960px-Hagia_Sophia_%2848985978757%29.jpg" alt="圣索菲亚大教堂" width="49%">
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/KyotoFushimiInariLarge.jpg/1280px-KyotoFushimiInariLarge.jpg" alt="京都伏见稻荷" width="49%">
+</p>
 
 ## 为什么做这个
 
