@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/960px-All_Gizah_Pyramids.jpg" alt="吉萨金字塔" width="100%">
+<img src="assets/banner.svg" alt="把一趟旅行，提前走一遍" width="100%">
 
 # Travel Guide · 世界旅行计划库
 
