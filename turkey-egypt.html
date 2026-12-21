@@ -983,9 +983,9 @@ const DAYS=[{n:1,city:"开罗 / 吉萨",tag:"经伊斯坦布尔转机 · 抵达�
    desc:"若付费进场，先在官网日历确认今晚场次与语言再定晚餐：若 18:30 开场，17:00 先吃一顿轻的、提前 45 分钟到狮身人面像前座位区；若 19:30–20:30 开场，17:30–18:30 从容吃完再过去。别把正餐压到散场后，吉萨晚间餐厅关得早、回酒店还要留体力给 D3 早起。若免费外看，晚餐不用赶场次，吃完回酒店阳台/屋顶或在哈拉姆街看亮灯即可。",
    cost:()=>"晚餐 ¥60–120",links:()=>[]},
   {t:"晚上",name:"金字塔亮灯二选一：付费声光秀 / 免费外看",loc:{l:"عرض الصوت والضوء · أبو الهول",q:"Sound and Light Show Giza Sphinx, Egypt"},badge:"可选",badgeC:"b-opt",
-   desc:"付费进场：在狮身人面像正前方的露天座位看旁白、音乐与彩色灯光打在三座金字塔上，约 1 小时。官方售票站 www.soundandlight.show/en：成人 $20（约 ¥134）、VIP $26（约 ¥175），儿童 6–12 岁 $11。没有固定时刻表，冬季场次约在 18:30–20:30 之间、每场语言不同，必须在官网日历里按日期查清今晚几点、什么语言再订；第二场要凑够人数才开。节目偏老派戏剧化，但坐在亮灯的狮身人面像前面，氛围难忘——白天看金字塔、晚上看它亮灯，今天主题完整。免费外看：在吉萨酒店阳台/屋顶或哈拉姆街上也能看到亮灯的金字塔与颜色变化，不花钱；看不到的是狮身人面像正前方三座金字塔同框的正位视角、投影在狮身人面像脸上的特效与旁白音乐。只想看亮灯选免费，要完整节目与正位拍照再付费。",
+   desc:"付费进场：在狮身人面像正前方的露天座位看旁白、音乐与彩色灯光打在三座金字塔上，约 1 小时。官方售票站 www.soundandlight.show/en：成人 $20（约 ¥134）、VIP $26（约 ¥175），儿童 6–12 岁 $11。官网未公布整月节目表（2026-12-22 核查，官网节目页无场次表、注明日期可能变动），订票时在官网按日期查当晚场次与语言；没有固定时刻表，冬季场次约在 18:30–20:30 之间、每场语言不同，必须在官网日历里按日期查清今晚几点、什么语言再订；第二场要凑够人数才开。节目偏老派戏剧化，但坐在亮灯的狮身人面像前面，氛围难忘——白天看金字塔、晚上看它亮灯，今天主题完整。免费外看：在吉萨酒店阳台/屋顶或哈拉姆街上也能看到亮灯的金字塔与颜色变化，不花钱；看不到的是狮身人面像正前方三座金字塔同框的正位视角、投影在狮身人面像脸上的特效与旁白音乐。只想看亮灯选免费，要完整节目与正位拍照再付费。",
    cost:()=>"付费进场成人 $20（约 ¥134）/ VIP $26（约 ¥175），官网订；免费外看 0",
-   links:()=>[L("声光秀官方售票 · 查场次语言","ticket",()=>"https://www.soundandlight.show/en"),L("地图定位","info",()=>mapsUrl("Sound and Light Show Giza","Egypt"))],
+   links:()=>[L("声光秀官方售票 · 查场次语言","ticket",()=>"https://www.soundandlight.show/en/show/pyramids-show"),L("地图定位","info",()=>mapsUrl("Sound and Light Show Giza","Egypt"))],
    tip:"付费进场提前 45 分钟到场过安检占座，带外套（冬季夜里露天座位凉）、带耳机也用不上，旁白按场次语言播放，订票时认准能听懂的语言场。散场后直接回酒店早睡，D3 要 09:30 进 GEM。免费外看不用订票、不用赶场次。",tipC:"gold"},
  ],
  advice:"订票前先定版：GEM 票订 D3 上午 09:00–11:00 窗口（票不退不改、日期写死，不能到当地再改）；声光秀可选：付费进场在 www.soundandlight.show/en 按 D2 日期查场次与语言再订，免费外看不用订。出发前 3–7 天买好 GEM 票并截屏；决定付费看秀再订声光秀。",
@@ -1427,7 +1427,7 @@ const CHECKS=[
  {id:"gem",p:1,name:"大埃及博物馆 GEM 时段票（D3 上午 09:00–11:00 窗口）+ 中文讲解",when:"提前 3–7 天",why:"日期选 D3、窗口 09:00–11:00、09:30 前后进逛 5–6 小时；现场售票柜台已停售、每日限流、票不可退改，买错日期不能改；只认 tickets.gem.eg 这一个域名。讲解提前准备：馆内官方语音导览约 250 EGP（约 ¥31，App / 手持设备），已确认阿拉伯语、英语、日语，中文未确认——D3 条目下方有中文语音讲解（精华 / 一小时 / 两小时三版），点开讲解页按步行顺序逐站播放，带耳机和充电宝。",
   links:()=>[L("官方唯一售票站","ticket",()=>"https://tickets.gem.eg/"),L("官方涨价公告","info",()=>"https://english.ahram.org.eg/NewsClubWorldCup2025/2025/580158.aspx"),L("中文语音讲解 · 点开即听","info",()=>"gem-audio.html?v=1h")]},
  {id:"soundlight",p:1,name:"吉萨声光秀票（D2 晚上 · 可选，免费外看可不订）",when:"决定付费再提前 3–7 天查场次",why:"免费外看（酒店阳台/屋顶、哈拉姆街）不用订票；付费进场才需官网 www.soundandlight.show/en 按 D2 日期查场次与语言，成人 $20 / VIP $26；冬季约 18:30–20:30，无固定时刻表，第二场凑够人数才开。晚餐按场次定先后，提前 45 分钟到狮身人面像前座位区。",
-  links:()=>[L("声光秀官方售票","ticket",()=>"https://www.soundandlight.show/en")]},
+  links:()=>[L("声光秀官方售票","ticket",()=>"https://www.soundandlight.show/en/show/pyramids-show")]},
  {id:"mon",p:2,name:"埃及古迹电子票（吉萨 / 帝王谷 / 卡纳克 / 卢克索神庙 / 哈特谢普苏特）",when:"提前 1–2 周",why:"官方站一次下单多个景点，邮件收一份含全部二维码的 PDF，手机扫码入园；景区已基本不收现金。",
   links:()=>[L("官方购票首页","ticket",()=>"https://egymonuments.com/"),L("官方景点总目录","ticket",()=>"https://egymonuments.com/locations"),L("吉萨高原","ticket",()=>"https://egymonuments.com/details/Pyramids"),L("帝王谷","ticket",()=>"https://egymonuments.com/details/ValleyOfKings"),L("卡纳克","ticket",()=>"https://egymonuments.com/details/KarnakTemple")]},
  {id:"bus",p:2,name:"Go Bus 卢克索 → 赫尔格达（约 4–5 小时，D7 约 09:30 班次）",when:"提前 3 天以上",why:"这段没有靠谱直飞，公路大巴是主力；票价约 324–648 EGP / 人（约 ¥40–80，2026-12 查），13:30–14:30 到赫尔格达，下午留白休整。上车点为东岸火车站旁 Ramses Street 办公室门口，带打印票与护照原件。旺季好座位会满，以官网当日实测班次为准。",
@@ -1519,7 +1519,7 @@ const COMPARE=[
 ];
 
 const SOURCES=[
- ["埃及 · 声光秀","Sound & Light Show 官方售票","成人 $20 / VIP $26，场次与语言按日期在官网日历查（2026-12 核查）。","https://www.soundandlight.show/en"],
+ ["埃及 · 声光秀","Sound & Light Show 官方售票","成人 $20 / VIP $26，场次与语言按日期在官网日历查（2026-12 核查）。","https://www.soundandlight.show/en/show/pyramids-show"],
  ["土耳其 · 外交","土耳其外交部｜Visa Information For Foreigners","原文列出各国签证制度，中国条目写明 2026-01-02 起普通护照 90/180 天免签；另要求护照自入境日起 ≥6 个月有效。","https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"],
  ["土耳其 · 政府","总统府通信局｜对华免签公告","确认总统令刊于官方公报，2026-01-02 生效，旅游 / 过境目的，任意 180 天内最多 90 天。","https://www.iletisim.gov.tr/english/dis_basinda_turkiye/detay/turkiye-announces-visa-exemption-for-chinese-citizens-xinhua"],
  ["土耳其 · 领馆","中国驻伊斯坦布尔总领馆｜免签温馨提示","入境抽查材料清单、免签仅限旅游 / 过境、逾期处罚，以及土耳其本地报警 / 移民局 / 旅游警察电话。","https://istanbul.china-consulate.gov.cn/lsfw/lsbh/202601/t20260112_11810960.htm"],
