@@ -2519,7 +2519,7 @@ loop();
 <style>
 .ac-sec{margin:28px 0 8px}
 .ac-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 6px}
-.ac-head>h2{font-family:var(--serif);font-size:24px;margin:0;color:var(--tx)}
+.ac-head>h2{font-family:var(--serif);font-size:20px;white-space:nowrap;margin:0;color:var(--tx)}
 .ac-style{margin:26px 0 0}
 .ac-style>h3{font-family:var(--serif);font-size:20px;margin:0 0 4px;color:var(--tx)}
 .ac-note{color:var(--tx2);font-size:14.5px;line-height:1.7;margin:0 0 14px}
@@ -2536,11 +2536,11 @@ loop();
 .ac-dots i.on{background:var(--coral);width:20px;border-radius:99px}
 .ac-nav{display:flex;justify-content:space-between;margin:8px 0 0}
 .ac-flow{position:relative;height:253px;perspective:900px;overflow:hidden;touch-action:pan-y}
-.ac-cacheall{flex:0 0 auto;width:68px;height:68px;border:0;background:var(--coral);color:#fff;border-radius:16px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px;font-family:inherit;box-shadow:var(--shadow);text-align:center}
+.ac-cacheall{flex:0 0 auto;width:92px;height:48px;border:0;background:var(--coral);color:#fff;border-radius:16px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px;font-family:inherit;box-shadow:var(--shadow);text-align:center}
 .ac-cacheall:active{transform:scale(.97)}
 .ac-cacheall[disabled]{opacity:.8;cursor:default}
-.ac-ca-label{max-width:2.1em;font-size:15px;font-weight:700;line-height:1.25}
-.ac-ca-pct{font-size:12px;color:#fff;font-weight:700;line-height:1;min-height:12px}
+.ac-ca-label{white-space:nowrap;font-size:15px;font-weight:700;line-height:1.25}
+.ac-ca-pct{font-size:12px;color:#fff;font-weight:700;line-height:1}.ac-ca-pct:empty{display:none}
 .ac-card.ac-today{background:linear-gradient(135deg,#a8431f,#8a3520);border-color:#8a3520;color:#fdf6ec;box-shadow:0 14px 28px -16px rgba(138,53,32,.7)}
 .ac-card.ac-today .ac-day{color:#fdf6ec;opacity:.85}
 .ac-card.ac-today .ac-meta{color:#fdf6ec;opacity:.92}
