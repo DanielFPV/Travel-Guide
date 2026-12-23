@@ -77,7 +77,7 @@ input[type=date]{width:100%;min-height:48px;font:inherit;color:var(--ink);backgr
 <section class="overview open" id="overview" aria-label="行程总览">
   <div class="ov-head"><h2 id="ovTitle">行程总览</h2><span class="range" id="ovRange">13 天 · 开罗 3 晚 → 卢克索 3 晚 → 赫尔格达 2 晚 → 伊斯坦布尔 4 晚</span></div>
   <div class="flow" id="flow"></div>
-  <p class="note">点任意节点跳到手册对应天。行程进行中，今天的节点自动加与手册同色的粗框。</p>
+  <p class="note">点任意节点跳到手册对应天。行程进行中，今天的节点自动加与手册同色的粗框。「工具」和「行程总览」的展开/收起状态都会记住，下次打开保持原样。</p>
 </section>
 </div>
 <script>
@@ -126,11 +126,21 @@ startInput.addEventListener("change",function(){
  try{localStorage.setItem("trip_cfg_v2",JSON.stringify(c))}catch(e){}
  render();
 });
-function bindToggle(btnId,panelId){
+/* 展开/收起状态记忆：工具与行程总览各记各的，下次打开保持。
+   正式版推广口径：工具用全站统一键 tg-tools-open（所有手册一致），
+   行程总览用 tg-overview-open；无记录时工具默认收起、总览默认展开。 */
+function bindToggle(btnId,panelId,key,defaultOpen){
  var b=document.getElementById(btnId),p=document.getElementById(panelId);
- b.addEventListener("click",function(){var o=p.classList.toggle("open");b.setAttribute("aria-expanded",o)});
+ var saved=null;try{saved=localStorage.getItem(key)}catch(e){}
+ var open=saved===null?defaultOpen:saved==="1";
+ p.classList.toggle("open",open);b.setAttribute("aria-expanded",open);
+ b.addEventListener("click",function(){
+  var o=p.classList.toggle("open");b.setAttribute("aria-expanded",o);
+  try{localStorage.setItem(key,o?"1":"0")}catch(e){}
+ });
 }
-bindToggle("toolsTgl","tools");bindToggle("ovTgl","overview");
+bindToggle("toolsTgl","tools","tg-tools-open",false);
+bindToggle("ovTgl","overview","tg-overview-open",true);
 document.querySelectorAll(".name-switch button").forEach(function(b){
  b.addEventListener("click",function(){
   document.querySelectorAll(".name-switch button").forEach(function(x){x.classList.remove("on")});
