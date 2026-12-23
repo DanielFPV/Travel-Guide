@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>行程总览 · 小样</title>
+<style>
+:root{--paper:#faf9f6;--surface:#fff;--ink:#161513;--ink2:#4c4842;--muted:#767064;--line:#e6e0d3;--gold:#835a22;--coral:#a34a27;--chip:#f1ece1;--serif:"Songti SC","Noto Serif SC",Georgia,serif}
+@media(prefers-color-scheme:dark){:root{--paper:#131210;--surface:#1e1b18;--ink:#f2efe8;--ink2:#cfc8ba;--muted:#a39c8e;--line:#2c2924;--gold:#d9a86a;--coral:#e08a68;--chip:#24211d}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+.sample-tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--coral);border:1px solid var(--coral);border-radius:999px;padding:2px 10px}
+h1{font-family:var(--serif);font-size:28px;margin:10px 0 4px}.lede{color:var(--muted);font-size:14px;margin:0 0 18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.82fr);gap:30px}
+.tg-k{font-size:13px;font-weight:700;letter-spacing:.24em;color:var(--gold);margin-bottom:14px}
+label{font-size:13.5px;color:var(--ink2);display:block;margin-bottom:6px}
+input[type=date]{width:100%;min-height:48px;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:0 12px}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+.tg-right{border-left:1px solid var(--line);padding-left:30px}
+.toggle-row{display:flex;gap:22px;flex-wrap:wrap}
+.tgl{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;min-height:44px;cursor:pointer;font:inherit;font-size:13px;font-weight:700;letter-spacing:.24em;color:var(--gold)}
+.tgl .tri{display:inline-block;font-size:11px;transition:transform .25s}
+.tgl[aria-expanded="true"] .tri{transform:rotate(90deg)}
+.tools{display:none;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.tools.open{display:grid}
+.tools button{min-height:48px;font:inherit;font-size:14.5px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.name-switch{display:flex;gap:6px;margin:14px 0 4px;flex-wrap:wrap}
+.name-switch button{min-height:44px;padding:0 14px;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink2);cursor:pointer}
+.name-switch button.on{background:var(--coral);border-color:var(--coral);color:var(--paper);font-weight:700}
+.overview{display:none;margin-top:16px}.overview.open{display:block}
+.ov-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.ov-head h2{font-family:var(--serif);font-size:21px;margin:0}
+.ov-head .range{color:var(--muted);font-size:13.5px}
+.flow{position:relative;margin:10px 0 0 8px;padding-left:26px}
+.flow:before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.seg{display:flex;align-items:baseline;gap:8px;margin:22px 0 8px -26px;padding-left:26px;position:relative}
+.seg:first-child{margin-top:6px}
+.seg .dot{position:absolute;left:1px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--gold)}
+.seg b{font-family:var(--serif);font-size:18px}.seg span{color:var(--muted);font-size:13px}
+.node{display:block;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin:8px 0;color:inherit;text-decoration:none}
+.node:before{content:"";position:absolute;left:-24px;top:18px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:2px solid var(--muted)}
+.node:active{background:var(--chip)}
+.node.today{border:5px solid var(--coral);padding:7px 9px}
+.node .top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.badge{font-size:13px;font-weight:750;color:var(--coral);background:var(--chip);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.node.today .badge{background:var(--coral);color:var(--paper)}
+.node .city{font-weight:700;font-size:16px}
+.node .stay{margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap}
+.node .core{color:var(--ink2);font-size:14.5px;margin-top:2px}
+.leg{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13.5px;margin:2px 0 2px 2px}
+.leg .arr{color:var(--gold);font-weight:700}
+.note{color:var(--muted);font-size:13.5px;margin-top:16px}
+@media(max-width:860px){.panel{grid-template-columns:1fr;gap:18px}.tg-right{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}}
+</style></head><body><div class="wrap">
+<span class="sample-tag">小样 · 未上线</span>
+<h1>伊斯坦布尔 × 埃及 13 天</h1>
+<p class="lede">演示「工具」旁并排新增一个可收起项，展开后一图看懂整套行程。选出发日期后每个节点自动显示实际日期；不选只显示 D 几。</p>
+
+<div class="panel">
+  <div><div class="tg-k">行程设置</div>
+    <label for="start">出发日期（D1）</label>
+    <input type="date" id="start">
+    <div class="hint" id="dateHint">与手册共用同一本地设置（trip_cfg_v2），在手册里选过这里自动带出。</div>
+  </div>
+  <div class="tg-right">
+    <div class="toggle-row">
+      <button type="button" class="tgl" id="toolsTgl" aria-expanded="false" aria-controls="tools">工具<span class="tri">▶</span></button>
+      <button type="button" class="tgl" id="ovTgl" aria-expanded="true" aria-controls="overview"><span id="ovName">行程总览</span><span class="tri">▶</span></button>
+    </div>
+    <div class="tools" id="tools"><button>拍照机位</button><button>防坑技巧</button><button>复制全文行程</button><button>打印 / 存 PDF</button></div>
+  </div>
+</div>
+
+<div class="name-switch" role="group" aria-label="命名对比">
+  <button data-name="行程总览" class="on">行程总览（推荐）</button>
+  <button data-name="一图看懂">一图看懂</button>
+  <button data-name="路线总览">路线总览</button>
+</div>
+
+<section class="overview open" id="overview" aria-label="行程总览">
+  <div class="ov-head"><h2 id="ovTitle">行程总览</h2><span class="range" id="ovRange">13 天 · 开罗 3 晚 → 卢克索 3 晚 → 赫尔格达 2 晚 → 伊斯坦布尔 4 晚</span></div>
+  <div class="flow" id="flow"></div>
+  <p class="note">点任意节点跳到手册对应天。行程进行中，今天的节点自动加与手册同色的粗框。</p>
+</section>
+</div>
+<script>
+var DAYS=[
+ {n:1,seg:"开罗 / 吉萨",nights:"住 3 晚",city:"开罗 / 吉萨",core:"经伊斯坦布尔转机抵达 · 只入住休息",stay:"吉萨",leg:"✈ 转机抵达开罗"},
+ {n:2,city:"吉萨高原",core:"清晨金字塔 · 午餐休息 · 晚上亮灯二选一",stay:"吉萨"},
+ {n:3,city:"吉萨 / 开罗",core:"大埃及博物馆 · 下午休息 · 旋转舞二选一",stay:"吉萨"},
+ {n:4,seg:"卢克索",nights:"住 3 晚",city:"开罗 → 卢克索",core:"洞穴教堂 · 下午飞卢克索 · 傍晚入住",stay:"卢克索",leg:"🚐 包车到机场 → ✈ 飞卢克索"},
+ {n:5,city:"卢克索东岸",core:"卡纳克 · 帆船日落 · 卢克索神庙夜游",stay:"卢克索"},
+ {n:6,city:"卢克索西岸",core:"日出热气球 · 帝王谷 · 哈特谢普苏特神庙",stay:"卢克索"},
+ {n:7,seg:"赫尔格达 · 红海",nights:"住 2 晚",city:"卢克索 → 赫尔格达",core:"上午转场 · 下午起休整不排项目",stay:"赫尔格达",leg:"🚌 陆路转场到红海"},
+ {n:8,city:"红海",core:"全天出海 · 三岛 + 海豚 + 浮潜",stay:"赫尔格达"},
+ {n:9,seg:"伊斯坦布尔",nights:"住 4 晚",city:"赫尔格达 → 伊斯坦布尔",core:"白天直飞 · 入住老城 · Kadıköy 渡轮晚餐",stay:"伊斯坦布尔",leg:"✈ 直飞伊斯坦布尔（SAW）"},
+ {n:10,city:"伊斯坦布尔老城",core:"圣索菲亚外观 · 托普卡帕 · 苏莱曼尼耶 · 加拉塔桥",stay:"伊斯坦布尔"},
+ {n:11,city:"海峡 + 亚洲侧",core:"多尔玛巴赫切 · 于斯屈达尔渡轮",stay:"伊斯坦布尔"},
+ {n:12,city:"伊斯坦布尔",core:"大巴扎 · 香料市场 · 百年土耳其浴",stay:"伊斯坦布尔"},
+ {n:13,city:"伊斯坦布尔 · 返程",core:"最后半天 · 下午起飞回家",stay:"—",leg:"✈ 返程"}
+];
+var WD=["周日","周一","周二","周三","周四","周五","周六"];
+function parseDate(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");if(!m)return null;var d=new Date(+m[1],+m[2]-1,+m[3]);return d.getFullYear()===+m[1]&&d.getMonth()===+m[2]-1&&d.getDate()===+m[3]?d:null}
+function fmt(d){return (d.getMonth()+1)+"月"+d.getDate()+"日 "+WD[d.getDay()]}
+var startInput=document.getElementById("start");
+function loadCfg(){try{return JSON.parse(localStorage.getItem("trip_cfg_v2")||"null")||{}}catch(e){return{}}}
+function render(){
+ var start=parseDate(startInput.value);
+ var now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ var cur=start?Math.round((today-start)/86400000)+1:-1;
+ var html="";
+ DAYS.forEach(function(d){
+  if(d.seg)html+='<div class="seg"><span class="dot"></span><b>'+d.seg+'</b><span>'+d.nights+'</span></div>';
+  if(d.leg&&d.n>1)html+='<div class="leg"><span class="arr">↓</span>'+d.leg+'</div>';
+  var date=start?new Date(start.getFullYear(),start.getMonth(),start.getDate()+d.n-1):null;
+  var badge=date?("D"+d.n+" · "+fmt(date)):("D"+d.n);
+  html+='<a class="node'+(d.n===cur?" today":"")+'" href="../../turkey-egypt.html#day-'+d.n+'">'
+   +'<div class="top"><span class="badge">'+badge+(d.n===cur?" · 今天":"")+'</span><span class="city">'+d.city+'</span><span class="stay">住 '+d.stay+'</span></div>'
+   +'<div class="core">'+d.core+'</div></a>';
+ });
+ document.getElementById("flow").innerHTML=html;
+ document.getElementById("ovRange").textContent=start?
+  fmt(start)+" 出发 · "+fmt(new Date(start.getFullYear(),start.getMonth(),start.getDate()+12))+" 返程 · 开罗 3 晚 → 卢克索 3 晚 → 赫尔格达 2 晚 → 伊斯坦布尔 4 晚":
+  "13 天 · 开罗 3 晚 → 卢克索 3 晚 → 赫尔格达 2 晚 → 伊斯坦布尔 4 晚";
+}
+var cfg=loadCfg();if(cfg.start)startInput.value=cfg.start;
+startInput.addEventListener("change",function(){
+ var c=loadCfg();c.start=startInput.value;
+ try{localStorage.setItem("trip_cfg_v2",JSON.stringify(c))}catch(e){}
+ render();
+});
+function bindToggle(btnId,panelId){
+ var b=document.getElementById(btnId),p=document.getElementById(panelId);
+ b.addEventListener("click",function(){var o=p.classList.toggle("open");b.setAttribute("aria-expanded",o)});
+}
+bindToggle("toolsTgl","tools");bindToggle("ovTgl","overview");
+document.querySelectorAll(".name-switch button").forEach(function(b){
+ b.addEventListener("click",function(){
+  document.querySelectorAll(".name-switch button").forEach(function(x){x.classList.remove("on")});
+  b.classList.add("on");
+  document.getElementById("ovName").textContent=b.dataset.name;
+  document.getElementById("ovTitle").textContent=b.dataset.name;
+ });
+});
+render();setInterval(render,60000);
+</script></body></html>
