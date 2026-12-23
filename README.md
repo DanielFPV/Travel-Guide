@@ -51,7 +51,6 @@
 - 顶部路线示意图：入口广场 → 大厅 → 大阶梯 → 主展厅 → 图坦卡蒙展厅 → 胡夫太阳船 → 出口（示意图，现场以馆内指示为准）。
 
 ### 附属页
-- [拍照机位](photo-spots.html) — 土耳其 × 埃及机位与光线时间。
 - [防坑技巧](anti-scam.html) — 常见骗局与应对。
 
 ## 缓存与离线
@@ -81,7 +80,6 @@ kenya.html            肯尼亚 9 天
 germany.html          德国 12 天（含八天简单版）
 new-zealand.html      新西兰 18 天
 gem-audio.html        大埃及博物馆中文语音讲解（69 站三版）
-photo-spots.html      拍照机位
 anti-scam.html        防坑技巧
 sw.js                 Service Worker（页面与图片预缓存、离线）
 manifest.webmanifest  主屏幕安装配置
