@@ -1,7 +1,7 @@
-const CACHE='travel-guide-v107';
+const CACHE='travel-guide-v108';
 const AUDIO_CACHE='travel-audio-v1'; /* 讲解+背景音乐持久共用缓存：31首音乐全站只存一份，SW升版不清除 */
 const IMG_CACHE='travel-guide-img-v1';
-const PAGES=['./','index.html','turkey-egypt.html','japan.html','xinjiang.html','thailand.html','france.html','russia-classic.html','belarus.html','kenya.html','germany.html','gem-audio.html','giza-audio.html','cave-church-audio.html','karnak-audio.html','luxor-temple-audio.html','hatshepsut-audio.html','topkapi-audio.html','dolmabahce-audio.html','audio-guides.html','anti-scam.html','manifest.webmanifest','korea.html','vietnam.html','malaysia.html','singapore.html','indonesia.html','uae.html','georgia.html','baikal.html','altai.html','kamchatka.html','italy.html','spain.html','portugal.html','greece.html','switzerland.html','uk.html','netherlands.html','iceland.html','norway.html','croatia.html','murmansk.html','caucasus.html','morocco.html','tanzania.html','south-africa.html','seychelles.html','usa.html','canada.html','mexico.html','peru.html','chile.html','argentina.html','brazil.html','australia.html','new-zealand.html'];
+const PAGES=['./','index.html','turkey-egypt.html','japan.html','xinjiang.html','thailand.html','france.html','russia-classic.html','belarus.html','kenya.html','germany.html','gem-audio.html','giza-audio.html','cave-church-audio.html','karnak-audio.html','luxor-temple-audio.html','hatshepsut-audio.html','topkapi-audio.html','dolmabahce-audio.html','egypt-history-audio.html','audio-guides.html','anti-scam.html','manifest.webmanifest','korea.html','vietnam.html','malaysia.html','singapore.html','indonesia.html','uae.html','georgia.html','baikal.html','altai.html','kamchatka.html','italy.html','spain.html','portugal.html','greece.html','switzerland.html','uk.html','netherlands.html','iceland.html','norway.html','croatia.html','murmansk.html','caucasus.html','morocco.html','tanzania.html','south-africa.html','seychelles.html','usa.html','canada.html','mexico.html','peru.html','chile.html','argentina.html','brazil.html','australia.html','new-zealand.html'];
 /* 全站图片预缓存：首页卡片/首屏、讲解页每站图、路线图，共63张，打开任意页即后台自动缓存 */
 const IMGS=[
 'https://scenenow.com/Content/editor_api/images/IMG_7366-2d56d9d1-baf3-4acf-b33d-c90f566f5eca.JPG',
@@ -126,14 +126,14 @@ const IMGS=[
 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Lake_Matheson_reflection_of_Mount_Tasman_and_Aoraki_Mount_Cook.jpg/500px-Lake_Matheson_reflection_of_Mount_Tasman_and_Aoraki_Mount_Cook.jpg',
 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Lake_Matheson_reflection_of_Mount_Tasman_and_Aoraki_Mount_Cook.jpg/960px-Lake_Matheson_reflection_of_Mount_Tasman_and_Aoraki_Mount_Cook.jpg'
 ];
-function isAudioData(u){return /\/(?:assets\/audio-data|assets\/gem-audio-data|assets\/gem-bgm-data)\/[^/]+\.js$/.test(u.pathname);}
+function isAudioData(u){return /\/(?:assets\/audio-data|assets\/gem-audio-data|assets\/gem-bgm-data|assets\/egypt-history)\/[^/]+\.js$/.test(u.pathname);}
 function audioKey(raw){const u=new URL(raw);u.searchParams.delete('r');if(u.pathname.indexOf('/gem-bgm-data/')>=0&&!u.searchParams.get('v'))u.searchParams.set('v','2');return u.href;}
 async function migrateAudio(){try{const target=await caches.open(AUDIO_CACHE);for(const name of await caches.keys()){if(name===AUDIO_CACHE)continue;const c=await caches.open(name);for(const req of await c.keys()){const u=new URL(req.url);if(!isAudioData(u))continue;const key=audioKey(req.url);if(await target.match(key))continue;const res=await c.match(req);if(res)await target.put(key,res);}}}catch(e){}}
 self.addEventListener('install',e=>{e.waitUntil(Promise.all([
   caches.open(CACHE).then(c=>c.addAll(PAGES)),
   caches.open(IMG_CACHE).then(c=>Promise.allSettled(IMGS.map(u=>c.match(u).then(h=>h||c.add(u)))))
 ]).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(migrateAudio().then(()=>caches.keys()).then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==IMG_CACHE&&k!==AUDIO_CACHE&&k.indexOf('gem')<0).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(migrateAudio().then(()=>caches.keys()).then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==IMG_CACHE&&k!==AUDIO_CACHE&&k!=='egypt-history-audio-v1'&&k.indexOf('gem')<0).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=='GET')return;
@@ -141,7 +141,7 @@ self.addEventListener('fetch',e=>{
   if(isAudioData(u)){
     e.respondWith(caches.open(AUDIO_CACHE).then(async cache=>{
       const key=audioKey(e.request.url);
-      const hit=await cache.match(key);
+      const hit=await cache.match(key)||await caches.match(key);
       if(hit)return hit;
       const r=await fetch(e.request);
       if(r.ok)cache.put(key,r.clone());
